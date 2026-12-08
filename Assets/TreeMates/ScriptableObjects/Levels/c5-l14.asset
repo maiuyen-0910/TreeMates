@@ -1,0 +1,2480 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a94988a2a5e585645b297cb4b7207efd, type: 3}
+  m_Name: c5-l14
+  m_EditorClassIdentifier:
+  chapterIndex: 5
+  levelIndex: 14
+  kind: 0
+  levelId: c5-l14
+  displayName: ''
+  environment: 3
+  boardWidth: 7
+  boardHeight: 6
+  slots:
+  - {fileID: 11400100}
+  - {fileID: 11400101}
+  - {fileID: 11400102}
+  - {fileID: 11400103}
+  - {fileID: 11400104}
+  - {fileID: 11400105}
+  - {fileID: 11400106}
+  - {fileID: 11400107}
+  - {fileID: 11400108}
+  - {fileID: 11400109}
+  - {fileID: 11400110}
+  - {fileID: 11400111}
+  - {fileID: 11400112}
+  - {fileID: 11400113}
+  - {fileID: 11400114}
+  - {fileID: 11400115}
+  - {fileID: 11400116}
+  - {fileID: 11400117}
+  - {fileID: 11400118}
+  - {fileID: 11400119}
+  - {fileID: 11400120}
+  - {fileID: 11400121}
+  - {fileID: 11400122}
+  - {fileID: 11400123}
+  - {fileID: 11400124}
+  - {fileID: 11400125}
+  - {fileID: 11400126}
+  - {fileID: 11400127}
+  - {fileID: 11400128}
+  - {fileID: 11400129}
+  - {fileID: 11400130}
+  - {fileID: 11400131}
+  - {fileID: 11400132}
+  - {fileID: 11400133}
+  - {fileID: 11400134}
+  - {fileID: 11400135}
+  - {fileID: 11400136}
+  - {fileID: 11400137}
+  plants:
+  - {fileID: 11400200}
+  - {fileID: 11400201}
+  - {fileID: 11400202}
+  - {fileID: 11400203}
+  - {fileID: 11400204}
+  - {fileID: 11400205}
+  - {fileID: 11400206}
+  - {fileID: 11400207}
+  - {fileID: 11400208}
+  - {fileID: 11400209}
+  - {fileID: 11400210}
+  - {fileID: 11400211}
+  - {fileID: 11400212}
+  - {fileID: 11400213}
+  - {fileID: 11400214}
+  - {fileID: 11400215}
+  - {fileID: 11400216}
+  - {fileID: 11400217}
+  - {fileID: 11400218}
+  - {fileID: 11400219}
+  - {fileID: 11400220}
+  - {fileID: 11400221}
+  - {fileID: 11400222}
+  - {fileID: 11400223}
+  - {fileID: 11400224}
+  - {fileID: 11400225}
+  - {fileID: 11400226}
+  - {fileID: 11400227}
+  - {fileID: 11400228}
+  - {fileID: 11400229}
+  - {fileID: 11400230}
+  - {fileID: 11400231}
+  - {fileID: 11400232}
+  - {fileID: 11400233}
+  - {fileID: 11400234}
+  - {fileID: 11400235}
+  - {fileID: 11400236}
+  - {fileID: 11400237}
+  lampCells:
+  - gridPosition: {x: 0, y: 5}
+  sprayCells: []
+  rainCovered: []
+  moveLimit: 46
+  threeStarMoves: 40
+  twoStarMoves: 43
+  referenceSolution:
+  - plantId: c5-l14-plant-0
+    slotId: c5-l14-slot-9
+  - plantId: c5-l14-plant-1
+    slotId: c5-l14-slot-21
+  - plantId: c5-l14-plant-2
+    slotId: c5-l14-slot-3
+  - plantId: c5-l14-plant-3
+    slotId: c5-l14-slot-12
+  - plantId: c5-l14-plant-4
+    slotId: c5-l14-slot-14
+  - plantId: c5-l14-plant-5
+    slotId: c5-l14-slot-6
+  - plantId: c5-l14-plant-6
+    slotId: c5-l14-slot-25
+  - plantId: c5-l14-plant-7
+    slotId: c5-l14-slot-11
+  - plantId: c5-l14-plant-8
+    slotId: c5-l14-slot-36
+  - plantId: c5-l14-plant-9
+    slotId: c5-l14-slot-23
+  - plantId: c5-l14-plant-10
+    slotId: c5-l14-slot-37
+  - plantId: c5-l14-plant-11
+    slotId: c5-l14-slot-5
+  - plantId: c5-l14-plant-12
+    slotId: c5-l14-slot-4
+  - plantId: c5-l14-plant-13
+    slotId: c5-l14-slot-19
+  - plantId: c5-l14-plant-14
+    slotId: c5-l14-slot-2
+  - plantId: c5-l14-plant-15
+    slotId: c5-l14-slot-28
+  - plantId: c5-l14-plant-16
+    slotId: c5-l14-slot-32
+  - plantId: c5-l14-plant-17
+    slotId: c5-l14-slot-33
+  - plantId: c5-l14-plant-18
+    slotId: c5-l14-slot-15
+  - plantId: c5-l14-plant-19
+    slotId: c5-l14-slot-18
+  - plantId: c5-l14-plant-20
+    slotId: c5-l14-slot-22
+  - plantId: c5-l14-plant-21
+    slotId: c5-l14-slot-31
+  - plantId: c5-l14-plant-22
+    slotId: c5-l14-slot-13
+  - plantId: c5-l14-plant-23
+    slotId: c5-l14-slot-7
+  - plantId: c5-l14-plant-24
+    slotId: c5-l14-slot-35
+  - plantId: c5-l14-plant-25
+    slotId: c5-l14-slot-17
+  - plantId: c5-l14-plant-26
+    slotId: c5-l14-slot-29
+  - plantId: c5-l14-plant-27
+    slotId: c5-l14-slot-24
+  - plantId: c5-l14-plant-28
+    slotId: c5-l14-slot-27
+  - plantId: c5-l14-plant-29
+    slotId: c5-l14-slot-26
+  - plantId: c5-l14-plant-30
+    slotId: c5-l14-slot-16
+  - plantId: c5-l14-plant-31
+    slotId: c5-l14-slot-10
+  - plantId: c5-l14-plant-32
+    slotId: c5-l14-slot-1
+  - plantId: c5-l14-plant-33
+    slotId: c5-l14-slot-0
+  - plantId: c5-l14-plant-34
+    slotId: c5-l14-slot-30
+  - plantId: c5-l14-plant-35
+    slotId: c5-l14-slot-34
+  - plantId: c5-l14-plant-36
+    slotId: c5-l14-slot-20
+  - plantId: c5-l14-plant-37
+    slotId: c5-l14-slot-8
+--- !u!114 &11400100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_0
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-0
+  gridPosition: {x: 0, y: 0}
+  isLocked: 0
+--- !u!114 &11400101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_1
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-1
+  gridPosition: {x: 1, y: 0}
+  isLocked: 0
+--- !u!114 &11400102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_2
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-2
+  gridPosition: {x: 2, y: 0}
+  isLocked: 0
+--- !u!114 &11400103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_3
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-3
+  gridPosition: {x: 3, y: 0}
+  isLocked: 0
+--- !u!114 &11400104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_4
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-4
+  gridPosition: {x: 4, y: 0}
+  isLocked: 0
+--- !u!114 &11400105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_5
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-5
+  gridPosition: {x: 5, y: 0}
+  isLocked: 0
+--- !u!114 &11400106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_6
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-6
+  gridPosition: {x: 0, y: 1}
+  isLocked: 0
+--- !u!114 &11400107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_7
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-7
+  gridPosition: {x: 1, y: 1}
+  isLocked: 0
+--- !u!114 &11400108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_8
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-8
+  gridPosition: {x: 2, y: 1}
+  isLocked: 0
+--- !u!114 &11400109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_9
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-9
+  gridPosition: {x: 3, y: 1}
+  isLocked: 0
+--- !u!114 &11400110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_10
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-10
+  gridPosition: {x: 4, y: 1}
+  isLocked: 0
+--- !u!114 &11400111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_11
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-11
+  gridPosition: {x: 5, y: 1}
+  isLocked: 0
+--- !u!114 &11400112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_12
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-12
+  gridPosition: {x: 6, y: 1}
+  isLocked: 0
+--- !u!114 &11400113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_13
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-13
+  gridPosition: {x: 0, y: 2}
+  isLocked: 0
+--- !u!114 &11400114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_14
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-14
+  gridPosition: {x: 1, y: 2}
+  isLocked: 0
+--- !u!114 &11400115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_15
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-15
+  gridPosition: {x: 2, y: 2}
+  isLocked: 0
+--- !u!114 &11400116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_16
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-16
+  gridPosition: {x: 4, y: 2}
+  isLocked: 0
+--- !u!114 &11400117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_17
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-17
+  gridPosition: {x: 5, y: 2}
+  isLocked: 0
+--- !u!114 &11400118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_18
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-18
+  gridPosition: {x: 6, y: 2}
+  isLocked: 0
+--- !u!114 &11400119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_19
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-19
+  gridPosition: {x: 0, y: 3}
+  isLocked: 0
+--- !u!114 &11400120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_20
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-20
+  gridPosition: {x: 1, y: 3}
+  isLocked: 0
+--- !u!114 &11400121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_21
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-21
+  gridPosition: {x: 2, y: 3}
+  isLocked: 0
+--- !u!114 &11400122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_22
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-22
+  gridPosition: {x: 3, y: 3}
+  isLocked: 0
+--- !u!114 &11400123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_23
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-23
+  gridPosition: {x: 4, y: 3}
+  isLocked: 0
+--- !u!114 &11400124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_24
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-24
+  gridPosition: {x: 5, y: 3}
+  isLocked: 0
+--- !u!114 &11400125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_25
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-25
+  gridPosition: {x: 0, y: 4}
+  isLocked: 0
+--- !u!114 &11400126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_26
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-26
+  gridPosition: {x: 1, y: 4}
+  isLocked: 0
+--- !u!114 &11400127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_27
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-27
+  gridPosition: {x: 2, y: 4}
+  isLocked: 0
+--- !u!114 &11400128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_28
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-28
+  gridPosition: {x: 3, y: 4}
+  isLocked: 0
+--- !u!114 &11400129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_29
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-29
+  gridPosition: {x: 4, y: 4}
+  isLocked: 0
+--- !u!114 &11400130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_30
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-30
+  gridPosition: {x: 5, y: 4}
+  isLocked: 0
+--- !u!114 &11400131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_31
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-31
+  gridPosition: {x: 6, y: 4}
+  isLocked: 0
+--- !u!114 &11400132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_32
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-32
+  gridPosition: {x: 1, y: 5}
+  isLocked: 0
+--- !u!114 &11400133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_33
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-33
+  gridPosition: {x: 2, y: 5}
+  isLocked: 0
+--- !u!114 &11400134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_34
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-34
+  gridPosition: {x: 3, y: 5}
+  isLocked: 0
+--- !u!114 &11400135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_35
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-35
+  gridPosition: {x: 4, y: 5}
+  isLocked: 0
+--- !u!114 &11400136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_36
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-36
+  gridPosition: {x: 5, y: 5}
+  isLocked: 0
+--- !u!114 &11400137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_37
+  m_EditorClassIdentifier:
+  slotId: c5-l14-slot-37
+  gridPosition: {x: 6, y: 5}
+  isLocked: 0
+--- !u!114 &11400200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_0
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-0
+  displayName:
+  sprite: {fileID: 0}
+  color: 1
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 1
+    soil: 0
+    position: 1
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_1
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-1
+  displayName:
+  sprite: {fileID: 0}
+  color: 3
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 1
+    soil: 0
+    position: 1
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_2
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-2
+  displayName:
+  sprite: {fileID: 0}
+  color: 3
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 1
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_3
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-3
+  displayName:
+  sprite: {fileID: 0}
+  color: 2
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 1
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_4
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-4
+  displayName:
+  sprite: {fileID: 0}
+  color: 0
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_5
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-5
+  displayName:
+  sprite: {fileID: 0}
+  color: 3
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 1
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_6
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-6
+  displayName:
+  sprite: {fileID: 0}
+  color: 4
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_7
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-7
+  displayName:
+  sprite: {fileID: 0}
+  color: 0
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 2
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_8
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-8
+  displayName:
+  sprite: {fileID: 0}
+  color: 0
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 1
+    soil: 0
+    position: 3
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 1
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_9
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-9
+  displayName:
+  sprite: {fileID: 0}
+  color: 2
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 2
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 1
+    soil: 0
+    position: 1
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_10
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-10
+  displayName:
+  sprite: {fileID: 0}
+  color: 0
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 1
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_11
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-11
+  displayName:
+  sprite: {fileID: 0}
+  color: 0
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 1
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_12
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-12
+  displayName:
+  sprite: {fileID: 0}
+  color: 0
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 1
+    soil: 0
+    position: 2
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 1
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_13
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-13
+  displayName:
+  sprite: {fileID: 0}
+  color: 2
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 1
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_14
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-14
+  displayName:
+  sprite: {fileID: 0}
+  color: 4
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 1
+    soil: 0
+    position: 2
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_15
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-15
+  displayName:
+  sprite: {fileID: 0}
+  color: 4
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 2
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_16
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-16
+  displayName:
+  sprite: {fileID: 0}
+  color: 2
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 1
+    soil: 0
+    position: 3
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_17
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-17
+  displayName:
+  sprite: {fileID: 0}
+  color: 3
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_18
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-18
+  displayName:
+  sprite: {fileID: 0}
+  color: 1
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 2
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_19
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-19
+  displayName:
+  sprite: {fileID: 0}
+  color: 0
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 1
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_20
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-20
+  displayName:
+  sprite: {fileID: 0}
+  color: 3
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 1
+    soil: 0
+    position: 1
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_21
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-21
+  displayName:
+  sprite: {fileID: 0}
+  color: 4
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 1
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_22
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-22
+  displayName:
+  sprite: {fileID: 0}
+  color: 1
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 1
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_23
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-23
+  displayName:
+  sprite: {fileID: 0}
+  color: 0
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 1
+    soil: 0
+    position: 1
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_24
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-24
+  displayName:
+  sprite: {fileID: 0}
+  color: 0
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 2
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 1
+    soil: 0
+    position: 3
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_25
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-25
+  displayName:
+  sprite: {fileID: 0}
+  color: 1
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 1
+    soil: 0
+    position: 1
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_26
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-26
+  displayName:
+  sprite: {fileID: 0}
+  color: 4
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_27
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-27
+  displayName:
+  sprite: {fileID: 0}
+  color: 2
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_28
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-28
+  displayName:
+  sprite: {fileID: 0}
+  color: 1
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_29
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-29
+  displayName:
+  sprite: {fileID: 0}
+  color: 3
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 1
+    soil: 0
+    position: 1
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_30
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-30
+  displayName:
+  sprite: {fileID: 0}
+  color: 0
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 1
+    soil: 0
+    position: 1
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_31
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-31
+  displayName:
+  sprite: {fileID: 0}
+  color: 4
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 1
+    soil: 0
+    position: 1
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_32
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-32
+  displayName:
+  sprite: {fileID: 0}
+  color: 3
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 1
+    soil: 0
+    position: 2
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_33
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-33
+  displayName:
+  sprite: {fileID: 0}
+  color: 4
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 1
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_34
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-34
+  displayName:
+  sprite: {fileID: 0}
+  color: 1
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 1
+    soil: 0
+    position: 1
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_35
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-35
+  displayName:
+  sprite: {fileID: 0}
+  color: 2
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 1
+    soil: 0
+    position: 3
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_36
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-36
+  displayName:
+  sprite: {fileID: 0}
+  color: 4
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 4
+    light: 0
+  - type: 1
+    soil: 0
+    position: 1
+    color: 0
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 2
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_37
+  m_EditorClassIdentifier:
+  plantId: c5-l14-plant-37
+  displayName:
+  sprite: {fileID: 0}
+  color: 4
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 1
+    light: 0
+  - type: 1
+    soil: 0
+    position: 1
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 888aa60a500a02c4498f683a73dcc249, type: 3}
+  m_Name: Demo_Chapter4
+  m_EditorClassIdentifier: 
+  chapterId: demo-chapter-4
+  index: 4
+  displayName: "Ch\u1EE3 hoa"
+  levels:
+  - {fileID: 11400000, guid: 8dd9773571765ab1b1e7bf583e57041f, type: 2}
+  dayBackground: {r: 0.8039216, g: 0.92156863, b: 0.98039216, a: 1}
+  nightBackground: {r: 0.23921569, g: 0.20784314, b: 0.3764706, a: 1}

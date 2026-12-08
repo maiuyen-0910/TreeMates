@@ -1,0 +1,495 @@
+{
+  "sheets": [
+    {
+      "source": "tam01_cay_hoa_bac1.png",
+      "rows": [
+        {
+          "bottom": 724,
+          "gap": 4,
+          "names": [
+            "Plants/pink",
+            "Plants/yellow",
+            "Plants/blue",
+            "Plants/purple",
+            "Plants/orange"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tam02_mat_cay.png",
+      "rows": [
+        {
+          "bottom": 170,
+          "cuts": [
+            240,
+            515
+          ],
+          "names": [
+            "Faces/waiting",
+            "Faces/happy",
+            "Faces/sad"
+          ]
+        },
+        {
+          "bottom": 358,
+          "cuts": [
+            240,
+            515
+          ],
+          "names": [
+            "Faces/cry",
+            "Faces/cheer",
+            "Faces/blink"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tam03_chau_vat_the.png",
+      "rows": [
+        {
+          "bottom": 620,
+          "gap": 12,
+          "names": [
+            "Pots/empty",
+            "Pots/soil_dry",
+            "Pots/soil_wet"
+          ]
+        },
+        {
+          "bottom": 1254,
+          "gap": 12,
+          "names": [
+            "Pots/lamp_off",
+            "Pots/lamp_on",
+            "Pots/watering_can"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tam04_khung_nut.png",
+      "rows": [
+        {
+          "bottom": 650,
+          "gap": 12,
+          "names": [
+            "Frames/popup",
+            "Frames/title",
+            "Frames/close",
+            "Frames/green",
+            "Frames/cream"
+          ]
+        },
+        {
+          "bottom": 1254,
+          "gap": 12,
+          "names": [
+            "Frames/pink",
+            "Frames/orange",
+            "Frames/circle",
+            "Frames/circle_orange",
+            "Frames/badge"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tam05_icon_giao_dien.png",
+      "rows": [
+        {
+          "bottom": 480,
+          "cuts": [
+            400,
+            800,
+            1200,
+            1600
+          ],
+          "names": [
+            "Icons/pause",
+            "Icons/restart",
+            "Icons/hint",
+            "Icons/plus3",
+            "Icons/settings"
+          ]
+        },
+        {
+          "bottom": 970,
+          "cuts": [
+            400,
+            800,
+            1200,
+            1600
+          ],
+          "names": [
+            "Icons/back",
+            "Icons/play",
+            "Icons/map",
+            "Icons/music",
+            "Icons/sound"
+          ]
+        },
+        {
+          "bottom": 1470,
+          "cuts": [
+            400,
+            800,
+            1200,
+            1600
+          ],
+          "names": [
+            "Icons/vibrate",
+            "Icons/language",
+            "Icons/theme",
+            "Icons/lock",
+            "Icons/unlock"
+          ]
+        },
+        {
+          "bottom": 2000,
+          "gap": 12,
+          "names": [
+            "Icons/seed",
+            "Icons/star_full",
+            "Icons/star_empty",
+            "Icons/check",
+            "Icons/hourglass"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tam06_icon_uoc_muon.png",
+      "rows": [
+        {
+          "bottom": 430,
+          "gap": 12,
+          "names": [
+            "Needs/wet",
+            "Needs/dry",
+            "Needs/near",
+            "Needs/avoid"
+          ]
+        },
+        {
+          "bottom": 780,
+          "gap": 12,
+          "names": [
+            "Needs/edge",
+            "Needs/center",
+            "Needs/top",
+            "Needs/bottom"
+          ]
+        },
+        {
+          "bottom": 1254,
+          "cuts": [
+            324,
+            645,
+            893
+          ],
+          "names": [
+            "Needs/alone",
+            "Needs/lit",
+            "Needs/dark",
+            "Needs/thought"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tam07_thanh_phan_ui.png",
+      "rows": [
+        {
+          "bottom": 315,
+          "gap": 12,
+          "names": [
+            "Widgets/counter",
+            "Widgets/plus",
+            "Widgets/square"
+          ]
+        },
+        {
+          "bottom": 500,
+          "gap": 12,
+          "names": [
+            "Widgets/card",
+            "Widgets/card_locked"
+          ]
+        },
+        {
+          "bottom": 610,
+          "gap": 12,
+          "names": [
+            "Widgets/progress_full",
+            "Widgets/slider"
+          ]
+        },
+        {
+          "bottom": 720,
+          "gap": 12,
+          "names": [
+            "Widgets/progress_empty",
+            "Widgets/slider_empty"
+          ]
+        },
+        {
+          "bottom": 920,
+          "cuts": [
+            280,
+            539,
+            973
+          ],
+          "names": [
+            "Widgets/toggle_on",
+            "Widgets/toggle_off",
+            "Widgets/speech",
+            "Widgets/nameplate"
+          ]
+        },
+        {
+          "bottom": 1254,
+          "gap": 12,
+          "names": [
+            "Widgets/journal",
+            "Widgets/tray"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tam08_nhan_vat_logo.png",
+      "rows": [
+        {
+          "bottom": 890,
+          "gap": 12,
+          "names": [
+            "Characters/co_lua",
+            "Characters/chu_ma"
+          ]
+        },
+        {
+          "bottom": 1254,
+          "gap": 12,
+          "names": [
+            "Characters/logo"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tam09_mau_cay_hieu_ung.png",
+      "rows": [
+        {
+          "bottom": 490,
+          "gap": 4,
+          "names": [
+            "Plants/pink_t2",
+            "Plants/yellow_t2",
+            "Plants/blue_t2",
+            "Plants/purple_t2",
+            "Plants/orange_t2"
+          ]
+        },
+        {
+          "bottom": 900,
+          "gap": 4,
+          "names": [
+            "Plants/pink_t3",
+            "Plants/yellow_t3",
+            "Plants/blue_t3",
+            "Plants/purple_t3",
+            "Plants/orange_t3"
+          ]
+        },
+        {
+          "bottom": 1254,
+          "gap": 12,
+          "names": [
+            "Effects/heart",
+            "Effects/petal",
+            "Effects/rainbow"
+          ]
+        }
+      ]
+    }
+  ],
+  "backgrounds": [
+    {
+      "source": "nen01_tiem_cay.png",
+      "name": "Backgrounds/chapter1"
+    },
+    {
+      "source": "nen02_vuon.png",
+      "name": "Backgrounds/chapter2"
+    },
+    {
+      "source": "nen03_ban_cong.png",
+      "name": "Backgrounds/chapter3"
+    },
+    {
+      "source": "nen04_cho_hoa.png",
+      "name": "Backgrounds/chapter4"
+    },
+    {
+      "source": "nen05_nha_kinh.png",
+      "name": "Backgrounds/chapter5"
+    }
+  ],
+  "borders": [
+    {
+      "name": "Frames/popup",
+      "border": [
+        38,
+        38,
+        38,
+        38
+      ]
+    },
+    {
+      "name": "Frames/title",
+      "border": [
+        53,
+        42,
+        53,
+        42
+      ]
+    },
+    {
+      "name": "Frames/green",
+      "border": [
+        56,
+        45,
+        56,
+        45
+      ]
+    },
+    {
+      "name": "Frames/cream",
+      "border": [
+        56,
+        45,
+        56,
+        45
+      ]
+    },
+    {
+      "name": "Frames/pink",
+      "border": [
+        58,
+        49,
+        58,
+        49
+      ]
+    },
+    {
+      "name": "Frames/orange",
+      "border": [
+        58,
+        49,
+        58,
+        49
+      ]
+    },
+    {
+      "name": "Widgets/counter",
+      "border": [
+        80,
+        64,
+        80,
+        64
+      ]
+    },
+    {
+      "name": "Widgets/square",
+      "border": [
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "name": "Widgets/card",
+      "border": [
+        76,
+        24,
+        72,
+        24
+      ]
+    },
+    {
+      "name": "Widgets/card_locked",
+      "border": [
+        190,
+        24,
+        72,
+        24
+      ]
+    },
+    {
+      "name": "Widgets/progress_full",
+      "border": [
+        38,
+        24,
+        38,
+        24
+      ]
+    },
+    {
+      "name": "Widgets/progress_empty",
+      "border": [
+        38,
+        24,
+        38,
+        24
+      ]
+    },
+    {
+      "name": "Widgets/slider",
+      "border": [
+        60,
+        24,
+        50,
+        24
+      ]
+    },
+    {
+      "name": "Widgets/slider_empty",
+      "border": [
+        86,
+        24,
+        42,
+        24
+      ]
+    },
+    {
+      "name": "Widgets/speech",
+      "border": [
+        108,
+        63,
+        85,
+        84
+      ]
+    },
+    {
+      "name": "Widgets/nameplate",
+      "border": [
+        43,
+        34,
+        43,
+        34
+      ]
+    },
+    {
+      "name": "Widgets/tray",
+      "border": [
+        82,
+        98,
+        74,
+        32
+      ]
+    }
+  ]
+}

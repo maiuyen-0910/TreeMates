@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eff9a8cd5d9476cbd47e900ea0acd6b, type: 3}
+  m_Name: GameTuning
+  m_EditorClassIdentifier:
+  umbrellaScale: 3
+  umbrellaOffset: {x: 0, y: 0.78}
+  umbrellaStackStep: {x: 0, y: 0.08}
+  umbrellaSortingOrder: 28
+  rainSeconds: 2
+  rainClearSeconds: 0.8
+  rainDropCount: 96
+  maxCellSize: 2.6
+  minRowPitch: 0.85
+  trayWidth: 10
+  trayHeight: 2.35
+  trayBottomY: -6.18
+  trayPlantHeight: 1.05
+  trayPlantFeet: 0.82
+  trayPitch: 1.45
+  trayVisibleCount: 6
+  trayTouchSize: {x: 1.4, y: 1.6}
+  plantGlideSeconds: 0.22
+  plantGlideArc: 0.35
+  plantGlideMinDistance: 0.5
+  plantLandSeconds: 0.25
+  plantLandSquash: {x: 1.15, y: 0.85}
+  plantDroopSeconds: 0.4
+  dustCount: 8
+  dustSize: 0.18
+  dustSpeed: 1.6
+  dustSeconds: 0.45
+  dustColor: {r: 0.55, g: 0.38, b: 0.24, a: 1}
+  sparkleCount: 10
+  sparkleSize: 0.26
+  sparkleSpeed: 1.8
+  sparkleSeconds: 0.6
+  sparkleColor: {r: 1, g: 0.87, b: 0.35, a: 1}
+  hintTrailGap: 0.04
+  hintTrailSize: 0.14
+  petalCount: 0
+  petalSize: 0.32
+  petalSeconds: 2.6
+  petalSpawnSeconds: 1
+  ambientCount: 12
+  ambientSeconds: 5
+  pollenColor: {r: 1, g: 0.97, b: 0.82, a: 0.55}
+  fireflyColor: {r: 0.92, g: 0.98, b: 0.45, a: 0.9}
+  ambientSize: 0.16
+  ambientSpeed: 0.18
+  buttonPressScale: 0.92
+  buttonPressSeconds: 0.1
+  relationRingSize: 0.96
+  relationColorSize: 0.7
+  relationOutline: 0.035
+  relationCrossSize: 0.7
+  relationCrossThickness: 0.13
+  relationHeartSize: 0.42
+  relationHeartOffset: {x: 0.36, y: 0.34}
+  nearRingColor: {r: 0.49, g: 0.75, b: 0.29, a: 1}
+  avoidRingColor: {r: 0.89, g: 0.27, b: 0.24, a: 1}
+  wishIconY: 360
+  wishIconSize: 150
+  wishCardSize: {x: 410, y: 560}
+  wishCardGap: 40
+  wishCardY: -15
+  wishExampleSize: 340
+  wishExampleY: 40
+  wishMarkSize: 96
+  wishMarkY: -210
+  wishGoodCardColor: {r: 0.89, g: 0.95, b: 0.81, a: 1}
+  wishBadCardColor: {r: 0.98, g: 0.85, b: 0.83, a: 1}
+  wishExampleGlowColor: {r: 0.96, g: 0.76, b: 0.2, a: 1}
+  wishExampleGlowScale: 1.2
+  neighbourCornerAlpha: 0.3
+  neighbourPlantScale: 0.95
+  rewardSeedsPerIcon: 10
+  rewardMaxSeedIcons: 10
+  rewardIconSize: 96
+  rewardBurstRadius: 150
+  rewardBurstSeconds: 0.22
+  rewardFlySeconds: 0.6
+  rewardStagger: 0.07
+  rewardArc: 260
+  rewardEndScale: 0.6
+  rewardPopScale: 1.25
+  rewardPopSeconds: 0.22
+  rewardCoinSoundGap: 0.12
+  rewardEndDelay: 0.3
+  levelSeedDelay: 1.4
+  counterIconInset: 0.5
+  counterIconSize: 0.5
+  counterPlusInset: 0.5
+  counterPlusSize: 0.5
+  counterGap: 4
+  counterFontScale: 0.4
+  menuSeedCounterSize: {x: 280, y: 120}
+  gameplaySeedCounterSize: {x: 220, y: 90}
+  shopBadgeOffset: {x: 78, y: 78}
+  chapterTitlePosition: {x: -60, y: 849}
+  chapterTitleSize: {x: 560, y: 120}
+  chapterTitleFont: 60
+  menuLogoPosition: {x: 0, y: 540}
+  menuLogoSize: {x: 920, y: 250}
+  menuIntroSeconds: 0.7
+  logoDropHeight: 240
+  logoFloatAmplitude: 10
+  logoFloatSeconds: 3.2
+  npcSwayDegrees: 1.5
+  npcSwaySeconds: 3.6
+  npcBreath: 0.015
+  flowerHopHeight: 26
+  flowerHopSeconds: 0.45
+  flowerHopRest: 2.2
+  playPulseScale: 1.04
+  playPulseSeconds: 1.6
+  menuButtonStagger: 0.08
+  menuPopStartScale: 0.6
+  menuLeafCount: 7
+  menuLeafSize: 44
+  menuLeafSeconds: 10
+  menuLeafAlpha: 0.85
+  menuLeafColors:
+  - {r: 1, g: 0.78, b: 0.85, a: 1}
+  - {r: 0.82, g: 0.92, b: 0.65, a: 1}
+  - {r: 1, g: 0.95, b: 0.8, a: 1}
+  cheerPetalCount: 3
+  cheerPetalMaxAlive: 18
+  cheerPetalSize: 0.26
+  cheerPetalGravity: 0.6
+  cheerPetalBounce: 0.35
+  cheerPetalPush: 0.6
+  cheerPetalSeconds: 2.2
+  cheerPetalFadeSeconds: 0.5
+  cheerPetalStartHeight: 1.1
+  cheerPetalGroundHeight: 0.25
+  cheerPetalGroundWidth: 0.9
+  settingsPopupHeight: 1360
+  settingsRowTop: 488
+  settingsRowStep: 132
+  settingsResetY: -441
+  settingsHelpY: -586

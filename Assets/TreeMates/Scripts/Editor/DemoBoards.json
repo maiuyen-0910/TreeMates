@@ -1,0 +1,60 @@
+{
+  "boards": [
+    {
+      "name": "Tiệm cây", "environment": "Spray", "day": "FFF6E5", "night": "2B3352",
+      "moveLimit": 8, "grid": ["SPP", "PPP", "PPP"], "covers": [],
+      "plants": [
+        "Red Soil:Wet Position:Edge", "Yellow Soil:Dry Position:Edge",
+        "Blue Soil:Wet", "Purple Soil:Wet Position:Center", "Orange Soil:Dry",
+        "Yellow Soil:Dry", "Red Position:Edge", "Blue Soil:Dry"
+      ]
+    },
+    {
+      "name": "Vườn", "environment": "Rain", "day": "D8EFC8", "night": "2B3352",
+      "moveLimit": 9, "grid": ["PPP", "PPP", "PPP", "PPP"],
+      "covers": [{"x": 0, "y": 0}, {"x": 2, "y": 3}],
+      "plants": [
+        "Red Soil:Dry Near:Yellow", "Yellow Soil:Wet Near:Red", "Blue Position:Edge",
+        "Orange Soil:Wet Near:Purple", "Purple Position:Center Near:Orange", "Red Soil:Wet",
+        "Yellow Soil:Wet", "Blue Position:Center", "Orange Near:Red",
+        "Purple Soil:Wet Position:Edge", "Blue Soil:Wet Near:Orange", "Orange Soil:Dry Near:Blue"
+      ]
+    },
+    {
+      "name": "Ban công", "environment": "Night", "day": "CDEBFA", "night": "2B3352",
+      "moveLimit": 10, "grid": ["LPPP", "P.PP", "PPP.", "PPPL"], "covers": [],
+      "plants": [
+        "Red Light:Lit Position:Edge Avoid:Purple", "Yellow Light:Dark Near:Red", "Blue Light:Dark",
+        "Orange Light:Lit Avoid:Red", "Purple Light:Dark Near:Yellow", "Orange Light:Dark Avoid:Red",
+        "Yellow Light:Dark", "Red Light:Dark Near:Blue", "Blue Light:Lit Avoid:Orange",
+        "Purple Light:Dark", "Orange Light:Dark", "Red Light:Lit Near:Orange"
+      ]
+    },
+    {
+      "name": "Chợ hoa", "environment": "Sun", "day": "CDEBFA", "night": "3D3560",
+      "moveLimit": 12, "grid": ["PPP.", ".PPP", "PPPP", "PPPP", "PPPP"], "covers": [],
+      "plants": [
+        "Purple Alone Position:Top", "Yellow Position:Top Near:Red", "Red Position:Top Near:Yellow Avoid:Blue",
+        "Blue Near:Orange", "Orange Position:Center Near:Blue", "Purple Position:Edge",
+        "Orange Near:Blue", "Blue Position:Center", "Red Near:Orange", "Yellow Position:Edge",
+        "Red Position:Edge", "Purple Avoid:Orange", "Yellow Near:Blue", "Blue Near:Yellow",
+        "Blue Position:Bottom", "Yellow Position:Bottom", "Purple Position:Bottom Near:Orange", "Orange Position:Bottom Near:Purple"
+      ]
+    },
+    {
+      "name": "Nhà kính", "environment": "Night", "day": "D8EFC8", "night": "3D3560",
+      "moveLimit": 14, "grid": [".PLPP", ".PPPP", "PPPPP", "PPPPP", "PPPPL"], "covers": [],
+      "plants": [
+        "Purple Alone Light:Lit Position:Edge Position:Top", "Red Light:Lit Position:Top", "Blue Light:Dark",
+        "Yellow Light:Lit Near:Red", "Red Light:Lit Position:Center Near:Yellow Avoid:Orange Avoid:Purple",
+        "Blue Light:Lit Near:Red", "Orange Light:Dark Avoid:Yellow",
+        "Yellow Light:Dark", "Purple Light:Dark Near:Yellow", "Blue Light:Dark",
+        "Orange Light:Dark Near:Blue", "Red Light:Dark",
+        "Blue Light:Dark", "Orange Light:Dark", "Red Light:Dark Avoid:Purple",
+        "Yellow Light:Lit Near:Red", "Purple Light:Lit",
+        "Red Light:Dark Position:Bottom", "Yellow Light:Dark", "Blue Light:Dark",
+        "Orange Light:Lit Position:Bottom Near:Yellow"
+      ]
+    }
+  ]
+}

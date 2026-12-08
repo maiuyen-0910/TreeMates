@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a94988a2a5e585645b297cb4b7207efd, type: 3}
+  m_Name: Level_04
+  m_EditorClassIdentifier: 
+  levelIndex: 4
+  kind: 0
+  levelId: level-04
+  displayName: "M\xE0n 4"
+  environment: 2
+  boardWidth: 3
+  boardHeight: 2
+  slots:
+  - {fileID: 11400000, guid: 2911b7f854c25525ad409b242d4f7889, type: 2}
+  - {fileID: 11400000, guid: 34eff695c2c85968b3e0960309f8c3bb, type: 2}
+  - {fileID: 11400000, guid: aaa13856948754e5996b589bfe3ee6e4, type: 2}
+  - {fileID: 11400000, guid: 42a936723b0957f2ace95c107e82b475, type: 2}
+  - {fileID: 11400000, guid: 809941f783c35083a3e41e6ec634487b, type: 2}
+  plants:
+  - {fileID: 11400000, guid: 53059723d726522a9e372f53359a432c, type: 2}
+  - {fileID: 11400000, guid: 1171b5b81a1358908f5a4a0c39819545, type: 2}
+  - {fileID: 11400000, guid: c4459425d7b457829cb9784f2c12a4e1, type: 2}
+  - {fileID: 11400000, guid: fffdb17d41e55edea7a71f33c6a263dd, type: 2}
+  - {fileID: 11400000, guid: deb21247b9f8538d856e7cbed4831158, type: 2}
+  lampCells: []
+  sprayCells:
+  - gridPosition: {x: 0, y: 0}
+  rainCovered: []
+  moveLimit: 16
+  threeStarMoves: 7
+  twoStarMoves: 10
+  referenceSolution:
+  - plantId: level-04-plant-0
+    slotId: level-04-slot-0
+  - plantId: level-04-plant-1
+    slotId: level-04-slot-1
+  - plantId: level-04-plant-2
+    slotId: level-04-slot-2
+  - plantId: level-04-plant-3
+    slotId: level-04-slot-3
+  - plantId: level-04-plant-4
+    slotId: level-04-slot-4

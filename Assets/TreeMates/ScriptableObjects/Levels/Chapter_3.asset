@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 888aa60a500a02c4498f683a73dcc249, type: 3}
+  m_Name: Chapter_3
+  m_EditorClassIdentifier:
+  chapterId: chapter-3
+  index: 3
+  displayName: "Ban c\u00f4ng"
+  levels:
+  - {fileID: 11400000, guid: 166ee5827cdb46ea84b39cee3c01482a, type: 2}
+  - {fileID: 11400000, guid: 1860889739fb4b238a6cbf17310f3617, type: 2}
+  - {fileID: 11400000, guid: 2c15034ba562435d86618127608725ea, type: 2}
+  - {fileID: 11400000, guid: 3e541fc3d8894701b8608948bcd65dd5, type: 2}
+  - {fileID: 11400000, guid: 26a78834acf2430ebea34f84b957df5f, type: 2}
+  - {fileID: 11400000, guid: f9208730c9164b0daae5e6f199558fed, type: 2}
+  - {fileID: 11400000, guid: 8d8d65cfdf7243899247d04ecc2293ca, type: 2}
+  - {fileID: 11400000, guid: c977da5edeeb43189d7990312d98ce19, type: 2}
+  - {fileID: 11400000, guid: 18c735761b3045dfaf7a3f911096ed6e, type: 2}
+  - {fileID: 11400000, guid: 1e59bc893fa24533af96dc6374b080ce, type: 2}
+  - {fileID: 11400000, guid: 5c6ca71e2c1c4f2db78b527d5b921f3f, type: 2}
+  - {fileID: 11400000, guid: 9fcac99874f043d8b1491de375c690bb, type: 2}
+  - {fileID: 11400000, guid: ebb6d2918ff84962a743e2f9d03c2742, type: 2}
+  - {fileID: 11400000, guid: ef818815eee34a7eb9ebdfcd3bb98e58, type: 2}
+  - {fileID: 11400000, guid: 25fad33ae3cf47ada929bf5077a33488, type: 2}
+  - {fileID: 11400000, guid: 29cb76b55b954c86a85295e289ecc90c, type: 2}
+  - {fileID: 11400000, guid: 0d1126c7672c4ed3a26b306698b0a37d, type: 2}
+  - {fileID: 11400000, guid: 1389e5f0c2194b7ca44ee9bce20d750c, type: 2}
+  - {fileID: 11400000, guid: 968427ce5b8146a9a75b5bf3ee84eab3, type: 2}
+  - {fileID: 11400000, guid: 4f71e0ddaab54db9aa7506478df1269a, type: 2}
+  dayBackground: {r: 0.80392157, g: 0.92156863, b: 0.98039216, a: 1}
+  nightBackground: {r: 0.16862745, g: 0.2, b: 0.32156863, a: 1}
+  boardAreaTop: 0.34

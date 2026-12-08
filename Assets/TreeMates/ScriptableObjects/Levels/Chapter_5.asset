@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 888aa60a500a02c4498f683a73dcc249, type: 3}
+  m_Name: Chapter_5
+  m_EditorClassIdentifier:
+  chapterId: chapter-5
+  index: 5
+  displayName: "Nh\u00e0 k\u00ednh"
+  levels:
+  - {fileID: 11400000, guid: 2514e2e4db77440facc4f21678760e70, type: 2}
+  - {fileID: 11400000, guid: 5efd36ddeae5422c8de713c201d64b33, type: 2}
+  - {fileID: 11400000, guid: ff0bb9d50b2943b5b6d31314afe1a800, type: 2}
+  - {fileID: 11400000, guid: b0affdb631f349f0814827daf9cea765, type: 2}
+  - {fileID: 11400000, guid: b42bed678dff44cc93c3250a7ce609cf, type: 2}
+  - {fileID: 11400000, guid: bf9950e89e38477d9b37709e2c89a28d, type: 2}
+  - {fileID: 11400000, guid: d66204e336ea445e91617cf755e05ebc, type: 2}
+  - {fileID: 11400000, guid: 9005f4d7a5be4ba2b48e332f638aa32c, type: 2}
+  - {fileID: 11400000, guid: 2c0a59fb4c83444b8a76cd08990b410d, type: 2}
+  - {fileID: 11400000, guid: 9a5dacea827348cb8367e6ae60ecbc05, type: 2}
+  - {fileID: 11400000, guid: 7eca2ad29fb84ccf98af71b6a0678da7, type: 2}
+  - {fileID: 11400000, guid: 349cf35afe3b4c3c9cf66ebd327867d7, type: 2}
+  - {fileID: 11400000, guid: 2ba66e4fceeb4dcf9b61e742533bfca8, type: 2}
+  - {fileID: 11400000, guid: 1c5231293d50481c9e8d8d6f1917ecb0, type: 2}
+  - {fileID: 11400000, guid: 1846c13583be40abbf1e8c7ad0af9995, type: 2}
+  - {fileID: 11400000, guid: edd2e10b6e774ec9821e67b5bf290cd3, type: 2}
+  - {fileID: 11400000, guid: 0e3d9d85172846ff9940541f68cfbcd7, type: 2}
+  - {fileID: 11400000, guid: 389c658c30aa4d8e8826f0e6b75884ef, type: 2}
+  - {fileID: 11400000, guid: 995db252613742ff99b244804acfdb82, type: 2}
+  - {fileID: 11400000, guid: 97011daf758b4d4e91c52e4583dc5f68, type: 2}
+  dayBackground: {r: 0.84705882, g: 0.9372549, b: 0.78431373, a: 1}
+  nightBackground: {r: 0.23921569, g: 0.20784314, b: 0.37647059, a: 1}
+  boardAreaTop: 0.37

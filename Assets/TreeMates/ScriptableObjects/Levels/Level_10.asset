@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a94988a2a5e585645b297cb4b7207efd, type: 3}
+  m_Name: Level_10
+  m_EditorClassIdentifier: 
+  levelIndex: 10
+  kind: 0
+  levelId: level-10
+  displayName: "M\xE0n 10"
+  environment: 3
+  boardWidth: 6
+  boardHeight: 3
+  slots:
+  - {fileID: 11400000, guid: 0e329dedc3b95e389134162b0c334c01, type: 2}
+  - {fileID: 11400000, guid: 8f12e5519306506b9cdbea32860e372a, type: 2}
+  - {fileID: 11400000, guid: 87d54bd0f980583fb029e7d844ad1bdb, type: 2}
+  - {fileID: 11400000, guid: a154f6e6efc0582186fa558a4348b81c, type: 2}
+  - {fileID: 11400000, guid: 0cbbe3ee123a556e86613a034d7240f3, type: 2}
+  - {fileID: 11400000, guid: da20a62f4b9c5889af2b4200f992c290, type: 2}
+  - {fileID: 11400000, guid: 37f7eadc4ffe5064b1d7e91d532c608a, type: 2}
+  - {fileID: 11400000, guid: fddb93dedee9543cbb6efef72a0fccfa, type: 2}
+  - {fileID: 11400000, guid: 0d66b730b61459d9802e53aa44a16868, type: 2}
+  - {fileID: 11400000, guid: d375b2bccd7c5aa28677ac09d7f5c1d0, type: 2}
+  - {fileID: 11400000, guid: 23fa5df679ab507c82117d9c9ec71a1a, type: 2}
+  - {fileID: 11400000, guid: e6c344a7c502530c9141d0e3c70d355e, type: 2}
+  plants:
+  - {fileID: 11400000, guid: 316e56f47c915d2583fb3c123a6fb924, type: 2}
+  - {fileID: 11400000, guid: 2348cf818deb53a48a5601c22f859a33, type: 2}
+  - {fileID: 11400000, guid: 178a3adbf03e5dc4b88d48354785a38b, type: 2}
+  - {fileID: 11400000, guid: 602a9df0bb4f542ca28ea8a802b9f736, type: 2}
+  - {fileID: 11400000, guid: ad1263413b6c5f29b1e6a8067689257a, type: 2}
+  - {fileID: 11400000, guid: 51045c3c259152b39b60047e4b9db9be, type: 2}
+  - {fileID: 11400000, guid: e628dbb3c279589a8e60cf45dcceaee4, type: 2}
+  - {fileID: 11400000, guid: dc01332cf6b75205a68e6fb0dbe634d7, type: 2}
+  - {fileID: 11400000, guid: 2a63479bd8635e5784dbd3e89e806035, type: 2}
+  - {fileID: 11400000, guid: 660e44a6ccc35180a9c3c8e18cf00986, type: 2}
+  - {fileID: 11400000, guid: 089f290bd9625df186ffd4865c9a8e1b, type: 2}
+  - {fileID: 11400000, guid: ef02375734f1578f8dbcd907ad89b936, type: 2}
+  lampCells:
+  - gridPosition: {x: 1, y: 0}
+  sprayCells: []
+  rainCovered: []
+  moveLimit: 24
+  threeStarMoves: 14
+  twoStarMoves: 17
+  referenceSolution:
+  - plantId: level-10-plant-0
+    slotId: level-10-slot-0
+  - plantId: level-10-plant-1
+    slotId: level-10-slot-1
+  - plantId: level-10-plant-2
+    slotId: level-10-slot-2
+  - plantId: level-10-plant-3
+    slotId: level-10-slot-3
+  - plantId: level-10-plant-4
+    slotId: level-10-slot-4
+  - plantId: level-10-plant-5
+    slotId: level-10-slot-5
+  - plantId: level-10-plant-6
+    slotId: level-10-slot-6
+  - plantId: level-10-plant-7
+    slotId: level-10-slot-7
+  - plantId: level-10-plant-8
+    slotId: level-10-slot-8
+  - plantId: level-10-plant-9
+    slotId: level-10-slot-9
+  - plantId: level-10-plant-10
+    slotId: level-10-slot-10
+  - plantId: level-10-plant-11
+    slotId: level-10-slot-11

@@ -1,0 +1,19 @@
+{
+  "name": "TreeMates.EditModeTests",
+  "rootNamespace": "TreeMates",
+  "references": [
+    "TreeMates.Runtime",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem",
+    "Unity.ugui",
+    "TreeMates.Data",
+    "TreeMates.Logic",
+    "FMODUnity"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}
