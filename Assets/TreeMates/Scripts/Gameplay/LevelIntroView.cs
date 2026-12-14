@@ -17,6 +17,9 @@ namespace TreeMates
         private Transform fixtures;
         private NpcView npc;
         private Transform weather;
+        private float walkCeiling;
+        private float npcHalfWidth;
+        private float leftPotEdge;
         private RectTransform skipArea;
         private CampaignOnboarding onboarding;
         private bool ended;
@@ -147,7 +150,12 @@ namespace TreeMates
             npc.Configure(environment == EnvironmentType.Spray || environment == EnvironmentType.Night);
             npc.HoldTool(level.Definition.environment);
             GameAudio.Instance?.StartAmbience(level.Definition);
-            npc.transform.position = new Vector3(ViewPoint(0f, .5f).x - 1f, 4.45f);
+            if (controller.UsesCampaignUI)
+            {
+                FitFarmer(environment);
+            }
+            var entryX = ViewPoint(0f, .5f).x - Mathf.Max(1f, npcHalfWidth);
+            npc.transform.position = new Vector3(entryX, controller.UsesCampaignUI ? walkCeiling : 4.45f);
 
             switch (environment)
             {
@@ -174,7 +182,9 @@ namespace TreeMates
             yield return WalkTo(() => new Vector2(-2.7f, 4.45f), .58f);
             var sun = new GameObject("SunRays").transform;
             sun.SetParent(weather, false);
-            sun.position = ViewPoint(.82f, .82f);
+            sun.position = controller.UsesCampaignUI
+                ? new Vector2(controller.BoardArea.center.x, (CampaignGameplayUI.HeaderBottomWorld + controller.BoardArea.yMax) * .5f)
+                : ViewPoint(.82f, .82f);
             var gold = new Color(1f, .83f, .42f, .65f);
             for (var i = 0; i < 7; i++)
             {
@@ -400,12 +410,79 @@ namespace TreeMates
             }
         }
 
+        private void FitFarmer(EnvironmentType environment)
+        {
+            var floor = controller.BoardArea;
+            var gap = CampaignLayout.Gap / 100f;
+            var bounds = new Bounds(npc.transform.position, Vector3.zero);
+            foreach (var sprite in npc.GetComponentsInChildren<SpriteRenderer>())
+            {
+                bounds.Encapsulate(sprite.bounds);
+            }
+
+            var height = bounds.max.y - npc.transform.position.y;
+            npcHalfWidth = Mathf.Max(bounds.max.x - npc.transform.position.x, npc.transform.position.x - bounds.min.x);
+            var topPotEdge = floor.yMin;
+            leftPotEdge = floor.xMax;
+            foreach (var pot in pots)
+            {
+                var halfPot = pot.transform.lossyScale.x * .5f;
+                topPotEdge = Mathf.Max(topPotEdge, pot.transform.position.y + halfPot);
+                leftPotEdge = Mathf.Min(leftPotEdge, pot.transform.position.x - halfPot);
+            }
+
+            // Walk beside the first row on sunny days, or across the reserved fixture row.
+            var fit = 1f;
+            var cells = environment == EnvironmentType.Spray ? level.Definition.sprayCells : level.Definition.lampCells;
+            if (cells != null && cells.Length > 0 && cells[0].gridPosition.y < 0)
+            {
+                fit = (floor.yMax - topPotEdge - 2f * gap) / height;
+            }
+            else if (environment == EnvironmentType.Sun)
+            {
+                fit = (leftPotEdge - floor.xMin - 2f * gap) / (2f * npcHalfWidth);
+            }
+            if (fit <= 0f || fit > 1f)
+            {
+                fit = 1f;
+            }
+            npc.transform.localScale *= fit;
+            npcHalfWidth *= fit;
+            walkCeiling = floor.yMax - height * fit - gap;
+        }
+
+        private Vector2 WalkDestination(Vector2 target)
+        {
+            if (!controller.UsesCampaignUI)
+            {
+                return target;
+            }
+
+            var definition = level.Definition;
+            var gap = CampaignLayout.Gap / 100f;
+            if (definition.environment == EnvironmentType.Spray || definition.IsNight)
+            {
+                var cells = definition.IsNight ? definition.lampCells : definition.sprayCells;
+                if (cells != null && cells.Length > 0)
+                {
+                    target.x = FirstFixturePosition(cells).x - controller.CellSize * .5f - npcHalfWidth;
+                }
+            }
+            else if (definition.environment == EnvironmentType.Sun)
+            {
+                target.x = Mathf.Min(target.x, leftPotEdge - npcHalfWidth - gap);
+            }
+            target.x = Mathf.Max(target.x, controller.BoardArea.xMin + npcHalfWidth + gap);
+            target.y = Mathf.Min(target.y, walkCeiling);
+            return target;
+        }
+
         private IEnumerator WalkTo(Func<Vector2> target, float duration)
         {
             var start = npc.transform.position;
             yield return Tween(duration, t =>
             {
-                npc.transform.position = Vector3.Lerp(start, target(), t);
+                npc.transform.position = Vector3.Lerp(start, WalkDestination(target()), t);
                 npc.Walk(t);
             });
         }
@@ -471,8 +548,11 @@ namespace TreeMates
             {
                 skipArea = CreateOverlayLayer(canvas, "IntroSafeArea");
                 UpdateSafeArea();
-                UiSkin.Button(skipArea, "SkipIntroButton", Strings.Get("skipIntro"), new Vector2(356, 660),
-                    new Vector2(244, 120), UiSkin.Cream, SkipWeather, 42);
+                var size = new Vector2(244, CampaignLayout.TouchSize);
+                var x = (CampaignLayout.ContentWidth - GameTuning.Current.gameplaySeedCounterSize.x) * .5f;
+                var y = CampaignGameplayUI.HeaderBottomWorld * 100f - CampaignLayout.Gap - size.y * .5f;
+                UiSkin.Button(skipArea, "SkipIntroButton", Strings.Get("skipIntro"), new Vector2(x, y),
+                    size, UiSkin.Cream, SkipWeather, 42);
                 return;
             }
 

@@ -31,6 +31,10 @@ namespace TreeMates
         private Transform focus;
         private Vector2 focusSize;
         private PlantRuntime inspected;
+        private SlotRuntime[] watered;
+        private Vector2Int sprinklerCell;
+        private Image[,] guideDrops;
+        private RectTransform otherDiagonal;
         private bool advanced;
         private bool skipped;
 
@@ -117,7 +121,24 @@ namespace TreeMates
 
             var topic = Topic(level.LevelId);
             var started = Time.realtimeSinceStartup;
-            if (WishFor(topic, out var type))
+            if (topic == "night")
+            {
+                // Older profiles may already have seen one half of the combined lesson.
+                if (!Seen(LessonKey))
+                {
+                    yield return Teach(topic, plants, pots);
+                    Close();
+                }
+
+                var light = FindPlantWithNeed(plants, PlantNeedType.Light);
+                if (!skipped && light && !Seen(NeedKey(PlantNeedType.Light)))
+                {
+                    yield return ExplainWish(light.Definition.color,
+                        light.Definition.needs.Find(n => n.type == PlantNeedType.Light));
+                }
+                Remember(NeedKey(PlantNeedType.Light));
+            }
+            else if (WishFor(topic, out var type))
             {
                 var plant = FindPlantWithNeed(plants, type);
                 if (!plant)
@@ -158,17 +179,12 @@ namespace TreeMates
                 case "c1-l06": return "hint";
                 case "c1-l08": return "extra_moves";
                 case "c2-l01": return "near";
-                case "c2-l02": return "near_circle";
                 case "c2-l03": return "sprinkler";
-                case "c2-l04": return "near_star";
                 case "c2-l05": return "soil";
-                case "c2-l06": return "near_drop";
                 case "c3-l01": return "avoid";
-                case "c3-l02": return "board_with_holes";
                 case "c3-l05": return "rain";
                 case "c4-l01": return "near_two";
                 case "c4-l07": return "night";
-                case "c4-l10": return "light";
                 case "c5-l01": return "avoid_two";
                 default: return "";
             }
@@ -179,7 +195,6 @@ namespace TreeMates
             switch (topic)
             {
                 case "near": type = PlantNeedType.Near; return true;
-                case "light": type = PlantNeedType.Light; return true;
                 case "avoid": type = PlantNeedType.Avoid; return true;
                 default: type = default; return false;
             }
@@ -188,11 +203,19 @@ namespace TreeMates
         internal bool HasBoardLessons(PlantRuntime[] plants)
         {
             var topic = Topic(level.LevelId);
-            return controller.UsesCampaignUI && canvas && controller.WorldCamera && topic.Length > 0 &&
-                !Seen(LessonKey) && (!WishFor(topic, out var type) || !Seen(NeedKey(type)));
+            if (!controller.UsesCampaignUI || !canvas || !controller.WorldCamera || topic.Length == 0)
+            {
+                return false;
+            }
+            if (topic == "night")
+            {
+                return !Seen(LessonKey) || !Seen(NeedKey(PlantNeedType.Light));
+            }
+            return !Seen(LessonKey) && (!WishFor(topic, out var type) || !Seen(NeedKey(type)));
         }
 
-        private string LessonKey => Prefix + "Lesson." + level.LevelId + (level.LevelId == "c1-l06" ? ".hint" : "");
+        private string LessonKey => Prefix + "Lesson." + level.LevelId +
+            (level.LevelId == "c1-l06" ? ".hint" : level.LevelId == "c2-l03" ? ".wet" : "");
 
         private static PlantRuntime FindPlantWithNeed(PlantRuntime[] plants, PlantNeedType type)
         {
@@ -210,13 +233,7 @@ namespace TreeMates
 
             spotlightTexture = MakeSpotlightTexture();
             spotlight = TexturePicture("Spotlight", spotlightTexture, Vector2.zero);
-            target = UiSkin.Rect(safeArea, "TutorialTarget", Vector2.zero, Vector2.zero);
-            var hit = target.gameObject.AddComponent<TutorialTargetImage>();
-            hit.color = Color.clear;
-            hit.canvasRenderer.cullTransparentMesh = false;
-            var button = UiSkin.AttachButton(hit, () => advanced = true);
-            button.transition = Selectable.Transition.None;
-            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            target = CreateTutorialTarget("TutorialTarget");
 
             var bubbleSize = new Vector2(760, 302);
             speech = UiSkin.Rect(safeArea, "TutorialBubble", Vector2.zero, bubbleSize);
@@ -259,24 +276,6 @@ namespace TreeMates
                 case "swap":
                     yield return TeachSwap(plants, pots);
                     break;
-                case "near_circle":
-                case "near_star":
-                case "near_drop":
-                    var subject = FindPlantWithNeed(plants, PlantNeedType.Near);
-                    var targetColor = subject.Definition.needs.Find(n => n.type == PlantNeedType.Near).color;
-                    var matchingPlant = Array.Find(plants, p => p != subject && p.Definition.color == targetColor);
-                    yield return PointTo(matchingPlant.transform, Vector2.one * 1.5f, Strings.Get("tutorial_" + lesson));
-                    if (!skipped)
-                    {
-                        var targetPot = SolutionPot(matchingPlant, pots);
-                        yield return MovePlant(matchingPlant, targetPot, targetPot.transform, "tutorialPot");
-                    }
-                    if (!skipped)
-                    {
-                        var subjectPot = SolutionPot(subject, pots);
-                        yield return MovePlant(subject, subjectPot, subjectPot.transform, "tutorialNextTo");
-                    }
-                    break;
                 case "reset":
                 case "hint":
                 case "extra_moves":
@@ -290,13 +289,13 @@ namespace TreeMates
                     yield return PointTo(counter, Vector2.zero, Strings.Format("tutorialMoves", level.MoveLimit));
                     break;
                 case "sprinkler":
+                    yield return TeachSprinkler(pots);
+                    break;
                 case "night":
-                    var sprinkler = lesson == "sprinkler";
-                    var fixture = GameObject.Find(sprinkler ? "Sprinkler" : "Lamp");
-                    if (fixture)
+                    var lamp = GameObject.Find("Lamp");
+                    if (lamp)
                     {
-                        yield return PointTo(fixture.transform, Vector2.one * controller.CellSize,
-                            Strings.Get(sprinkler ? "tutorialSprinkler" : "tutorialNight"));
+                        yield return PointTo(lamp.transform, Vector2.one * controller.CellSize, Strings.Get("tutorialNight"));
                     }
                     break;
                 case "rain":
@@ -310,9 +309,6 @@ namespace TreeMates
                             yield return PointTo(dry.transform, Vector2.one, Strings.Get("tutorialCover"));
                         }
                     }
-                    break;
-                case "board_with_holes":
-                    yield return TeachHole();
                     break;
             }
 
@@ -389,6 +385,128 @@ namespace TreeMates
             yield return PointTo(plant.transform, Vector2.one * 1.65f, Strings.Get("tutorialMood"), true);
         }
 
+        private RectTransform CreateTutorialTarget(string name)
+        {
+            var rect = UiSkin.Rect(safeArea, name, Vector2.zero, Vector2.zero);
+            var hit = rect.gameObject.AddComponent<TutorialTargetImage>();
+            hit.color = Color.clear;
+            hit.canvasRenderer.cullTransparentMesh = false;
+            var button = UiSkin.AttachButton(hit, () => advanced = true);
+            button.transition = Selectable.Transition.None;
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            return rect;
+        }
+
+        private IEnumerator TeachSprinkler(SlotRuntime[] pots)
+        {
+            // Only point at wet pots. The tap reveals the second part without placing a plant.
+            var board = level.Definition;
+            sprinklerCell = board.sprayCells[0].gridPosition;
+            watered = pots.Where(p => new BoardConditions(board, p.Index).IsWet)
+                .OrderBy(p => p.Definition.gridPosition.x).ToArray();
+            var straight = Array.Find(watered, p => p.Definition.gridPosition.x == sprinklerCell.x);
+            var diagonal = Array.FindLast(watered, p => p.Definition.gridPosition.x != sprinklerCell.x);
+            if (!straight || !diagonal)
+            {
+                watered = null;
+                yield break;
+            }
+
+            spotlight.gameObject.SetActive(false);
+            var tuning = GameTuning.Current;
+            guideDrops = new Image[watered.Length, tuning.sprinklerGuideDrops];
+            for (var row = 0; row < watered.Length; row++)
+            {
+                for (var i = 0; i < guideDrops.GetLength(1); i++)
+                {
+                    var drop = Art(safeArea, $"SprinklerGuideDrop_{row}_{i}", PrototypeArt.Shape("Drop"),
+                        Vector2.zero, Vector2.zero, false);
+                    drop.raycastTarget = false;
+                    drop.color = tuning.sprinklerGuideColor;
+                    guideDrops[row, i] = drop;
+                }
+            }
+
+            ShowWaterPaths(false);
+            yield return PointTo(straight.transform, Vector2.one, Strings.Get("tutorialSprinkler"));
+            if (!skipped)
+            {
+                ShowWaterPaths(true);
+                yield return PointTo(diagonal.transform, Vector2.one, Strings.Get("tutorialSprinklerDiagonal"));
+            }
+        }
+
+        private void ShowWaterPaths(bool diagonal)
+        {
+            if (diagonal)
+            {
+                otherDiagonal = CreateTutorialTarget("OtherWetPot");
+            }
+            for (var row = 0; row < watered.Length; row++)
+            {
+                var pot = watered[row];
+                var visible = (pot.Definition.gridPosition.x != sprinklerCell.x) == diagonal;
+                pot.GetComponent<SlotView>().SetWishGlow(visible, true);
+                for (var i = 0; i < guideDrops.GetLength(1); i++)
+                {
+                    guideDrops[row, i].enabled = visible;
+                }
+            }
+        }
+
+        // Keep the can, all wet rims and the water paths visible when the viewport changes.
+        private void PositionWaterPaths()
+        {
+            var camera = controller.WorldCamera;
+            var screen = (Vector2)PortraitViewport.Size;
+            var area = PortraitViewport.SafeArea;
+            var scale = PortraitViewport.FitScale(area);
+            Vector2 Project(Vector3 world) =>
+                (Vector2.Scale(camera.WorldToViewportPoint(world), screen) - area.center) / scale;
+            var center = Project(focus.position);
+            var cell = controller.CellSize * screen.y / (2f * camera.orthographicSize * scale);
+            var screenLow = -area.center / scale;
+            var screenHigh = (screen - area.center) / scale;
+            var source = Project(controller.GridPosition(sprinklerCell));
+            var min = new Vector2(Project(watered[0].transform.position).x, center.y) - Vector2.one * cell * .5f;
+            var max = new Vector2(Project(watered[watered.Length - 1].transform.position).x, source.y)
+                + Vector2.one * cell * .5f;
+            PlaceShade(0, screenLow, new Vector2(min.x, screenHigh.y));
+            PlaceShade(1, new Vector2(max.x, screenLow.y), screenHigh);
+            PlaceShade(2, new Vector2(min.x, screenLow.y), new Vector2(max.x, min.y));
+            PlaceShade(3, new Vector2(min.x, max.y), new Vector2(max.x, screenHigh.y));
+
+            var tuning = GameTuning.Current;
+            var phase = tuning.reduceUiMotion ? .5f :
+                Mathf.Repeat(Time.unscaledTime / tuning.sprinklerGuideSeconds, 1f);
+            var size = Vector2.one * (cell * tuning.sprinklerGuideDropSize);
+            var count = guideDrops.GetLength(1);
+            for (var row = 0; row < watered.Length; row++)
+            {
+                if (!guideDrops[row, 0].enabled)
+                {
+                    continue;
+                }
+                var rim = Project(watered[row].transform.position) + Vector2.up * size.y;
+                var start = source + Vector2.down * size.y;
+                for (var i = 0; i < count; i++)
+                {
+                    var position = Vector2.Lerp(start, rim, (i + phase) / count);
+                    TreeMatesArt.Place(guideDrops[row, i].rectTransform, position, size);
+                }
+            }
+
+            TreeMatesArt.Place(target, center, Vector2.one * cell);
+            speech.anchoredPosition = new Vector2(source.x, max.y + speech.rect.height * .5f);
+            if (otherDiagonal)
+            {
+                TreeMatesArt.Place(otherDiagonal, Project(watered[0].transform.position), Vector2.one * cell);
+            }
+            var direction = otherDiagonal ? -1f : 1f;
+            hand.localScale = new Vector3(direction, 1f, 1f);
+            hand.anchoredPosition = center + Vector2.left * (direction * (cell * .35f + hand.rect.width * .5f - handNudge)) + Vector2.down * cell * .2f;
+        }
+
         private IEnumerator TeachSoil(SlotRuntime[] pots)
         {
             var wet = Array.Find(pots, pot => new BoardConditions(level.Definition, pot.Index).IsWet);
@@ -406,31 +524,6 @@ namespace TreeMates
             if (!skipped)
             {
                 Remember(NeedKey(PlantNeedType.Soil));
-            }
-        }
-
-        private IEnumerator TeachHole()
-        {
-            var board = level.Definition;
-            for (var y = 1; y < board.boardHeight - 1; y++)
-            {
-                for (var x = 1; x < board.boardWidth - 1; x++)
-                {
-                    var cell = new Vector2Int(x, y);
-                    if (Array.Exists(board.slots, s => s.gridPosition == cell) ||
-                        Array.Exists(board.sprayCells, s => s.gridPosition == cell) ||
-                        Array.Exists(board.lampCells, s => s.gridPosition == cell))
-                    {
-                        continue;
-                    }
-
-                    var marker = new GameObject("TutorialHole");
-                    marker.transform.SetParent(transform);
-                    marker.transform.position = controller.GridPosition(cell);
-                    yield return PointTo(marker.transform, Vector2.one * controller.CellSize, Strings.Get("tutorialHole"));
-                    Destroy(marker);
-                    yield break;
-                }
             }
         }
 
@@ -567,6 +660,11 @@ namespace TreeMates
             }
 
             blocker.color = Color.clear;
+            if (watered != null)
+            {
+                PositionWaterPaths();
+                return;
+            }
             Vector2 screenMin;
             Vector2 screenMax;
             if (focus is RectTransform rect)
@@ -734,6 +832,19 @@ namespace TreeMates
         private void Close()
         {
             focus = null;
+            if (watered != null)
+            {
+                foreach (var pot in watered)
+                {
+                    if (pot)
+                    {
+                        pot.GetComponent<SlotView>().SetWishGlow(false, false);
+                    }
+                }
+                watered = null;
+                otherDiagonal = null;
+                guideDrops = null;
+            }
             if (overlay)
             {
                 overlay.gameObject.SetActive(false);

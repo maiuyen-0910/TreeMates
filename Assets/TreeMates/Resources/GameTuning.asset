@@ -19,6 +19,13 @@ MonoBehaviour:
   rainSeconds: 2
   rainClearSeconds: 0.8
   rainDropCount: 96
+  mapCenterOffset: 340
+  mapRowPitch: 365
+  mapPathWidth: 62
+  mapPathColor: {r: 1, g: 0.84, b: 0.53, a: 1}
+  maxFloorTop: 4.75
+  minWishStripScale: 0.76
+  trayArrowSize: 52
   maxCellSize: 2.6
   minRowPitch: 0.85
   trayWidth: 10

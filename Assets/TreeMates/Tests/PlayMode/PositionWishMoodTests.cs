@@ -11,6 +11,59 @@ namespace TreeMates
     /// <summary>Drags plants into pots like a player and checks the glow against pot wishes and the face (GDD 2.3, 2.8).</summary>
     public sealed class PositionWishMoodTests
     {
+        // Independent board check: use grid distances and project the other plant's position after a swap.
+        internal static bool ExpectedGlow(LevelDefinition board, int[] before, int plant, int target)
+        {
+            if (board.slots[target].isLocked)
+            {
+                return false;
+            }
+            var needs = board.plants[plant].needs;
+            var eligible = needs.Count == 0;
+            var from = System.Array.IndexOf(before, plant);
+            foreach (var need in needs)
+            {
+                if (NeedEvaluator.IsPotWish(need.type))
+                {
+                    if (!NeedEvaluator.EvaluateNeed(need, target, board, before))
+                    {
+                        return false;
+                    }
+                    eligible = true;
+                    continue;
+                }
+                if (board.chapterIndex < 3)
+                {
+                    continue;
+                }
+
+                eligible = true;
+                var present = false;
+                var adjacent = false;
+                for (var i = 0; i < before.Length; i++)
+                {
+                    var other = before[i];
+                    if (other < 0 || other == plant || board.plants[other].color != need.color)
+                    {
+                        continue;
+                    }
+                    var next = i == target ? from : i;
+                    if (next < 0)
+                    {
+                        return false;
+                    }
+                    var delta = board.slots[next].gridPosition - board.slots[target].gridPosition;
+                    present = true;
+                    adjacent |= Mathf.Abs(delta.x) + Mathf.Abs(delta.y) == 1;
+                }
+                if (present && adjacent != (need.type == PlantNeedType.Near))
+                {
+                    return false;
+                }
+            }
+            return eligible;
+        }
+
         [UnityTest]
         [Timeout(900000)]
         public IEnumerator GlowingPotsMeetPotWishesAndAgreeWithTheFace()
@@ -45,7 +98,7 @@ namespace TreeMates
                         var occupancy = game.State.OccupancySnapshot();
                         Assert.IsTrue(game.Placement.BeginDrag(plant), definition.levelId);
                         var glowing = slot.GetComponent<SlotView>().IsWishGlowing;
-                        var expected = NeedEvaluator.FitsPot(definition, plantIndex, slotIndex);
+                        var expected = ExpectedGlow(definition, occupancy, plantIndex, slotIndex);
                         game.Placement.TryResolve(plant, slot.transform.position);
                         yield return null;
                         drops++;

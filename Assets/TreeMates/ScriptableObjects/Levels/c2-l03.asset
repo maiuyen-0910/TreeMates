@@ -1,5 +1,64 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6532931686180966140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_5
+  m_EditorClassIdentifier: 
+  plantId: c2-l03-plant-5
+  displayName: 
+  sprite: {fileID: 0}
+  color: 2
+  needs: []
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &-6074567036024750499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_5
+  m_EditorClassIdentifier: 
+  slotId: c2-l03-slot-5
+  gridPosition: {x: 2, y: 1}
+  isLocked: 0
+--- !u!114 &-2348493721205765763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Plant_4
+  m_EditorClassIdentifier: 
+  plantId: c2-l03-plant-4
+  displayName: 
+  sprite: {fileID: 0}
+  color: 0
+  needs: []
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19,25 +78,29 @@ MonoBehaviour:
   levelId: c2-l03
   displayName: 
   environment: 2
-  boardWidth: 2
+  boardWidth: 3
   boardHeight: 2
   slots:
   - {fileID: 11400100}
   - {fileID: 11400101}
   - {fileID: 11400102}
   - {fileID: 11400103}
+  - {fileID: 245592159998213117}
+  - {fileID: -6074567036024750499}
   plants:
   - {fileID: 11400200}
   - {fileID: 11400201}
   - {fileID: 11400202}
   - {fileID: 11400203}
+  - {fileID: -2348493721205765763}
+  - {fileID: -6532931686180966140}
   lampCells: []
   sprayCells:
-  - gridPosition: {x: 0, y: -1}
+  - gridPosition: {x: 1, y: -1}
   rainCovered: []
-  moveLimit: 12
-  threeStarMoves: 6
-  twoStarMoves: 9
+  moveLimit: 14
+  threeStarMoves: 8
+  twoStarMoves: 11
   referenceSolution:
   - plantId: c2-l03-plant-0
     slotId: c2-l03-slot-0
@@ -47,6 +110,10 @@ MonoBehaviour:
     slotId: c2-l03-slot-2
   - plantId: c2-l03-plant-3
     slotId: c2-l03-slot-3
+  - plantId: c2-l03-plant-4
+    slotId: c2-l03-slot-4
+  - plantId: c2-l03-plant-5
+    slotId: c2-l03-slot-5
 --- !u!114 &11400100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90,7 +157,7 @@ MonoBehaviour:
   m_Name: Pot_2
   m_EditorClassIdentifier: 
   slotId: c2-l03-slot-2
-  gridPosition: {x: 0, y: 1}
+  gridPosition: {x: 2, y: 0}
   isLocked: 0
 --- !u!114 &11400103
 MonoBehaviour:
@@ -105,7 +172,7 @@ MonoBehaviour:
   m_Name: Pot_3
   m_EditorClassIdentifier: 
   slotId: c2-l03-slot-3
-  gridPosition: {x: 1, y: 1}
+  gridPosition: {x: 0, y: 1}
   isLocked: 0
 --- !u!114 &11400200
 MonoBehaviour:
@@ -201,3 +268,18 @@ MonoBehaviour:
   hasHealthState: 0
   healthState: 0
   tint: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &245592159998213117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d7e3cbe01d56b47a088c149fc75e96, type: 3}
+  m_Name: Pot_4
+  m_EditorClassIdentifier: 
+  slotId: c2-l03-slot-4
+  gridPosition: {x: 1, y: 1}
+  isLocked: 0

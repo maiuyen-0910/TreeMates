@@ -13,7 +13,6 @@ namespace TreeMates
         private const float FooterHeight = 92f;
         private const float FooterGap = 60f;
         private const int MapColumns = 4;
-        private const float MapRowHeight = 256f;
         private static int requestedMap;
         private static string requestedLevelReveal;
         private RectTransform root;
@@ -239,53 +238,51 @@ namespace TreeMates
         private void ShowMap(ChapterDefinition chapter, string reveal = null)
         {
             NewPage("LevelMap");
-            SetPaperBackdrop();
-            var hero = chapter.index == 1 ? ArtLibrary.Find("FigmaUI/ApprovedScreens/shop_map_hero", false) : null;
-            var rowHeight = hero ? 201f : MapRowHeight;
-            var rows = Mathf.CeilToInt(chapter.levels.Length / (float)MapColumns);
-            var scroll = CampaignLayout.VerticalScroll(page, "LevelViewport", "LevelNodes", (rows + 1) * rowHeight);
-            var nodes = scroll.content;
-            if (hero)
-            {
-                var art = TreeMatesArt.Picture(page, "ShopMapHero", "", new Vector2(0, 507), new Vector2(1080, 517));
-                art.sprite = hero;
-                UiSkin.Logo(page, "MapLogo", new Vector2(0, 780), new Vector2(585, 151), 84);
-                var top = scroll.viewport.offsetMax;
-                scroll.viewport.offsetMax = new Vector2(top.x, -745f);
-            }
-            var path = UiSkin.Image(nodes, "GardenPath", "Map/Path", Vector2.zero,
-                new Vector2(nodes.rect.width, rows * rowHeight),
-                UiSkin.Cream);
-            if (!TreeMatesArt.LoadCampaignSprite("Map/Path"))
-            {
-                path.sprite = CampaignArt.Path;
-                path.color = Color.white;
-            }
+            backdrop.color = Color.white;
+            SetCoverSprite(backdrop, chapter.index, chapter.dayBackground);
             Header(Strings.ChapterTitle(chapter), ShowChapters);
-            if (hero && page.Find("ChapterTopBar") is RectTransform header)
-            {
-                header.anchoredPosition = Vector2.down * 663f;
-            }
+
+            var tuning = GameTuning.Current;
+            var size = new Vector2(CampaignLayout.ContentWidth, tuning.mapRowPitch * (chapter.levels.Length / MapColumns));
+            var viewport = UiSkin.Rect(page, "LevelViewport", Vector2.down * tuning.mapCenterOffset, size);
+            var nodes = UiSkin.Rect(viewport, "LevelNodes", Vector2.zero, size);
+            var path = UiSkin.Rect(nodes, "GardenPath", Vector2.zero, size);
+            var previous = Vector2.zero;
             using (var progress = new LevelProgressService(catalog, null))
             {
                 var current = Array.FindIndex(chapter.levels, level => PlayerProgress.Shared.BestStars(level.levelId) == 0);
                 for (var i = 0; i < chapter.levels.Length; i++)
                 {
                     var level = chapter.levels[i];
+                    var row = i / MapColumns;
+                    var column = row % 2 == 0 ? i % MapColumns : MapColumns - 1 - i % MapColumns;
+                    var at = new Vector2(((column + .5f) / MapColumns - .5f) * size.x,
+                        size.y * .5f - (row + .5f) * tuning.mapRowPitch);
+                    if (i > 0)
+                    {
+                        ConnectPots(path, i, previous, at);
+                    }
+                    previous = at;
                     var unlocked = progress.IsUnlocked(Array.IndexOf(catalog.levels, level));
-                    CreatePot(nodes, level, i, unlocked, i == current && unlocked, level.levelId == reveal, rowHeight);
+                    CreatePot(nodes, level, at, unlocked, i == current && unlocked, level.levelId == reveal);
                 }
             }
         }
 
-        private void CreatePot(RectTransform nodes, LevelDefinition level, int index, bool unlocked, bool active,
-            bool reveal, float rowHeight)
+        private static void ConnectPots(RectTransform path, int index, Vector2 from, Vector2 to)
         {
-            var row = index / MapColumns;
-            var column = row % 2 == 0 ? index % MapColumns : MapColumns - 1 - index % MapColumns;
+            var delta = to - from;
+            var width = GameTuning.Current.mapPathWidth;
+            var link = TreeMatesArt.Picture(path, "PathLink" + index, "", (from + to) * .5f,
+                new Vector2(delta.magnitude, width));
+            link.sprite = CampaignArt.MapLink(Mathf.RoundToInt(delta.magnitude), width, GameTuning.Current.mapPathColor);
+            link.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
+        }
+
+        private void CreatePot(RectTransform nodes, LevelDefinition level, Vector2 at, bool unlocked, bool active,
+            bool reveal)
+        {
             var size = level.kind == LevelKind.Challenge ? 196f : 170f;
-            var at = new Vector2(((column + .5f) / MapColumns - .5f) * nodes.rect.width,
-                nodes.rect.height * .5f - (row + .77f) * rowHeight);
             if (active)
             {
                 UiSkin.Image(nodes, "CurrentOutline", "Map/CurrentOutline", at + Vector2.down * 13,

@@ -105,10 +105,11 @@ namespace TreeMates
         {
             if (!board || !board.WorldCamera) return;
             var camera = board.WorldCamera;
-            var halfWidth = camera.aspect * camera.orthographicSize;
-            var scale = Mathf.Clamp((2f * halfWidth - .3f) / width, .01f, 1f);
+            var center = board.UsesCampaignUI ? board.BoardArea.center.x : camera.transform.position.x;
+            var space = board.UsesCampaignUI ? board.BoardArea.width : 2f * camera.aspect * camera.orthographicSize - .3f;
+            var scale = Mathf.Clamp(space / width, .01f, board.UsesCampaignUI ? board.WishStripScale : 1f);
             panel.localScale = Vector3.one * scale;
-            panel.position = new Vector3(camera.transform.position.x, board.WishStripY, 0);
+            panel.position = new Vector3(center, board.WishStripY, 0);
         }
 
         private void Build(IReadOnlyList<PlantNeed> needs)

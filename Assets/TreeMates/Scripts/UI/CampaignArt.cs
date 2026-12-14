@@ -64,27 +64,23 @@ namespace TreeMates
                 p => SceneColor(wall, floor, p), 288, 512);
         }
 
-        internal static Sprite Path => Paint("Map/Path", PathColor, 216, 260);
-
-        private static Color PathColor(Vector2 p)
+        // One trail strip per distinct spacing, shared by all five maps.
+        internal static Sprite MapLink(int length, int width, Color sand)
         {
-            p = Vector2.Scale(p, new Vector2(540, 650)) + new Vector2(0, -85);
-            var nearest = float.MaxValue;
-            for (var row = 0; row < 5; row++)
+            var edge = Color.Lerp(UiSkin.Ink, sand, .19f);
+            var rim = Color.Lerp(sand, Color.white, .45f);
+            var shadow = Color.Lerp(sand, edge, .27f);
+            var key = $"Map/Link/{length}/{width}/{(Color32)sand}";
+            return Paint(key, p =>
             {
-                var y = 415 - row * 256;
-                var dx = Mathf.Max(0, Mathf.Abs(p.x) - 325);
-                nearest = Mathf.Min(nearest, new Vector2(dx, p.y - y).magnitude);
-                var side = row % 2 == 0 ? 1f : -1f;
-                if (row < 4 && p.x * side >= 325)
-                {
-                    var centerY = y - 128;
-                    var distance = Mathf.Abs(new Vector2(p.x * side - 325, p.y - centerY).magnitude - 128);
-                    nearest = Mathf.Min(nearest, distance);
-                }
-            }
-
-            return Edge((48 - nearest) / 100f, PrototypeArt.Hex("F1D8A1"));
+                var y = Mathf.Abs(p.y);
+                var fill = Color.Lerp(sand, rim, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.58f, .73f, y)));
+                fill = Color.Lerp(fill, shadow, Mathf.InverseLerp(.72f, .86f, y));
+                var steps = Mathf.Round(length / (width * .7f));
+                var dot = new Vector2((Mathf.Repeat(p.x * steps * .5f + .5f, 1f) - .5f) * 1.4f, p.y);
+                fill = Color.Lerp(fill, rim, Mathf.InverseLerp(.23f, .16f, dot.magnitude));
+                return Color.Lerp(fill, edge, Mathf.InverseLerp(.84f, .9f, y));
+            }, length, width);
         }
 
         internal static Sprite Tray => ArtLibrary.Load("Widgets/tray", () => UiSkin.FrameSprite(Wood, 36));

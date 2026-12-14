@@ -216,6 +216,60 @@ namespace TreeMates
         }
 
         [UnityTest]
+        public IEnumerator NeighbourGuidesFollowPlacedColoursWithoutChangingEarlierChapters()
+        {
+            var skip = GameplayController.SkipIntroForTests;
+            GameplayController.SkipIntroForTests = true;
+            try
+            {
+                GameSession.RequestLevel("c3-l01");
+                yield return SceneManager.LoadSceneAsync("Gameplay");
+                var game = Object.FindObjectOfType<GameplayController>();
+                yield return null;
+                TapPlant(game, Plant(0));
+                AssertGlowingSlots(0, 1, 2, 3);
+                Assert.IsTrue(game.Game.TryPlace(1, 0));
+                AssertGlowingSlots(3);
+                Assert.IsTrue(game.Game.TryPlace(1, 1));
+                AssertGlowingSlots(2);
+                Assert.IsTrue(game.Game.ReturnToTray(1));
+                AssertGlowingSlots(0, 1, 2, 3);
+                TapPlant(game, Plant(0));
+                AssertNoPositionGlows();
+
+                Assert.IsTrue(game.LoadLevel("c4-l01"));
+                yield return null;
+                TapPlant(game, Plant(0));
+                AssertGlowingSlots(0, 1, 2, 3);
+                Assert.IsTrue(game.Game.TryPlace(1, 1));
+                AssertGlowingSlots(0, 3);
+                Assert.IsTrue(game.Game.TryPlace(2, 2));
+                AssertGlowingSlots(0, 3);
+                Assert.IsTrue(game.Game.TryPlace(2, 3));
+                AssertNoPositionGlows();
+                TapPlant(game, Plant(0));
+                AssertNoPositionGlows();
+
+                Assert.IsTrue(game.LoadLevel("c2-l01"));
+                yield return null;
+                TapPlant(game, Plant(System.Array.FindIndex(game.State.Definition.plants, p => p.needs.Count > 0)));
+                AssertNoPositionGlows();
+                Assert.AreEqual(0, game.State.MovesUsed);
+            }
+            finally
+            {
+                GameplayController.SkipIntroForTests = skip;
+            }
+        }
+
+        private static void AssertGlowingSlots(params int[] expected)
+        {
+            var actual = Object.FindObjectsOfType<SlotRuntime>()
+                .Where(pot => pot.GetComponent<SlotView>().IsWishGlowing).Select(pot => pot.Index);
+            CollectionAssert.AreEquivalent(expected, actual);
+        }
+
+        [UnityTest]
         public IEnumerator PositionGlowsMatchAllWishesWithoutChangingSoil()
         {
             GameSession.RequestLevel("c5-l07");
@@ -346,6 +400,7 @@ namespace TreeMates
                 var catalog = Resources.Load<LevelCatalog>("GameCatalog");
                 Assert.AreEqual(60, catalog.levels.Length);
                 int plants = 0, wishes = 0, positions = 0, max = 0, doubles = 0, onlyPosition = 0;
+                var glowChecks = 0;
                 foreach (var board in catalog.levels)
                 {
                     Assert.IsTrue(controller.LoadLevel(board.levelId), board.levelId);
@@ -380,6 +435,12 @@ namespace TreeMates
                                 Assert.AreEqual(1f, ring.color.a, pair.plantId);
                             }
                         }
+                        foreach (var pot in targets)
+                        {
+                            glowChecks++;
+                            Assert.AreEqual(PositionWishMoodTests.ExpectedGlow(board, before, p, pot.Index),
+                                pot.GetComponent<SlotView>().IsWishGlowing, pair.plantId + " pot " + pot.Index);
+                        }
                         if (constraints > 0)
                         {
                             if (constraints == piece.Definition.needs.Count)
@@ -389,8 +450,6 @@ namespace TreeMates
                             }
                             foreach (var pot in targets)
                             {
-                                Assert.AreEqual(NeedEvaluator.FitsPot(board, p, pot.Index),
-                                    pot.GetComponent<SlotView>().IsWishGlowing, pair.plantId);
                                 controller.PreviewDrop(piece, pot.transform.position);
                                 Assert.AreEqual(NeedEvaluator.WouldBeHappyAt(board, before, p, pot.Index),
                                     piece.transform.Find("PlantArt/HappyFace").gameObject.activeSelf, pair.plantId);
@@ -420,9 +479,9 @@ namespace TreeMates
                         max = Mathf.Max(max, plant.Definition.needs.Count);
                     }
                 }
-                Assert.AreEqual(639, plants);
-                Assert.AreEqual(1358, wishes);
-                Debug.Log($"Wish audit: 60 levels, {plants} plants, {wishes} wishes, {positions} positions, max {max}, double {doubles}, onlyPosition {onlyPosition}");
+                Assert.AreEqual(643, plants);
+                Assert.AreEqual(1365, wishes);
+                Debug.Log($"Wish audit: 60 levels, {plants} plants, {wishes} wishes, {glowChecks} glow checks, {positions} positions, max {max}, double {doubles}, onlyPosition {onlyPosition}");
             }
             finally
             {

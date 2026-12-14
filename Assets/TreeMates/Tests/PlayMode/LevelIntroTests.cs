@@ -311,15 +311,15 @@ namespace TreeMates
         }
 
         [UnityTest]
-        public IEnumerator NewTutorialsGiveOneFreeTrialAndTeachAdjacentShapes()
+        public IEnumerator BoosterTutorialsGiveOneFreeTrial()
         {
             yield return OpenCampaignLevel("c1-l09");
             TapControl("SkipIntroButton");
             var controller = Object.FindObjectOfType<GameplayController>();
             var profile = PlayerProgress.Shared;
-            foreach (var id in new[] { "c1-l06", "c1-l08", "c2-l02", "c2-l04", "c2-l06" })
+            foreach (var id in new[] { "c1-l06", "c1-l08" })
             {
-                profile.seenOnboarding.Remove(LessonPref + id + (id == "c1-l06" ? ".hint" : ""));
+                profile.seenOnboarding.Remove(LessonPref + id + (id == "c1-l06" ? ".hint" : id == "c2-l03" ? ".wet" : ""));
                 Assert.IsTrue(controller.LoadLevel(id));
                 yield return UntilVisible("SkipIntroButton");
                 TapControl("SkipIntroButton");
@@ -328,12 +328,7 @@ namespace TreeMates
                 var hints = profile.hints;
                 var moves = profile.extraMoves;
                 var limit = controller.State.MoveLimit;
-                for (int step = 0; step < (id.StartsWith("c2") ? 5 : 1); step++)
-                {
-                    TapControl("TutorialTarget");
-                    yield return null;
-                    yield return null;
-                }
+                TapControl("TutorialTarget");
                 yield return Until(() => !controller.Game.IsIntroPlaying);
                 Assert.AreEqual(seeds, profile.seeds);
                 Assert.AreEqual(hints, profile.hints);
@@ -344,17 +339,141 @@ namespace TreeMates
                     Assert.AreEqual(0, controller.State.MovesUsed);
                     Assert.AreEqual(1, controller.State.OccupancySnapshot().Count(i => i >= 0));
                 }
-                else if (id == "c1-l08")
+                else
                 {
                     Assert.AreEqual(limit + 3, controller.State.MoveLimit);
                     Assert.IsTrue(controller.State.Moves.BonusUsed);
                 }
-                else
-                {
-                    Assert.AreEqual(2, controller.State.MovesUsed);
-                    Assert.IsTrue(controller.State.OccupancySnapshot().Any(i => i >= 0 && controller.State.ConditionOf(i)));
-                }
             }
+        }
+
+        [UnityTest]
+        public IEnumerator GardenIntroStaysOnTheFloorAndClearOfTheHud()
+        {
+            yield return OpenCampaignLevel("c2-l07");
+            var game = Object.FindObjectOfType<GameplayController>();
+            foreach (var id in new[] { "c2-l07", "c2-l08", "c2-l10", "c2-l12", "c5-l12" })
+            {
+                if (id != game.State.LevelId)
+                {
+                    Assert.IsTrue(game.LoadLevel(id));
+                }
+                yield return UntilVisible(game.State.Definition.environment == EnvironmentType.Sun ? "SunRays" : "SprayArcDrop");
+                Canvas.ForceUpdateCanvases();
+                var corners = new Vector3[4];
+                GameObject.Find("SeedCounter").GetComponent<RectTransform>().GetWorldCorners(corners);
+                var counterBottom = corners[0].y;
+                GameObject.Find("SkipIntroButton").GetComponent<RectTransform>().GetWorldCorners(corners);
+                Assert.Less(corners[1].y, counterBottom, id);
+
+                var farmer = GameObject.Find("IntroNpc").transform.Find("CharacterArt").GetComponent<SpriteRenderer>().bounds;
+                Assert.LessOrEqual(farmer.max.y, game.BoardArea.yMax, id);
+                Assert.GreaterOrEqual(farmer.min.x, game.BoardArea.xMin, id);
+                foreach (var slot in Object.FindObjectsOfType<SlotRuntime>())
+                {
+                    var pot = slot.transform.Find("PotBody").GetComponent<SpriteRenderer>().bounds;
+                    Assert.IsFalse(farmer.Intersects(pot), id);
+                }
+                TapControl("SkipIntroButton");
+                Assert.IsFalse(game.Game.IsIntroPlaying, id);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator PracticeLevelsStartWithAnUntouchedTrayAndNoTutorial()
+        {
+            yield return OpenCampaignLevel("c1-l09");
+            TapControl("SkipIntroButton");
+            var controller = Object.FindObjectOfType<GameplayController>();
+            var progress = PlayerProgress.Shared;
+            progress.seenOnboarding.Remove(NeedPref + PlantNeedType.Near);
+            foreach (var id in new[] { "c2-l02", "c2-l04", "c2-l06", "c3-l02" })
+            {
+                progress.seenOnboarding.Remove(LessonPref + id);
+                Assert.IsTrue(controller.LoadLevel(id));
+                yield return UntilVisible("SkipIntroButton");
+                TapControl("SkipIntroButton");
+                Assert.IsFalse(controller.Game.IsIntroPlaying, id);
+                Assert.IsNull(GameObject.Find("CampaignTutorial"), id);
+                Assert.IsNull(GameObject.Find("WishPopup"), id);
+                Assert.AreEqual(0, controller.State.MovesUsed);
+                Assert.IsTrue(controller.State.OccupancySnapshot().All(i => i < 0));
+                Assert.IsFalse(progress.HasSeen(LessonPref + id));
+                Assert.IsTrue(controller.Game.TryPlace(0, 0), id);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator PreviousFourPotSprinklerSaveOpensTheNewLessonWithProgressIntact()
+        {
+            yield return OpenCampaignLevel("c1-l09");
+            TapControl("SkipIntroButton");
+            var controller = Object.FindObjectOfType<GameplayController>();
+            var progress = PlayerProgress.Shared;
+            var seeds = progress.seeds;
+            JsonUtility.FromJsonOverwrite("{\"unfinished\":{\"levelId\":\"c2-l03\"," +
+                "\"plantIds\":[\"c2-l03-plant-0\",\"c2-l03-plant-1\",\"c2-l03-plant-2\",\"c2-l03-plant-3\"]," +
+                "\"slotIds\":[\"c2-l03-slot-0\",\"\",\"\",\"\"],\"movesUsed\":1}}", progress);
+            Assert.IsTrue(controller.Resume());
+            Assert.AreEqual("c2-l03", controller.State.LevelId);
+            Assert.AreEqual(6, controller.State.PlantCount);
+            Assert.AreEqual(0, controller.State.MovesUsed);
+            Assert.AreEqual(seeds, progress.seeds);
+            yield return UntilVisible("SkipIntroButton");
+            TapControl("SkipIntroButton");
+            if (controller.Game.IsIntroPlaying)
+            {
+                yield return UntilVisible("SkipTutorialButton");
+                TapControl("SkipTutorialButton");
+            }
+            yield return Until(() => !controller.Game.IsIntroPlaying);
+        }
+
+        [UnityTest]
+        public IEnumerator SprinklerPointsOnlyAtWateredPotsAndDoesNotSpendMoves()
+        {
+            const string id = "c2-l03";
+            MarkSeen(LessonPref + id);
+            PlayerProgress.Shared.seenOnboarding.Remove(LessonPref + id + ".wet");
+            yield return OpenCampaignLevel(id);
+            TapControl("SkipIntroButton");
+            yield return UntilVisible("TutorialTarget");
+            var controller = Object.FindObjectOfType<GameplayController>();
+            var pots = Object.FindObjectsOfType<SlotRuntime>();
+            Assert.AreEqual(6, pots.Length);
+            foreach (var step in new[] { 1, 2 })
+            {
+                var key = step == 1 ? "tutorialSprinkler" : "tutorialSprinklerDiagonal";
+                yield return Until(() => Caption() == Strings.Get(key));
+                Canvas.ForceUpdateCanvases();
+                var aimed = pots.Single(p => p.Definition.gridPosition == new Vector2Int(step, 0));
+                var screen = controller.WorldCamera.WorldToScreenPoint(aimed.transform.position);
+                Assert.AreEqual("TutorialTarget", Raycast(screen).gameObject.name);
+                if (step == 2)
+                {
+                    var left = pots.Single(p => p.Definition.gridPosition == Vector2Int.zero);
+                    Assert.AreEqual("OtherWetPot", Raycast(controller.WorldCamera.WorldToScreenPoint(left.transform.position)).gameObject.name);
+                }
+                foreach (var pot in pots)
+                {
+                    var cell = pot.Definition.gridPosition;
+                    var shouldGlow = cell.y == 0 && ((cell.x == 1) == (step == 1));
+                    Assert.AreEqual(shouldGlow, pot.GetComponent<SlotView>().IsWishGlowing, cell.ToString());
+                    if (cell.y != 0)
+                    {
+                        var dry = controller.WorldCamera.WorldToScreenPoint(pot.transform.position);
+                        Assert.AreNotEqual("TutorialTarget", Raycast(dry).gameObject.name);
+                    }
+                }
+                Assert.AreEqual(step * GameTuning.Current.sprinklerGuideDrops,
+                    Object.FindObjectsOfType<Image>().Count(i => i.name.StartsWith("SprinklerGuideDrop_") && i.enabled));
+                TapControl(step == 1 ? "TutorialTarget" : "OtherWetPot");
+            }
+            yield return Until(() => !controller.Game.IsIntroPlaying);
+            Assert.AreEqual(0, controller.State.MovesUsed);
+            Assert.IsFalse(pots.Any(p => p.GetComponent<SlotView>().IsWishGlowing));
+            Assert.IsNull(GameObject.Find("SprinklerGuideDrop_0_0"));
+            Assert.IsTrue(PlayerProgress.Shared.HasSeen(LessonPref + id + ".wet"));
         }
 
         [UnityTest]
@@ -364,10 +483,10 @@ namespace TreeMates
             var controller = Object.FindObjectOfType<GameplayController>();
             TapControl("SkipIntroButton");
             Assert.IsFalse(controller.Game.IsIntroPlaying);
-            foreach (var id in new[] { "c1-l03", "c1-l05", "c1-l06", "c1-l08", "c2-l02", "c2-l03",
-                "c2-l04", "c2-l05", "c2-l06", "c3-l02", "c3-l05", "c4-l01", "c4-l07", "c5-l01" })
+            foreach (var id in new[] { "c1-l03", "c1-l05", "c1-l06", "c1-l08", "c2-l03",
+                "c2-l05", "c3-l05", "c4-l01", "c4-l07", "c5-l01" })
             {
-                PlayerProgress.Shared.seenOnboarding.Remove(LessonPref + id + (id == "c1-l06" ? ".hint" : ""));
+                PlayerProgress.Shared.seenOnboarding.Remove(LessonPref + id + (id == "c1-l06" ? ".hint" : id == "c2-l03" ? ".wet" : ""));
                 Assert.IsTrue(controller.LoadLevel(id));
                 yield return UntilVisible("SkipIntroButton");
                 TapControl("SkipIntroButton");
@@ -383,7 +502,7 @@ namespace TreeMates
                 }
                 TapControl("SkipTutorialButton");
                 yield return Until(() => !controller.Game.IsIntroPlaying);
-                Assert.IsTrue(PlayerProgress.Shared.HasSeen(LessonPref + id + (id == "c1-l06" ? ".hint" : "")));
+                Assert.IsTrue(PlayerProgress.Shared.HasSeen(LessonPref + id + (id == "c1-l06" ? ".hint" : id == "c2-l03" ? ".wet" : "")));
                 Assert.IsTrue(controller.LoadLevel(id));
                 yield return UntilVisible("SkipIntroButton");
                 TapControl("SkipIntroButton");
@@ -407,7 +526,6 @@ namespace TreeMates
             foreach (var example in new[]
             {
                 new[] { "c2-l01", "", "Near" },
-                new[] { "c4-l10", "", "Light" },
                 new[] { "c3-l01", "", "Avoid" }
             })
             {
@@ -445,6 +563,136 @@ namespace TreeMates
                 Assert.IsFalse(controller.Game.IsIntroPlaying);
                 Assert.IsNull(GameObject.Find("WishPopup"));
             }
+        }
+
+        [UnityTest]
+        public IEnumerator ChapterFourLightsExplainAndIlluminateTheFinale()
+        {
+            PlayerProgress.Shared.seenOnboarding.Remove(DialoguePref + "4");
+            PlayerProgress.Shared.seenOnboarding.Remove(LessonPref + "c4-l07");
+            PlayerProgress.Shared.seenOnboarding.Remove(NeedPref + PlantNeedType.Light);
+            MarkSeen(LessonPref + "c4-l01");
+            yield return OpenCampaignLevel("c4-l01", "DialogueNextButton");
+            var controller = Object.FindObjectOfType<GameplayController>();
+            TapControl("DialogueNextButton");
+            yield return Until(() => Speech() == Strings.Get("chapterDialogue4_2"));
+            var line = GameObject.Find("DialogueText").GetComponent<TMP_Text>();
+            line.ForceMeshUpdate();
+            Assert.IsFalse(line.isTextTruncated);
+            TapControl("DialogueNextButton");
+            yield return UntilVisible("SkipIntroButton");
+            TapControl("SkipIntroButton");
+            yield return Until(() => !controller.Game.IsIntroPlaying);
+            Assert.IsTrue(controller.LoadLevel("c4-l07"));
+            yield return UntilVisible("SkipIntroButton");
+            TapControl("SkipIntroButton");
+            yield return Until(() => Caption() == Strings.Get("tutorialNight"));
+            var text = GameObject.Find("TutorialText").GetComponent<TMP_Text>();
+            text.ForceMeshUpdate();
+            Assert.IsFalse(text.isTextTruncated);
+            var lamp = GameObject.Find("Lamp");
+            Assert.IsNotNull(lamp);
+            var lampPosition = controller.WorldCamera.WorldToScreenPoint(lamp.transform.position);
+            Assert.AreEqual("TutorialTarget", Raycast(lampPosition).gameObject.name);
+            TapControl("TutorialTarget");
+            yield return UntilVisible("WishDoneButton");
+            Assert.IsNull(GameObject.Find("CampaignTutorial"));
+            Assert.IsNotNull(GameObject.Find("WishIllustration"));
+            Assert.IsNotNull(GameObject.Find("WishIcon"));
+            TapControl("WishDoneButton");
+            yield return Until(() => !controller.Game.IsIntroPlaying);
+            Assert.IsTrue(PlayerProgress.Shared.HasSeen(NeedPref + PlantNeedType.Light));
+            Assert.AreEqual(0, controller.State.MovesUsed);
+            AssertFinalBoard(controller.State);
+            foreach (var id in new[] { "c4-l07", "c4-l08", "c4-l10" })
+            {
+                Assert.IsTrue(controller.LoadLevel(id));
+                yield return UntilVisible("SkipIntroButton");
+                TapControl("SkipIntroButton");
+                yield return Until(() => !controller.Game.IsIntroPlaying);
+                Assert.IsNull(GameObject.Find("WishPopup"));
+                Assert.IsNull(GameObject.Find("CampaignTutorial"));
+                AssertFinalBoard(controller.State);
+            }
+            Assert.IsTrue(controller.LoadLevel("c4-l12"));
+            yield return UntilVisible("SkipIntroButton");
+            yield return Until(() => !controller.Game.IsIntroPlaying, 12f);
+            AssertFinalBoard(controller.State);
+            Assert.AreEqual(3, CountActiveFixtures("PoweredLamp"));
+            Assert.AreEqual(12, Object.FindObjectsOfType<SlotView>().Count(p => !p.HasDarkOverlay));
+            Assert.AreEqual(29, controller.State.Moves.Remaining);
+        }
+
+        [UnityTest]
+        public IEnumerator ResizedChapterFourSavesRestartOnlyTheOldBoardAndResumeNewAttempts()
+        {
+            yield return OpenCampaignLevel("c4-l08");
+            TapControl("SkipIntroButton");
+            var controller = Object.FindObjectOfType<GameplayController>();
+            var progress = PlayerProgress.Shared;
+            var seeds = progress.seeds;
+            var boards = new[]
+            {
+                (id: "c4-l08", oldCount: 12, newCount: 6),
+                (id: "c4-l09", oldCount: 17, newCount: 12),
+                (id: "c4-l10", oldCount: 4, newCount: 17)
+            };
+            foreach (var board in boards)
+            {
+                var snapshot = JsonUtility.FromJson<UnfinishedLevel>("{}");
+                snapshot.levelId = board.id;
+                snapshot.plantIds = Enumerable.Range(0, board.oldCount).Select(i => $"{board.id}-plant-{i}").ToArray();
+                snapshot.slotIds = Enumerable.Repeat(string.Empty, board.oldCount).ToArray();
+                snapshot.slotIds[0] = board.id + "-slot-0";
+                snapshot.movesUsed = 1;
+                JsonUtility.FromJsonOverwrite("{\"unfinished\":" + JsonUtility.ToJson(snapshot) + "}", progress);
+                Assert.IsTrue(controller.Resume(), board.id);
+                yield return UntilVisible("SkipIntroButton");
+                TapControl("SkipIntroButton");
+                yield return Until(() => !controller.Game.IsIntroPlaying);
+                Assert.AreEqual(board.id, controller.State.LevelId);
+                Assert.AreEqual(board.newCount, controller.State.PlantCount);
+                Assert.AreEqual(0, controller.State.MovesUsed);
+                Assert.AreEqual(seeds, progress.seeds);
+
+                Assert.IsTrue(controller.Game.TryPlace(0, 0));
+                controller.SaveAttempt();
+                Assert.IsTrue(controller.Resume(), board.id);
+                Assert.AreEqual(board.id, controller.State.LevelId);
+                Assert.AreEqual(1, controller.State.MovesUsed);
+                Assert.AreEqual(0, controller.State.PositionOf(0));
+                Assert.AreEqual(seeds, progress.seeds);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator OlderNightLessonShowsOnlyTheMissingLightWishAndSkipClosesBothSteps()
+        {
+            const string id = "c4-l07";
+            var progress = PlayerProgress.Shared;
+            MarkSeen(LessonPref + id);
+            progress.seenOnboarding.Remove(NeedPref + PlantNeedType.Light);
+            yield return OpenCampaignLevel(id);
+            var controller = Object.FindObjectOfType<GameplayController>();
+            TapControl("SkipIntroButton");
+            yield return UntilVisible("WishDoneButton");
+            Assert.IsNull(GameObject.Find("TutorialTarget"));
+            TapControl("SkipTutorialButton");
+            yield return Until(() => !controller.Game.IsIntroPlaying);
+            Assert.IsTrue(progress.HasSeen(NeedPref + PlantNeedType.Light));
+
+            progress.seenOnboarding.Remove(LessonPref + id);
+            progress.seenOnboarding.Remove(NeedPref + PlantNeedType.Light);
+            Assert.IsTrue(controller.LoadLevel(id));
+            yield return UntilVisible("SkipIntroButton");
+            TapControl("SkipIntroButton");
+            yield return UntilVisible("TutorialTarget");
+            TapControl("SkipTutorialButton");
+            yield return Until(() => !controller.Game.IsIntroPlaying);
+            Assert.IsTrue(progress.HasSeen(NeedPref + PlantNeedType.Light));
+            Assert.IsTrue(progress.HasSeen(LessonPref + id));
+            Assert.IsNull(GameObject.Find("WishPopup"));
+            Assert.AreEqual(0, controller.State.MovesUsed);
         }
 
         [UnityTest]

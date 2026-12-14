@@ -413,6 +413,72 @@ namespace TreeMates
             }
         }
 
+        [TestCase(PlantNeedType.Near)]
+        [TestCase(PlantNeedType.Avoid)]
+        public void OnlyLaterChaptersUsePlacedColoursToGuidePots(PlantNeedType type)
+        {
+            var level = CreateLevel(EnvironmentType.Sun, Vector2Int.zero, Vector2Int.right,
+                Vector2Int.up, Vector2Int.one);
+            level.plants[0].color = PlantColor.Yellow;
+            level.plants[1].color = PlantColor.Purple;
+            level.plants[0].needs.Add(new PlantNeed { type = type, color = PlantColor.Purple });
+            var empty = new[] { -1, -1, -1, -1 };
+            var placed = new[] { 1, -1, -1, -1 };
+            for (var chapter = 1; chapter <= 5; chapter++)
+            {
+                level.chapterIndex = chapter;
+                for (var slot = 0; slot < 4; slot++)
+                {
+                    Assert.AreEqual(chapter >= 3, NeedEvaluator.FitsPot(level, 0, slot, empty));
+                    var match = type == PlantNeedType.Near ? slot == 1 || slot == 2 : slot == 3;
+                    Assert.AreEqual(chapter >= 3 && match, NeedEvaluator.FitsPot(level, 0, slot, placed));
+                }
+            }
+            Assert.AreEqual(type == PlantNeedType.Avoid, NeedEvaluator.WouldBeHappyAt(level, empty, 0, 0));
+            level.slots[3].isLocked = true;
+            Assert.IsFalse(NeedEvaluator.FitsPot(level, 0, 3, empty));
+            CollectionAssert.AreEqual(new[] { 1, -1, -1, -1 }, placed);
+        }
+
+        [Test]
+        public void GuideIgnoresSelfAndChecksSwapsWithMatchingColours()
+        {
+            var level = CreateLevel(EnvironmentType.Sun, Vector2Int.zero, Vector2Int.right,
+                Vector2Int.up, Vector2Int.one);
+            level.chapterIndex = 3;
+            level.plants[0].color = level.plants[1].color = PlantColor.Yellow;
+            level.plants[0].needs.Add(new PlantNeed { type = PlantNeedType.Near, color = PlantColor.Yellow });
+            Assert.IsTrue(NeedEvaluator.FitsPot(level, 0, 3, new[] { 0, -1, -1, -1 }));
+            var occupied = new[] { 0, 1, -1, -1 };
+            Assert.IsTrue(NeedEvaluator.FitsPot(level, 0, 1, occupied));
+            Assert.IsFalse(NeedEvaluator.FitsPot(level, 0, 2, occupied));
+            level.plants[0].needs[0].type = PlantNeedType.Avoid;
+            Assert.IsFalse(NeedEvaluator.FitsPot(level, 0, 1, occupied));
+            Assert.IsTrue(NeedEvaluator.FitsPot(level, 0, 2, occupied));
+            CollectionAssert.AreEqual(new[] { 0, 1, -1, -1 }, occupied);
+        }
+
+        [Test]
+        public void GuideIntersectsPotWishesAndEachAvailableColour()
+        {
+            var level = CreateLevel(EnvironmentType.Rain, Vector2Int.zero, Vector2Int.right,
+                Vector2Int.up, Vector2Int.one);
+            level.chapterIndex = 5;
+            level.rainCovered = new[] { Cell(0, 1) };
+            level.plants[1].color = PlantColor.Red;
+            level.plants[2].color = PlantColor.Blue;
+            var needs = level.plants[0].needs;
+            needs.Add(new PlantNeed { type = PlantNeedType.Soil, soil = SoilState.Wet });
+            needs.Add(new PlantNeed { type = PlantNeedType.Near, color = PlantColor.Red });
+            needs.Add(new PlantNeed { type = PlantNeedType.Avoid, color = PlantColor.Blue });
+            var redOnly = new[] { 1, -1, -1, -1 };
+            Assert.IsTrue(NeedEvaluator.FitsPot(level, 0, 1, redOnly));
+            Assert.IsFalse(NeedEvaluator.FitsPot(level, 0, 2, redOnly));
+            Assert.IsFalse(NeedEvaluator.FitsPot(level, 0, 3, redOnly));
+            Assert.IsFalse(NeedEvaluator.FitsPot(level, 0, 1, new[] { 1, -1, -1, 2 }));
+            Assert.IsTrue(NeedEvaluator.FitsPot(level, 0, 1, new[] { 1, -1, 2, -1 }));
+        }
+
         private LevelDefinition CreateLevel(EnvironmentType environment, params Vector2Int[] positions)
         {
             var level = CreateAsset<LevelDefinition>();

@@ -70,19 +70,66 @@ namespace TreeMates
 
             foreach (var level in game.Catalog.levels)
             {
-                foreach (var size in Sizes)
+                foreach (var (size, safeArea) in BoardViewports())
                 {
+                    PortraitViewport.OutputSafeArea = null;
                     PortraitViewport.OutputSize = size == Sizes[0] ? Sizes[1] : Sizes[0];
                     game.Game.LoadLevel(level);
                     yield return null;
                     // Reflow a loaded board before seating the reference solution.
                     PortraitViewport.OutputSize = size;
+                    PortraitViewport.OutputSafeArea = safeArea;
                     yield return null;
                     yield return null;
                     Solve(game, level);
                     Physics2D.SyncTransforms();
                     AssertBoard(game, size);
                 }
+            }
+        }
+
+        private static System.Collections.Generic.IEnumerable<(Vector2Int, Rect?)> BoardViewports()
+        {
+            foreach (var size in Sizes)
+            {
+                yield return (size, null);
+            }
+            // Asymmetric camera cutout, gesture bar and side insets.
+            yield return (new Vector2Int(1170, 2532), new Rect(0, 102, 1170, 2289));
+            yield return (new Vector2Int(1080, 2280), new Rect(26, 65, 1040, 2105));
+        }
+
+        [UnityTest]
+        public IEnumerator EachMapUsesItsChapterBackdropAndJoinsConsecutivePots()
+        {
+            DevSettings.Current.unlockAllLevels = true;
+            PortraitViewport.OutputSize = Sizes[0];
+            yield return SceneManager.LoadSceneAsync(GameSession.ChapterScene);
+            yield return WaitFor("ChapterViewport");
+            foreach (var chapter in Resources.Load<LevelCatalog>("GameCatalog").chapters)
+            {
+                Click("ChapterCard" + chapter.index);
+                yield return WaitFor("LevelMap");
+                AssertOverlay("ChapterCanvas", "PageBackground");
+                var background = GameObject.Find("PageBackground").GetComponent<Image>();
+                Assert.AreSame(Resources.Load<Sprite>("Art/Backgrounds/chapter" + chapter.index), background.sprite);
+                Assert.AreEqual(Color.white, background.color);
+                var path = GameObject.Find("GardenPath").GetComponent<RectTransform>();
+                Assert.AreEqual(chapter.levels.Length - 1, path.childCount);
+                for (var i = 1; i < chapter.levels.Length; i++)
+                {
+                    var link = path.Find("PathLink" + i).GetComponent<Image>();
+                    Assert.IsFalse(link.raycastTarget);
+                    var rect = link.rectTransform;
+                    var start = rect.TransformPoint(Vector2.left * (rect.rect.width * .5f));
+                    var end = rect.TransformPoint(Vector2.right * (rect.rect.width * .5f));
+                    var from = GameObject.Find("LevelPot" + i).transform.position;
+                    var to = GameObject.Find("LevelPot" + (i + 1)).transform.position;
+                    Assert.Less(Vector3.Distance(start, from), Tolerance, link.name);
+                    Assert.Less(Vector3.Distance(end, to), Tolerance, link.name);
+                }
+                Click("ChapterBackButton");
+                yield return WaitFor("ChapterViewport");
             }
         }
 
@@ -273,10 +320,24 @@ namespace TreeMates
             var view = new Rect((Vector2)camera.transform.position - viewSize * .5f, viewSize);
             AssertContains(ToRect(background.bounds), view, context);
             Assert.That(camera.rect, Is.EqualTo(new Rect(0, 0, 1, 1)), context);
+            var safe = PortraitViewport.SafeArea;
+            var origin = Vector2.Scale(camera.WorldToViewportPoint(Vector3.zero), size);
+            Assert.That(Vector2.Distance(origin, safe.center), Is.LessThan(Tolerance), context);
+            Assert.That(floor.center.x, Is.EqualTo(0f).Within(Tolerance), context);
             var expectedTop = Mathf.Lerp(background.bounds.max.y, background.bounds.min.y, game.Chapter.boardAreaTop);
-            Assert.GreaterOrEqual(floor.yMax, Mathf.Min(expectedTop, 6.62f) - .24f - Tolerance, context);
-            Assert.LessOrEqual(floor.yMax, 6.62f - .24f + Tolerance, context);
-            Assert.That(floor.yMin, Is.EqualTo(tray.bounds.max.y + .48f + GameTuning.Current.wishStripHeight).Within(Tolerance), context);
+            Assert.That(floor.yMax, Is.EqualTo(expectedTop - .24f).Within(Tolerance), context);
+            Assert.LessOrEqual(floor.yMax, GameTuning.Current.maxFloorTop - .24f + Tolerance, context);
+            var reserved = floor.yMin - tray.bounds.max.y;
+            if (level.plants.Any(p => p.needs.Any(n => n.type != PlantNeedType.Position)))
+            {
+                var height = GameTuning.Current.wishStripHeight;
+                Assert.That(reserved - .48f, Is.InRange(height * GameTuning.Current.minWishStripScale - Tolerance,
+                    height + Tolerance), context);
+            }
+            else
+            {
+                Assert.That(reserved, Is.EqualTo(.24f).Within(Tolerance), context);
+            }
 
             var pots = Object.FindObjectsOfType<SlotRuntime>();
             var plants = Object.FindObjectsOfType<PlantRuntime>();

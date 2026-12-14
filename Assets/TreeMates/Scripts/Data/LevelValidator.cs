@@ -237,9 +237,14 @@ namespace TreeMates
                 return;
             }
 
+            var firstRow = level.targetDifficulty > 0 && label != "rain-covered" ? -1 : 0;
+            var sideLamps = level.chapterIndex == 5 && level.IsNight && level.targetDifficulty > 0 && label == "lamp";
             foreach (var cell in cells)
             {
-                if (cell == null || cell.gridPosition.x < 0 || cell.gridPosition.x >= level.boardWidth || cell.gridPosition.y < (level.targetDifficulty > 0 && label != "rain-covered" ? -1 : 0) || cell.gridPosition.y >= level.boardHeight)
+                // In the greenhouse a lamp may sit one cell beyond either side, aligned with a pot row.
+                var side = sideLamps && cell != null && cell.gridPosition.y >= 0 ? 1 : 0;
+                if (cell == null || cell.gridPosition.x < -side || cell.gridPosition.x >= level.boardWidth + side ||
+                    cell.gridPosition.y < firstRow || cell.gridPosition.y >= level.boardHeight)
                 {
                     result.Errors.Add("Invalid " + label + " cell.");
                     continue;

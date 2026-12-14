@@ -63,6 +63,9 @@ MonoBehaviour:
   - {fileID: 11400218}
   lampCells:
   - gridPosition: {x: 0, y: -1}
+  - gridPosition: {x: 3, y: 1}
+  - gridPosition: {x: 0, y: 4}
+  - gridPosition: {x: 2, y: 4}
   sprayCells: []
   rainCovered: []
   moveLimit: 29
@@ -460,7 +463,7 @@ MonoBehaviour:
     soil: 0
     position: 0
     color: 0
-    light: 1
+    light: 0
   - type: 1
     byShape: 0
     soil: 0
@@ -506,7 +509,7 @@ MonoBehaviour:
     soil: 0
     position: 0
     color: 0
-    light: 1
+    light: 0
   hasEmotion: 0
   emotion: 0
   hasHealthState: 0
@@ -666,7 +669,7 @@ MonoBehaviour:
     soil: 0
     position: 0
     color: 0
-    light: 1
+    light: 0
   hasEmotion: 0
   emotion: 0
   hasHealthState: 0
@@ -786,7 +789,7 @@ MonoBehaviour:
     soil: 0
     position: 0
     color: 0
-    light: 1
+    light: 0
   hasEmotion: 0
   emotion: 0
   hasHealthState: 0
@@ -826,7 +829,7 @@ MonoBehaviour:
     soil: 0
     position: 0
     color: 0
-    light: 1
+    light: 0
   hasEmotion: 0
   emotion: 0
   hasHealthState: 0
@@ -866,7 +869,7 @@ MonoBehaviour:
     soil: 0
     position: 0
     color: 0
-    light: 1
+    light: 0
   hasEmotion: 0
   emotion: 0
   hasHealthState: 0
@@ -906,7 +909,7 @@ MonoBehaviour:
     soil: 0
     position: 0
     color: 0
-    light: 1
+    light: 0
   hasEmotion: 0
   emotion: 0
   hasHealthState: 0
@@ -986,7 +989,7 @@ MonoBehaviour:
     soil: 0
     position: 0
     color: 0
-    light: 1
+    light: 0
   hasEmotion: 0
   emotion: 0
   hasHealthState: 0
@@ -1026,7 +1029,7 @@ MonoBehaviour:
     soil: 0
     position: 0
     color: 0
-    light: 1
+    light: 0
   hasEmotion: 0
   emotion: 0
   hasHealthState: 0
@@ -1066,7 +1069,7 @@ MonoBehaviour:
     soil: 0
     position: 0
     color: 0
-    light: 1
+    light: 0
   hasEmotion: 0
   emotion: 0
   hasHealthState: 0
@@ -1146,7 +1149,7 @@ MonoBehaviour:
     soil: 0
     position: 0
     color: 0
-    light: 1
+    light: 0
   hasEmotion: 0
   emotion: 0
   hasHealthState: 0

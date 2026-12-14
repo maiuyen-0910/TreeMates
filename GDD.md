@@ -39,8 +39,11 @@ Qua màn → mở màn kế trên bản đồ → xong màn 12 → trang nhật 
 - **Ẩm/khô và sáng/tối thuộc về CHẬU, cố định suốt màn.** Di chuyển cây không đổi đất.
 
 ### 2.3 Điều khiển
-- **Chạm 1 cây** (ở khay hoặc trong chậu) → cây được chọn (nhấc lên, viền sáng) + **bong bóng ước muốn** hiện trên đầu.
-  - **Chậu phát sáng = mọi chậu hợp với các ước muốn VỀ CHẬU của cây**: đất (ẩm/khô), sáng/tối, vị trí. **Không xét cây xung quanh** (muốn cạnh / không muốn cạnh xem ở bong bóng, có dấu ✓). Đất, ánh sáng, vị trí cố định suốt màn nên chậu sáng của một cây **không đổi khi đặt cây khác** và **luôn hiện ngay từ đầu**. Chậu đang có cây cũng sáng nếu hợp (đặt vào thì đổi chỗ), kể cả chậu cây đang đứng. Cây tự do làm sáng tối đa mọi chậu không khóa, kể cả chậu đã có cây. Cây chỉ có yêu cầu về hàng xóm hiện chỉ báo trên cây. Ước muốn vị trí **không** hiện trong bong bóng: chậu sáng là cách nhìn rõ nhất trên điện thoại màn nhỏ (cả chậu sáng lên, to hơn mọi icon). Bỏ chọn → tắt sáng.
+- **Chạm 1 cây** (ở khay hoặc trong chậu) → cây được chọn (nhấc lên, viền sáng) + **bảng ước muốn** hiện phía trên khay nếu cây có điều kiện cần hiển thị.
+  - **Viền chậu khi chọn cây.** Chậu khóa luôn tắt. Cây tự do làm sáng tối đa mọi chậu có thể đặt, kể cả chậu đã có cây. Nếu cây có yêu cầu về đất, ánh sáng hoặc vị trí, chậu phải thỏa đồng thời tất cả các yêu cầu đó. Bỏ chọn thì tắt viền.
+  - **Chương 1 và 2.** Chậu chỉ xét đất, ánh sáng và vị trí. Nếu cây chỉ yêu cầu đứng cạnh một màu, ký hiệu trên cây cho biết màu cần tìm.
+  - **Chương 3 đến 5.** Với mỗi màu liên quan đã có trên bàn, điều kiện muốn cạnh cần ít nhất một cây màu đó ở ô sát ngang hoặc dọc. Điều kiện tránh yêu cầu không có cây màu đó ở các ô sát này. Ô chéo không tính. Khi một màu còn hoàn toàn trên khay, hướng dẫn tạm bỏ qua màu đó. Cây đang chọn không tự làm hàng xóm của mình. Ví dụ ở 3.01, cây vàng đầu tiên làm sáng cả bốn chậu khi chưa trồng cây tím. Khi đặt cây tím, chỉ chậu chéo với cây tím còn sáng cho cây vàng trên khay.
+  - **Đổi chỗ.** Khi chuyển cây từ một chậu sang chậu có cây khác, viền tính theo vị trí sau đổi. Khi đặt từ khay, viền không gợi ý đẩy cây mang màu đang xét ra khỏi bàn. Viền sáng gợi ý chỗ đặt theo tình trạng hiện tại. Dấu tích, nét mặt và điều kiện thắng luôn xét đủ mọi ước muốn, kể cả màu chưa được trồng.
 - **Chạm 1 chậu** → đặt cây vào:
   - Chậu trống: cây vào chậu.
   - Chậu có cây: **hai cây đổi chỗ**. Nếu cây được chọn đến từ khay, cây cũ bị trả về khay.
@@ -86,7 +89,7 @@ Nút +3 lượt dùng biểu tượng **đồng hồ cát** (cùng kiểu với 
 
 Bong bóng ước muốn: ước muốn đang thỏa có dấu ✓ xanh lá nhỏ, chưa thỏa thì icon hơi mờ. **Không chứa ước muốn vị trí** (vị trí thể hiện bằng chậu phát sáng, mục 2.3). Cây chỉ có ước muốn vị trí → không hiện bong bóng, chỉ phát sáng chậu.
 
-**Chậu phát sáng (chỗ hợp ước muốn về chậu, mục 2.3)**: viền sáng vàng kem `#FFE9A8` ôm quanh vành chậu, nhịp thở nhẹ (độ đậm 60% ↔ 100%, chu kỳ 1.2s). Không đổi màu đất (để không lẫn với đất ẩm/khô hay chậu sáng/tối ở màn đêm), không tia, không lấp lánh. Đặt cây vào chậu phát sáng → mọi ước muốn về chậu thỏa; cây Vui khi ước muốn cạnh cây (nếu có) cũng thỏa.
+**Chậu phát sáng (mục 2.3)**: viền sáng vàng kem `#FFE9A8` ôm quanh vành chậu, nhịp thở nhẹ (độ đậm 60% ↔ 100%, chu kỳ 1.2s). Không đổi màu đất (để không lẫn với đất ẩm/khô hay chậu sáng/tối ở màn đêm), không tia, không lấp lánh. Đặt cây vào chậu phát sáng → mọi ước muốn về chậu thỏa; cây Vui khi ước muốn cạnh cây (nếu có) cũng thỏa.
 
 ---
 
@@ -134,11 +137,11 @@ Quy ước: quan hệ giữa cây = **4 hướng**; vùng đèn/vòi = **8 hư�
 ### Lộ trình mở ước muốn
 | Chương | Ước muốn mới | Số ước muốn/cây |
 |---|---|---|
-| 1 Tiệm cây | `soil`, `position` | 0–2 |
-| 2 Vườn | `near`, `light` (màn đêm) | 1–2 |
-| 3 Ban công | `avoid` | 1–3 |
-| 4 Chợ hoa | Phối hợp các luật đã học | 2–4 |
-| 5 Nhà kính | tổng hợp | 2–5 |
+| 1 Tiệm cây | Đặt cây, `position`, xem trước và đổi chỗ | 0–2 |
+| 2 Vườn | `near` theo màu và hình, phun nước ở 2.03, `soil` ở 2.05 | 0–2 |
+| 3 Ban công | `avoid`, bàn có lỗ, mưa ở 3.05 | 0–3 |
+| 4 Chợ hoa | Kề đủ hai màu, đêm và ước muốn sáng/tối ở 4.07 | 0–3 |
+| 5 Nhà kính | Tránh đồng thời hai màu | 0–3 |
 
 ### Popup "Ước muốn" (lần đầu gặp, bản phác S18) — **chỉ hình, không chữ mô tả**
 **Mô tả ước muốn chỉ bằng hình ảnh, không dùng từ ngữ** (popup, hướng dẫn, trang Cách chơi). Popup gồm: tiêu đề "Ước muốn", **biểu tượng ước muốn** đúng như trong bong bóng (vị trí: không có biểu tượng), dưới là **2 thẻ ví dụ**: thẻ xanh nhạt **✓** (cây ở giữa **cười**) và thẻ hồng nhạt **✗** (cây ở giữa **khóc**); nút "Đã hiểu". Thẻ dùng cây thật (đúng màu, theo cài đặt Hình nhận diện màu), chậu thật. Hình 3×3: 4 chậu góc mờ (chéo không tính).
@@ -182,9 +185,9 @@ Cô Lúa thừa kế tiệm cây nhỏ của bà. Mỗi chương cô mở rộng
 | Chương | Thoại mở đầu | Trang nhật ký (xong màn 12) |
 |---|---|---|
 | 1 Tiệm cây | Lúa: "Tiệm của bà giờ là của mình rồi!" · Mạ: "Cây nào cũng có ước muốn riêng đó cháu." | Ngày đầu bà mở tiệm, cây đầu tiên bà trồng. |
-| 2 Vườn | Lúa: "Bà để lại cho mình cả một khu vườn!" · Mạ: "Tối nay mình thắp đèn cho cây nhé." | Những đêm bà thắp đèn trong vườn. |
+| 2 Vườn | Lúa: "Bà để lại cho mình cả một khu vườn!" · Mạ: "Cháu xem cây nào muốn đứng cạnh nhau nhé." | Những đêm bà thắp đèn trong vườn. |
 | 3 Ban công | Lúa: "Cây trên ban công hơi khó tính…" | Bà dặn: có cây không hợp nhau, đừng ép đứng cạnh. |
-| 4 Chợ hoa | Mạ: "Ra chợ hoa thôi, đông vui lắm!" | Bà kể về chậu cây nhỏ ở cuối sạp. |
+| 4 Chợ hoa | Mạ nói “Ra chợ hoa thôi, đông vui lắm!” rồi nhắc “Có một số cây ưa sáng hoặc tối đó nhé!” | Bà kể về chậu cây nhỏ ở cuối sạp. |
 | 5 Nhà kính | Lúa: "Chìa khóa nhà kính… bà giấu ở đây!" | Hạt giống đặc biệt bà để lại cho Lúa. Kết game. |
 
 Mỗi đoạn thoại 2–4 bong bóng, ≤ 60 ký tự/bong bóng, có nút "Tiếp" và "Bỏ qua". Chữ nằm trong `vi.json`.
@@ -195,31 +198,52 @@ Mỗi đoạn thoại 2–4 bong bóng, ≤ 60 ký tự/bong bóng, có nút "Ti
 
 5 chương × 12 màn = **60 màn** (39 thường, 16 thưởng, 5 thử thách). Thắng một màn để mở màn kế. Màn 12 là thử thách khó nhất chương, mở nhật ký và chương tiếp theo. Phần thưởng giữ theo mục 7.
 
-Mỗi cơ chế có một màn giới thiệu riêng. Nắng là trạng thái mặc định, không thêm yêu cầu cho cây. Ở 2.03 chỉ quan sát vùng phun và dùng luật vị trí đã học. Đến 2.05 cây mới yêu cầu đất ẩm hoặc khô. Ở 4.07 chỉ quan sát vùng đèn và dùng vị trí đã biết. Đến 4.10 cây mới yêu cầu sáng hoặc tối. Sau đó có thể phối hợp với các luật đã học. Thời tiết mới xuất hiện cách nhau 14 màn, lần lượt là nắng ở 1.01, phun nước ở 2.03, mưa ở 3.05 và đêm ở 4.07.
+Mỗi cơ chế chỉ được giới thiệu một lần. Nắng là trạng thái mặc định, không thêm yêu cầu cho cây. Ở 2.03 vòi nằm trên cột giữa. Tay chỉ chậu ướt ngay dưới vòi, rồi chỉ chậu ướt bên phải trong khi hai đường nước tỏa chéo sang hai bên. Hàng dưới khô. Người chơi chỉ cần áp dụng luật vị trí đã học. Đến 2.05 cây mới yêu cầu đất ẩm hoặc khô. Ở 4.07, gộp phần đèn và ước muốn sáng/tối vào cùng một bài. Màn 4.08 dùng đèn cùng điều kiện đứng cạnh. Màn 4.09 là mưa, 4.10 là vòi phun, 4.11 là nắng, 4.12 là đêm. Thời tiết mới xuất hiện cách nhau 14 màn, lần lượt là nắng ở 1.01, phun nước ở 2.03, mưa ở 3.05 và đêm ở 4.07.
 
 | Chương | Điểm mục tiêu V6.8 và môi trường từ 01 đến 12 (N nắng, P phun, M mưa, Đ đêm) | Màn thưởng |
 |---|---|---|
 | 1 | 10N · 11N · 12N · 13N · 12N · 16N · 23N · 17N · 27N · 30N · 28N · 33N | 5, 11 |
 | 2 | 25N · 26N · 27P · 28N · 27P · 31N · 36N · 41P · 30N · 39P · 37N · 44P | 5, 9, 11 |
 | 3 | 35N · 37P · 38N · 37N · 43M · 46P · 44M · 50N · 47P · 53M · 56P · 60M | 4, 7, 9, 11 |
-| 4 | 43N · 46P · 45M · 50N · 55M · 60P · 58Đ · 52M · 58P · 60Đ · 62N · 66Đ | 3, 7, 8 |
-| 5 | 49P · 51M · 58Đ · 62N · 61M · 64P · 54M · 59N · 66Đ · 64N · 72Đ · 75P | 2, 5, 7, 10 |
+| 4 | 43N · 46P · 45M · 50N · 55M · 60P · 58Đ · 52Đ · 58M · 60P · 62N · 66Đ | 3, 7, 8 |
+| 5 | 49P · 51Đ · 58Đ · 62P · 61Đ · 64P · 54P · 59Đ · 66Đ · 64P · 72Đ · 75P | 2, 5, 7, 10 |
+
+Ở 4.07, người chơi thấy câu “Chậu quanh đèn hợp với cây ưa sáng.” Tiếp theo là hình minh họa ước muốn ánh sáng. Cây xanh cần chậu sáng, cây tím cần chậu tối, hai cây còn lại đứng ở đâu cũng được. Bỏ qua thì kết thúc cả hai bước. Nếu đã xem bài đèn cũ, người chơi chỉ xem phần ước muốn còn thiếu khi vào lại 4.07. Màn 4.12 có hai đèn ở phía trên cột 1 và cột 5, đèn thứ ba ở ô trống hàng 3 cột 4. Hai đèn phía trên chiếu bốn chậu, đèn ở giữa chiếu tám chậu quanh nó. Còn lại chín chậu tối. Giữ 21 cây, 63 điều kiện, 29 lượt, ngưỡng 3 sao là 23 lượt và 2 sao là 26 lượt. Điểm bộ giải là 63, điểm mục tiêu là 66.
 
 ### Độ khó của màn giới thiệu
 
-20 màn giới thiệu có tối đa hai cây có yêu cầu và tối đa hai điều kiện cho cả bàn. Bàn đầu có hai cây tự do. Các bài còn lại dùng bốn cây, riêng 3.02 và 5.01 dùng sáu để tạo lỗ và có chỗ tránh hai màu. Mỗi màn chỉ dạy một cơ chế mới. Những cây khác có thể đứng ở mọi chậu. Bàn 2.01 có một cây tím muốn cạnh cây cam, hai màu và bốn chậu. Đứng chéo không tính.
+15 màn giới thiệu có tối đa hai cây có yêu cầu và tối đa hai điều kiện cho cả bàn. Bàn đầu có hai cây tự do. 1.01 giữ nguyên bước “Chạm vào chậu để đặt cây”. Màn 3.02 vẫn có lỗ và không hiện lại hướng dẫn này. Các bài còn lại dùng bốn cây, riêng 2.03 và 5.01 dùng sáu để minh họa phạm vi tưới và tránh hai màu. Riêng 4.07 dạy cả vùng đèn và ước muốn sáng/tối. Những cây khác có thể đứng ở mọi chậu. Bàn 2.01 có một cây tím muốn cạnh cây cam, hai màu và bốn chậu. Đứng chéo không tính.
 
-Giữ điểm mục tiêu V6.8, thời tiết, loại màn, 40 bàn ngoài hướng dẫn và cả 5 màn cuối. Điểm bộ giải của màn giới thiệu không được tăng. Giữ số lượt dư, ngưỡng sao tính theo số cây mới. Khi chọn cây tự do, viền chậu sáng liên tục ở mức tối đa và tắt ngay khi bỏ chọn.
+Giữ điểm mục tiêu V6.8, loại màn và độ khó của cả 5 màn cuối. Lịch thời tiết của từng chương theo bảng dưới đây. 2.02, 2.04 và 2.06 là màn chơi thường. Các biểu tượng trên cây giúp nhận ra màu và không tạo luật mới. Người chơi tự đặt cây ngay từ đầu. Điểm bộ giải của màn giới thiệu không được tăng. Giữ số lượt dư, ngưỡng sao tính theo số cây mới. Khi chọn cây tự do, viền chậu sáng liên tục ở mức tối đa và tắt ngay khi bỏ chọn.
 
 ### Lịch giới thiệu cơ chế
 
 | Chương | Màn giới thiệu theo thứ tự | Nắng | Phun | Mưa | Đêm |
 |---|---|---:|---:|---:|---:|
 | 1 · Tiệm cây | 01 đặt cây, 02 vị trí, 03 kéo xem trước, 04 đổi chỗ, 05 làm lại, 06 gợi ý, 08 thêm 3 lượt | 12 | 0 | 0 | 0 |
-| 2 · Vườn | 01 kề màu, 02 kề hình tròn, 03 vòi phun, 04 kề hình sao, 05 đất ẩm/khô, 06 kề giọt nước | 7 | 5 | 0 | 0 |
-| 3 · Ban công | 01 tránh nhau, 02 bàn có lỗ, 05 mưa và ô che | 4 | 4 | 4 | 0 |
-| 4 · Chợ hoa | 01 kề hai màu, 07 đêm và vùng chiếu đèn, 10 yêu cầu sáng/tối | 3 | 3 | 3 | 3 |
-| 5 · Nhà kính | 01 tránh hai màu. Các màn sau kết hợp luật cũ | 3 | 3 | 3 | 3 |
+| 2 · Vườn | 01 kề màu, 03 vòi phun, 05 đất ẩm/khô | 7 | 5 | 0 | 0 |
+| 3 · Ban công | 01 tránh nhau, 05 mưa và ô che | 4 | 4 | 4 | 0 |
+| 4 · Chợ hoa | 01 kề hai màu, 07 vùng đèn và ước muốn sáng/tối | 3 | 3 | 3 | 3 |
+| 5 · Nhà kính | 01 tránh hai màu. Các màn sau kết hợp luật cũ | 0 | 6 | 0 | 6 |
+
+### Thời tiết trong Nhà kính
+
+Nhà kính chỉ có đêm và phun nước. Giữ nguyên điểm độ khó, số cây, số điều kiện, số lượt và ngưỡng sao từng màn. Màn 5.01 vẫn giới thiệu tránh hai màu và 5.12 vẫn là thử thách khó nhất chương.
+
+- Mỗi màn đêm có từ hai đến bốn đèn. Mỗi đèn chiếu ít nhất một chậu mà các đèn khác không chiếu tới. Đèn có thể nằm trên bàn ở ô trống, ở hàng ngay trên hoặc sát hai cạnh bên. Chỉ đèn trong Nhà kính được dùng cột ngoài cùng bên trái hoặc bên phải, ngang hàng với chậu. Đèn không làm thay đổi cách xác định vị trí rìa và giữa.
+- Giữ nguyên vị trí tất cả chậu, màu và thứ tự cây cùng lời giải mẫu. Điều chỉnh yêu cầu ưa sáng hoặc tối theo vùng đèn của từng màn.
+- Màn 5.04 và 5.10 dùng hai vòi phun tưới đúng hàng trên. Cây cần hàng trên chuyển sang cần đất ẩm.
+- Màn 5.07 có 12 chậu, vòi ở hàng 2 cột 1 tưới hàng 1 cột 1, hàng 1 cột 2 và hàng 3 cột 2. Đổi yêu cầu ẩm và khô để giữ các nhóm vị trí phù hợp với từng cây.
+- Màn 5.08 vẫn có cây 5 cần sáng, cây 3 và 14 cần tối. Các yêu cầu kề và tránh giữ nguyên.
+
+| Màn | Số đèn | Chậu sáng | Chậu tối |
+|---|---:|---:|---:|
+| 5.02 | 2 | 4 | 8 |
+| 5.03 | 3 | 10 | 7 |
+| 5.05 | 3 | 9 | 7 |
+| 5.08 | 4 | 8 | 8 |
+| 5.09 | 3 | 11 | 9 |
+| 5.11 | 4 | 13 | 6 |
 
 ### Quy trình tạo level
 - Bảng duyệt [Tree_Mate_60.csv](tools/levels/Tree_Mate_60.csv) lưu mã màn gốc V6.8, điểm, lượt và ngưỡng sao. Giữ số lượt dư của từng màn, kể cả các màn được thêm 2 lượt.
@@ -228,24 +252,40 @@ Giữ điểm mục tiêu V6.8, thời tiết, loại màn, 40 bàn ngoài hư�
 - Kiểm tra bằng CampaignLevelTests và báo cáo `Logs/TreeMates/difficulty.csv`. Màn 12 phải đứng đầu từng chương theo cả điểm mục tiêu lẫn điểm bộ giải.
 
 ### Dữ liệu level
-Trong Unity, level là **ScriptableObject** `LevelDefinition` trong `LevelCatalog`. JSON dưới đây chỉ minh họa các trường:
+Trong Unity, level là **ScriptableObject** `LevelDefinition` trong `LevelCatalog`. Đây là bản ghi thật của màn 1.01 trong mảng `levels` của tệp nhập.
+
 ```json
 {
-  "id": "c2-l07", "chapter": 2, "index": 7, "kind": "main", "env": "rain",
-  "grid": ["PPP",
-           "P.P",
-           "PPP"],
-  "rainCovered": [[0,0],[2,2]],
-  "trees": [
-    { "color": "red",  "needs": [ {"type":"soil","value":"wet"} ] },
-    { "color": "blue", "needs": [ {"type":"near","value":"red"}, {"type":"position","value":"edge"} ] }
+  "id": "c1-l01",
+  "source": "c1-l01",
+  "kind": 0,
+  "environment": 0,
+  "grid": [
+    "PP"
   ],
-  "moveLimit": 8, "stars": [2, 5], "solution": [[0,1],[1,0]]
+  "fixtures": [],
+  "moveLimit": 10,
+  "threeStarMoves": 4,
+  "twoStarMoves": 7,
+  "targetDifficulty": 10,
+  "score": 9.288,
+  "plants": [
+    {
+      "color": 0,
+      "slot": 0,
+      "needs": []
+    },
+    {
+      "color": 1,
+      "slot": 1,
+      "needs": []
+    }
+  ]
 }
 ```
-- `kind`: `main` | `bonus` | `challenge`. `env`: `sun` | `rain` | `spray` | `night`.
-- `grid`: mỗi chuỗi 1 hàng, ký tự `P` `.` `L` `S`. `solution[i]` = `[x,y]` của cây `i` (do solver điền).
-- `stars`: `[ngưỡng 3 sao, ngưỡng 2 sao]` theo `movesUsed`.
+- `kind` nhận 0 (thường), 1 (thưởng) hoặc 2 (thử thách). `environment` nhận 0 (nắng), 1 (mưa), 2 (phun) hoặc 3 (đêm).
+- Mỗi hàng trong `grid` gồm chậu `P` và ô trống `.`. `fixtures` lưu tọa độ mái che, vòi phun hoặc đèn theo môi trường. `plants[i].slot` là chỉ số chậu trong lời giải.
+- `source` lưu ID gốc V6.8 để đối chiếu. `score` là điểm bộ giải đếm tối đa 50 lời giải.
 
 ---
 
@@ -324,6 +364,9 @@ Chậu và đất dùng chung mọi chương. Màn đêm phủ tối bằng code
 #### Vùng bàn chơi (màn chơi)
 - Là **phần sàn trống** của nền chương: từ ngay dưới đáy đồ vật nền (quầy, bình tưới, bảng, ghế, cổng hoa, lan can, sạp hoa, kệ…) xuống tới trên mép khay chờ, chừa lề ~24px mỗi phía.
 - Mép trên vùng (tính theo tỉ lệ chiều cao ảnh nền, từ trên xuống), lưu trong dữ liệu chương để chỉnh được: Ch1 Tiệm `0.32` · Ch2 Vườn `0.32` · Ch3 Ban công `0.34` · Ch4 Chợ hoa `0.40` · Ch5 Nhà kính `0.37`. Màn đêm dùng cùng số với chương đó.
+- Cả năm chương dùng chung cách căn sàn. Phóng nền đồng đều để phủ kín màn hình và căn đường bắt đầu sàn theo chiều cao bàn. Giới hạn trên của sàn là `GameTuning.maxFloorTop` so với tâm vùng an toàn. Tính cả đèn, vòi phun và cây đã trồng khi căn giữa bàn. Hàng hoa đầu chừa khoảng cách với đèn và vòi ở phía trên.
+- Bảng ước muốn nằm giữa bàn và khay, căn ngang theo tâm vùng an toàn. Chỉ dành chỗ nếu màn có ít nhất một điều kiện hiển thị trên bảng. Bàn nhiều hàng có thể thu nhỏ bảng đồng đều đến `GameTuning.minWishStripScale`. Vị trí chậu giữ nguyên khi đổi cây. Mũi tên cuộn nằm trong khay, phía còn cây.
+- Trong phần giới thiệu thời tiết, căn nút Bỏ qua dưới bộ đếm hạt giống. Nhân vật đứng bên cạnh chậu khi trời nắng hoặc cạnh thiết bị khi bật vòi hay đèn.
 - **Chậu và cây trong chậu nằm gọn trong vùng này**, không đè lên đồ vật nền, khay, thanh trên hay thanh nút dưới. Bàn chơi **căn giữa** vùng cả ngang lẫn dọc. Bong bóng ước muốn và hiệu ứng tạm được phép nổi đè lên nền.
 - Chậu xếp **sát đều**: khoảng cách cột/hàng cố định theo cỡ chậu (cây hàng dưới được phép che chân cây hàng trên). Bàn cao (bị giới hạn theo chiều dọc, như 6–7 hàng) được **xếp hàng khít hơn** (khoảng hàng tối thiểu ~85% khoảng cột) để chậu to hơn; vẫn phải thấy rõ đất ẩm/khô của mọi chậu. **Không giãn khoảng cách để lấp chỗ trống**: bàn nhỏ thì cỡ chậu dừng ở mức tối đa (~260px/ô ở 1080×1920) và để trống xung quanh.
 - Bàn lớn thu nhỏ đều cho vừa vùng. Vùng chạm mỗi chậu = cả ô của nó (bàn 6–7 hàng có thể dưới 120px; chấp nhận, không vượt ra ngoài ô).
@@ -467,9 +510,9 @@ Sau màn 12: Quà thử thách → trang Nhật ký mới → Chương mới! �
 - **Menu chính (S02)**: Cô Lúa trước tiệm. Trên: ô Hạt giống (trái, "+" → Sạp), nút Cài đặt (phải). Giữa: logo, **hạ thấp hơn mép trên một chút** để không đè đèn/cửa sổ (vị trí, cỡ chỉnh trong `GameTuning`). Nút "Chơi" (~65% rộng). Hàng cuối 4 nút tròn: Sạp, Sổ cây, Thành tích, Nhật ký (chấm đỏ khi có mẫu/trang mới). Có animation (mục 9).
 - **Ô Hạt giống** (mọi màn): khung viên thuốc **đầu tròn đúng hình gốc** (không bị ép thành hình hạt chanh); lá nằm gọn trong đầu tròn bên trái, "+" gọn trong đầu tròn bên phải, số ở giữa — không icon nào đè lên viền. Tỉ lệ chỉnh trong `GameTuning`.
 - **Chọn chương (S03)**: nút quay lại + tiêu đề **trong khung viên thuốc kem, chữ nâu** (như tiêu đề bản đồ / Sạp; chữ không chìm vào lá nền) + Hạt giống; 5 thẻ cuộn dọc: ảnh bối cảnh, "Chương n · Tên", sao `x/36`, nhãn "Đang chơi"; thẻ khóa xám + "Hoàn thành màn 12 chương trước"; cuối danh sách "Còn nhiều chương nữa sắp ra mắt…".
-- **Bản đồ level (S04)**: 12 chậu 3 hàng × 4 cột, đánh số zigzag (1→4 trái-phải, 5→8 phải-trái, …, 12 góc dưới phải) trên lối đi của nền chương. Chậu nâu đất nung có chồi, số to, 1–3 sao trên. Màn hiện tại viền sáng + mũi tên cam; chưa mở xám + khóa. Màn 12 to hơn ~15% có vương miện lá. Màn thưởng không tô khác. Màn đêm có trăng nhỏ cạnh chậu.
-- **Gameplay (S05–S07)**, từ trên xuống: thanh trên (Tạm dừng · "Chương 2 · Màn 7" · "Còn n lượt" đổi cam khi ≤ 5 (số chỉnh ở `GameTuning.lowMovesThreshold`) · Hạt giống · "?"); bong bóng NPC khi có thoại; **các chậu** ở giữa; **khay chờ** (gỗ, cuộn ngang nếu nhiều; **cây đứng gọn trong lòng gỗ nâu của khay**, chân chạm đáy khay, không thò lên trên mép — chỉ phần lòng nâu được kéo cao, viền gỗ giữ nguyên; cỡ khay, cỡ cây, khoảng cách cây chỉnh trong `GameTuning`); thanh dưới 3 nút tròn: Làm lại · Gợi ý (chấm số) · +3 lượt (cam). Màn đêm: nền tông tối, đèn đứng trong ô của nó, chậu sáng đất sáng hơn.
-- **Bong bóng ước muốn**: trên đầu cây được chọn, tối đa 5 icon một hàng, ✓ cho ước muốn đang thỏa. Không có icon vị trí; thay vào đó các chậu hợp lệ phát sáng (mục 2.8). Icon đất là mảng đất, không có chậu.
+- **Bản đồ level (S04)**: 12 chậu 3 hàng × 4 cột, đánh số zigzag (1→4 trái-phải, 5→8 phải-trái, …, 12 góc dưới phải) trên nền riêng của từng chương. Đường nối theo tâm các chậu liên tiếp, rẽ xuống từ 4 đến 5 và từ 8 đến 9, dừng ở chậu 12. Dùng chung tọa độ để đường đi khớp khi thay khoảng cách hàng. Chậu nâu đất nung có chồi, số to, 1–3 sao trên. Màn hiện tại viền sáng + mũi tên cam; chưa mở xám + khóa. Màn 12 to hơn ~15% có vương miện lá. Màn thưởng không tô khác. Màn đêm có trăng nhỏ cạnh chậu.
+- **Gameplay (S05–S07)**, từ trên xuống: thanh trên (Tạm dừng · "Chương 2 · Màn 7" · "Còn n lượt" đổi cam khi ≤ 5 (số chỉnh ở `GameTuning.lowMovesThreshold`) · Hạt giống · "?"); bong bóng NPC khi có thoại; **các chậu** ở giữa; **khay chờ** (gỗ, cuộn ngang nếu nhiều; **cây đứng gọn trong lòng gỗ nâu của khay**, chân chạm đáy khay, không thò lên trên mép — người dùng chốt 08/12/2026; chỉ phần lòng nâu được kéo cao, viền gỗ giữ nguyên; cỡ khay, cỡ cây, khoảng cách cây chỉnh trong `GameTuning`); thanh dưới 3 nút tròn: Làm lại · Gợi ý (chấm số) · +3 lượt (cam). Màn đêm: nền tông tối, đèn đứng trong ô của nó, chậu sáng đất sáng hơn.
+- **Bảng ước muốn** nằm trên khay, tối đa 5 icon một hàng, ✓ cho ước muốn đang thỏa. Không có icon vị trí; thay vào đó các chậu hợp lệ phát sáng (mục 2.8). Icon đất là mảng đất, không có chậu.
 - **Thắng (S08)**: "Tuyệt vời!", 3 sao rơi, cây vui, "+30 🌱"; nút "Tiếp" (chính), "Chơi lại", "Bản đồ". Sao rơi xong, Hạt giống thưởng **bay từ "+30 🌱" lên ô Hạt giống** ở thanh trên (trước đó thanh trên hiện số chưa cộng).
 - **Hết lượt (S09)**: "Hết lượt rồi…", cây buồn; nút "+3 lượt · 20 🌱" (chính), "Xem quảng cáo", "Chơi lại", "Bản đồ".
 - **Tạm dừng (S10)**: Tiếp tục (chính), Chơi lại, Cài đặt, Về bản đồ; X đóng.
@@ -492,11 +535,14 @@ Sau màn 12: Quà thử thách → trang Nhật ký mới → Chương mới! �
 ### 11.3 Hướng dẫn
 - 1-1: 2 chậu, 2 cây; bàn tay chỉ "chạm cây" → "chạm chậu"; giới thiệu bong bóng ước muốn.
 - 1-2: ước muốn vị trí: bàn tay chỉ chạm cây → các chậu hợp lệ phát sáng → chạm chậu phát sáng; giới thiệu mặt Buồn/Khóc/Vui.
-- 1-3: phun nước + đất ẩm/khô.
+- 1-3: kéo cây qua chậu để xem trước cảm xúc.
 - 1-4: đặt 2 cây (mỗi lần 1 lượt) rồi đổi chỗ hai cây + bộ đếm lượt ("Mỗi lần đặt hay đổi chỗ cây tốn 1 lượt").
+- 1-5 mở Làm lại, 1-6 mở Gợi ý, 1-8 mở +3 lượt.
 - Ước muốn/môi trường mới ở chương sau: popup Ước muốn + thoại NPC ngắn.
 
 ### 11.4 Lưu tiến trình
+- Bộ 60 màn dùng khóa riêng `TreeMates.PlayerProgress.Campaign60`. Khi chuyển từ V6.8 lần đầu, sao chép cài đặt, hạt giống và vật phẩm. Sao, nhật ký, hướng dẫn và bàn dở bắt đầu mới. Giữ nguyên hồ sơ V6.8.
+- Sau khi gộp bài đèn ở 4.07, bản lưu đang chơi dở 4.08, 4.09 hoặc 4.10 có số chậu theo bố cục cũ sẽ mở lại đúng màn đó từ đầu. Giữ sao đã đạt, hạt giống và các màn đã mở.
 - Lưu cục bộ (PlayerPrefs/JSON): sao từng level, Hạt giống, túi vật phẩm, mẫu + hiệu ứng đang chọn mỗi màu, trang nhật ký đã mở, ước muốn đã giới thiệu, cài đặt, hướng dẫn đã xem.
 - Thoát giữa màn: lưu vị trí cây + lượt đã dùng → popup Tiếp tục.
 - Lưu ngay sau mỗi lần đặt cây và khi app vào nền.

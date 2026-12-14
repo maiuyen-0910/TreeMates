@@ -27,6 +27,17 @@ namespace TreeMates
         public Vector2 umbrellaStackStep = new Vector2(0f, .08f);
         [Tooltip("Thứ tự vẽ của ô. Cao hơn chậu/cây (~0-20), thấp hơn lớp mưa (30-32).")]
         public int umbrellaSortingOrder = 28;
+        [Header("Hướng dẫn vòi phun")]
+        [Tooltip("Số giọt trên đường nước từ vòi tới mỗi chậu.")]
+        [Range(2, 8)] public int sprinklerGuideDrops = 4;
+        [Tooltip("Chiều cao giọt nước so với khoảng cách giữa hai cột chậu.")]
+        [Range(.04f, .2f)] public float sprinklerGuideDropSize = .11f;
+        [Tooltip("Màu giọt nước khi chỉ chậu ướt.")]
+        public Color sprinklerGuideColor = new Color(.08f, .63f, .92f);
+        [Tooltip("Thời gian giữa hai nhịp nước chảy trong hướng dẫn (giây).")]
+        [Min(.1f)] public float sprinklerGuideSeconds = .8f;
+
+        [Header("Mưa")]
         [Tooltip("Mưa rơi bao lâu (giây).")]
         [Min(.1f)] public float rainSeconds = 2f;
         [Tooltip("Tạnh mưa: mây, màn tối và ô mờ dần trong bấy nhiêu giây.")]
@@ -34,7 +45,24 @@ namespace TreeMates
         [Tooltip("Số hạt mưa trên màn hình.")]
         [Range(10, 300)] public int rainDropCount = 96;
 
+        [Header("Bản đồ màn chơi")]
+        [Tooltip("Tâm của hàng chậu giữa, tính từ tâm màn hình xuống dưới (px).")]
+        [Range(285f, 415f)] public float mapCenterOffset = 340f;
+        [Tooltip("Khoảng cách giữa tâm hai hàng chậu trên bản đồ (px).")]
+        [Range(300f, 380f)] public float mapRowPitch = 365f;
+        [Tooltip("Bề rộng đường nối hai chậu liên tiếp (px).")]
+        [Range(36, 84)] public int mapPathWidth = 62;
+        [Tooltip("Màu đất của lối đi giữa các chậu.")]
+        public Color mapPathColor = new Color(1f, .84f, .53f);
+
         [Header("Bàn chơi (GDD 8.3)")]
+        [Tooltip("Giới hạn mép trên của sàn so với tâm vùng an toàn. Bàn cao sẽ thu nhỏ để chừa chỗ cho bảng ước muốn.")]
+        [Range(3.5f, 5f)] public float maxFloorTop = 4.75f;
+        [Tooltip("Tỉ lệ nhỏ nhất của bảng ước muốn khi cần thêm chỗ cho bàn nhiều hàng.")]
+        [Range(.65f, 1f)] public float minWishStripScale = .76f;
+        [Tooltip("Kích thước mũi tên cuộn ở hai đầu khay (px).")]
+        [UnityEngine.Serialization.FormerlySerializedAs("greenhouseArrowSize")]
+        [Range(36f, 62f)] public float trayArrowSize = 52f;
         [Tooltip("Chậu to nhất (đơn vị thế giới, 1 = 100px ở 1080x1920).")]
         [Min(.5f)] public float maxCellSize = 2.6f;
         [Tooltip("Bàn cao được ép hàng sát lại tới mức này so với khoảng cách cột (1 = không ép).")]

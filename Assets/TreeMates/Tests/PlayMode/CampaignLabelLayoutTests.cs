@@ -145,7 +145,7 @@ namespace TreeMates
             Assert.That(Controller().State.Definition.IsNight, Is.False);
             PlaceReferencePlants(Controller(), 2);
             CheckGameplayLabels("Day gameplay");
-            yield return LoadLevel("c4-l10");
+            yield return LoadLevel("c4-l08");
             Assert.That(Controller().State.Definition.IsNight, Is.True);
             PlaceReferencePlants(Controller(), 2);
             CheckGameplayLabels("Night gameplay");

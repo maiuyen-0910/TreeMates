@@ -18,8 +18,8 @@ MonoBehaviour:
   kind: 1
   levelId: c5-l07
   displayName: 
-  environment: 1
-  boardWidth: 4
+  environment: 2
+  boardWidth: 5
   boardHeight: 3
   slots:
   - {fileID: 11400100}
@@ -48,11 +48,9 @@ MonoBehaviour:
   - {fileID: 11400210}
   - {fileID: 11400211}
   lampCells: []
-  sprayCells: []
-  rainCovered:
-  - gridPosition: {x: 0, y: 0}
+  sprayCells:
   - gridPosition: {x: 0, y: 1}
-  - gridPosition: {x: 0, y: 2}
+  rainCovered: []
   moveLimit: 30
   threeStarMoves: 14
   twoStarMoves: 17
@@ -62,7 +60,7 @@ MonoBehaviour:
   - plantId: c5-l07-plant-1
     slotId: c5-l07-slot-11
   - plantId: c5-l07-plant-2
-    slotId: c5-l07-slot-4
+    slotId: c5-l07-slot-1
   - plantId: c5-l07-plant-3
     slotId: c5-l07-slot-8
   - plantId: c5-l07-plant-4
@@ -80,7 +78,7 @@ MonoBehaviour:
   - plantId: c5-l07-plant-10
     slotId: c5-l07-slot-6
   - plantId: c5-l07-plant-11
-    slotId: c5-l07-slot-1
+    slotId: c5-l07-slot-4
 --- !u!114 &11400100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154,7 +152,7 @@ MonoBehaviour:
   m_Name: Pot_4
   m_EditorClassIdentifier: 
   slotId: c5-l07-slot-4
-  gridPosition: {x: 0, y: 1}
+  gridPosition: {x: 4, y: 0}
   isLocked: 0
 --- !u!114 &11400105
 MonoBehaviour:
@@ -169,7 +167,7 @@ MonoBehaviour:
   m_Name: Pot_5
   m_EditorClassIdentifier: 
   slotId: c5-l07-slot-5
-  gridPosition: {x: 1, y: 1}
+  gridPosition: {x: 2, y: 1}
   isLocked: 0
 --- !u!114 &11400106
 MonoBehaviour:
@@ -184,7 +182,7 @@ MonoBehaviour:
   m_Name: Pot_6
   m_EditorClassIdentifier: 
   slotId: c5-l07-slot-6
-  gridPosition: {x: 2, y: 1}
+  gridPosition: {x: 3, y: 1}
   isLocked: 0
 --- !u!114 &11400107
 MonoBehaviour:
@@ -199,7 +197,7 @@ MonoBehaviour:
   m_Name: Pot_7
   m_EditorClassIdentifier: 
   slotId: c5-l07-slot-7
-  gridPosition: {x: 3, y: 1}
+  gridPosition: {x: 4, y: 1}
   isLocked: 0
 --- !u!114 &11400108
 MonoBehaviour:
@@ -214,7 +212,7 @@ MonoBehaviour:
   m_Name: Pot_8
   m_EditorClassIdentifier: 
   slotId: c5-l07-slot-8
-  gridPosition: {x: 0, y: 2}
+  gridPosition: {x: 1, y: 2}
   isLocked: 0
 --- !u!114 &11400109
 MonoBehaviour:
@@ -229,7 +227,7 @@ MonoBehaviour:
   m_Name: Pot_9
   m_EditorClassIdentifier: 
   slotId: c5-l07-slot-9
-  gridPosition: {x: 1, y: 2}
+  gridPosition: {x: 2, y: 2}
   isLocked: 0
 --- !u!114 &11400110
 MonoBehaviour:
@@ -244,7 +242,7 @@ MonoBehaviour:
   m_Name: Pot_10
   m_EditorClassIdentifier: 
   slotId: c5-l07-slot-10
-  gridPosition: {x: 2, y: 2}
+  gridPosition: {x: 3, y: 2}
   isLocked: 0
 --- !u!114 &11400111
 MonoBehaviour:
@@ -259,7 +257,7 @@ MonoBehaviour:
   m_Name: Pot_11
   m_EditorClassIdentifier: 
   slotId: c5-l07-slot-11
-  gridPosition: {x: 3, y: 2}
+  gridPosition: {x: 4, y: 2}
   isLocked: 0
 --- !u!114 &11400200
 MonoBehaviour:
@@ -280,7 +278,7 @@ MonoBehaviour:
   needs:
   - type: 0
     byShape: 0
-    soil: 0
+    soil: 1
     position: 0
     color: 0
     light: 0
@@ -314,7 +312,7 @@ MonoBehaviour:
   needs:
   - type: 0
     byShape: 0
-    soil: 0
+    soil: 1
     position: 0
     color: 0
     light: 0
@@ -348,7 +346,7 @@ MonoBehaviour:
   needs:
   - type: 0
     byShape: 0
-    soil: 1
+    soil: 0
     position: 0
     color: 0
     light: 0
@@ -382,7 +380,7 @@ MonoBehaviour:
   needs:
   - type: 0
     byShape: 0
-    soil: 1
+    soil: 0
     position: 0
     color: 0
     light: 0
@@ -416,7 +414,7 @@ MonoBehaviour:
   needs:
   - type: 0
     byShape: 0
-    soil: 0
+    soil: 1
     position: 0
     color: 0
     light: 0
@@ -450,7 +448,7 @@ MonoBehaviour:
   needs:
   - type: 0
     byShape: 0
-    soil: 0
+    soil: 1
     position: 0
     color: 0
     light: 0
@@ -484,7 +482,7 @@ MonoBehaviour:
   needs:
   - type: 0
     byShape: 0
-    soil: 0
+    soil: 1
     position: 0
     color: 0
     light: 0
@@ -518,7 +516,7 @@ MonoBehaviour:
   needs:
   - type: 0
     byShape: 0
-    soil: 1
+    soil: 0
     position: 0
     color: 0
     light: 0
@@ -552,7 +550,7 @@ MonoBehaviour:
   needs:
   - type: 0
     byShape: 0
-    soil: 0
+    soil: 1
     position: 0
     color: 0
     light: 0
@@ -586,7 +584,7 @@ MonoBehaviour:
   needs:
   - type: 0
     byShape: 0
-    soil: 0
+    soil: 1
     position: 0
     color: 0
     light: 0
@@ -620,7 +618,7 @@ MonoBehaviour:
   needs:
   - type: 0
     byShape: 0
-    soil: 0
+    soil: 1
     position: 0
     color: 0
     light: 0
@@ -654,7 +652,7 @@ MonoBehaviour:
   needs:
   - type: 0
     byShape: 0
-    soil: 0
+    soil: 1
     position: 0
     color: 0
     light: 0

@@ -46,11 +46,12 @@ namespace TreeMates
                 }
             }
 
-            foreach (var key in new[] { "reset", "hint", "extra_moves", "near_circle", "near_star",
-                "near_drop", "near_two", "avoid_two" })
+            foreach (var key in new[] { "reset", "hint", "extra_moves", "near_two", "avoid_two" })
             {
                 Assert.That(values["tutorial_" + key], Is.Not.Empty, key);
             }
+            Assert.That(values["tutorialSprinkler"], Is.Not.Empty);
+            Assert.That(values["tutorialSprinklerDiagonal"], Is.Not.Empty);
             for (var question = 0; question < 5; question++)
             {
                 Assert.That(values["question" + question], Is.Not.Empty);

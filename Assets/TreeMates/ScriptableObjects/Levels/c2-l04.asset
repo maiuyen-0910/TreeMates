@@ -124,7 +124,7 @@ MonoBehaviour:
   color: 3
   needs:
   - type: 2
-    byShape: 1
+    byShape: 0
     soil: 0
     position: 0
     color: 1

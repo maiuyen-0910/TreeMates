@@ -25,10 +25,10 @@ namespace TreeMates
             Assert.That(catalog.levels.Select(level => level.levelId).Distinct().Count(), Is.EqualTo(60));
 
             Assert.That(Plan.Length, Is.EqualTo(60));
-            Assert.That(Plan.Count(r => !string.IsNullOrEmpty(r[20])), Is.EqualTo(20));
-            Assert.That(catalog.levels.SelectMany(l => l.plants).Count(p => p.needs.Count == 0), Is.EqualTo(58));
-            Assert.That(catalog.levels.Sum(l => l.plants.Length), Is.EqualTo(639));
-            Assert.That(catalog.levels.SelectMany(l => l.plants).Sum(p => p.needs.Count), Is.EqualTo(1358));
+            Assert.That(Plan.Count(r => !string.IsNullOrEmpty(r[20])), Is.EqualTo(15));
+            Assert.That(catalog.levels.SelectMany(l => l.plants).Count(p => p.needs.Count == 0), Is.EqualTo(57));
+            Assert.That(catalog.levels.Sum(l => l.plants.Length), Is.EqualTo(643));
+            Assert.That(catalog.levels.SelectMany(l => l.plants).Sum(p => p.needs.Count), Is.EqualTo(1365));
             Assert.That(catalog.levels.Count(l => l.kind == LevelKind.Bonus), Is.EqualTo(16));
             Assert.That(catalog.levels.Count(l => l.kind == LevelKind.Challenge), Is.EqualTo(5));
             Assert.That(catalog.levels.First(l => l.environment == EnvironmentType.Spray).levelId, Is.EqualTo("c2-l03"));
@@ -37,7 +37,7 @@ namespace TreeMates
             string FirstWish(PlantNeedType type) => catalog.levels.First(l => l.plants.Any(p =>
                 p.needs.Any(n => n.type == type))).levelId;
             Assert.That(FirstWish(PlantNeedType.Soil), Is.EqualTo("c2-l05"));
-            Assert.That(FirstWish(PlantNeedType.Light), Is.EqualTo("c4-l10"));
+            Assert.That(FirstWish(PlantNeedType.Light), Is.EqualTo("c4-l07"));
             Assert.That(FirstWish(PlantNeedType.Position), Is.EqualTo("c1-l02"));
             Assert.That(FirstWish(PlantNeedType.Near), Is.EqualTo("c2-l01"));
             Assert.That(FirstWish(PlantNeedType.Avoid), Is.EqualTo("c3-l01"));
@@ -76,10 +76,14 @@ namespace TreeMates
                     var score = double.Parse(row[24], System.Globalization.CultureInfo.InvariantCulture);
                     Assert.That(difficulty.Score, Is.EqualTo(score).Within(.001), level.levelId);
                     var before = double.Parse(row[23], System.Globalization.CultureInfo.InvariantCulture);
-                    if (!string.IsNullOrEmpty(row[20]))
+                    if (!string.IsNullOrEmpty(row[20]) || row[38] == "Vận dụng")
                     {
                         Assert.That(level.plants.Length, Is.LessThanOrEqualTo(6), level.levelId);
                         Assert.That(level.plants.Sum(p => p.needs.Count), Is.LessThanOrEqualTo(2), level.levelId);
+                        Assert.That(difficulty.Score, Is.LessThanOrEqualTo(before + .001), level.levelId);
+                    }
+                    else if (level.chapterIndex == 4 && index >= 8 && index <= 10)
+                    {
                         Assert.That(difficulty.Score, Is.LessThanOrEqualTo(before + .001), level.levelId);
                     }
                     else
@@ -151,18 +155,18 @@ namespace TreeMates
         }
 
         [Test]
-        public void WeatherLessonsKeepAVisibleContrastAndSeparateTheNewWish()
+        public void WeatherLessonsKeepAVisibleContrastAndIntroduceLightAtNight()
         {
             var catalog = Resources.Load<LevelCatalog>("GameCatalog");
-            foreach (var id in new[] { "c2-l03", "c2-l05", "c3-l05", "c4-l07", "c4-l10" })
+            foreach (var id in new[] { "c2-l03", "c2-l05", "c3-l05", "c4-l07" })
             {
                 var level = catalog.levels.Single(l => l.levelId == id);
-                Assert.AreEqual(4, level.slots.Length, id);
+                Assert.AreEqual(id == "c2-l03" ? 6 : 4, level.slots.Length, id);
                 var shown = level.slots.Select((slot, i) => new BoardConditions(level, i))
                     .Count(c => level.IsNight ? c.IsLit : c.IsWet);
-                Assert.AreEqual(id == "c3-l05" ? 3 : 2, shown, id);
+                Assert.AreEqual(id == "c3-l05" || id == "c2-l03" ? 3 : 2, shown, id);
                 var needs = level.plants.SelectMany(p => p.needs).ToArray();
-                if (id == "c2-l03" || id == "c4-l07")
+                if (id == "c2-l03")
                 {
                     Assert.That(needs.All(n => n.type == PlantNeedType.Position), id);
                 }
@@ -171,6 +175,117 @@ namespace TreeMates
                     Assert.AreEqual(2, needs.Length, id);
                     Assert.That(needs.All(n => n.type == (level.IsNight ? PlantNeedType.Light : PlantNeedType.Soil)), id);
                 }
+            }
+        }
+
+        [Test]
+        public void OnlyTheFirstAdjacentColourBoardIntroducesThatRule()
+        {
+            var levels = Resources.Load<LevelCatalog>("GameCatalog").chapters[1].levels;
+            for (var i = 0; i < levels.Length; i++)
+            {
+                var row = Plan[12 + i];
+                Assert.AreEqual(i == 0 || i == 2 || i == 4, row[20].Length > 0, levels[i].levelId);
+                if (i == 1 || i == 3 || i == 5)
+                {
+                    var need = levels[i].plants.SelectMany(p => p.needs).Single();
+                    Assert.AreEqual(PlantNeedType.Near, need.type);
+                    Assert.IsFalse(need.byShape);
+                }
+            }
+        }
+
+        [Test]
+        public void SprinklerWatersTheMiddlePotAndBothDiagonalsOnly()
+        {
+            var board = Resources.Load<LevelCatalog>("GameCatalog").chapters[1].levels[2];
+            var source = board.sprayCells.Single().gridPosition;
+            Assert.AreEqual(6, board.slots.Length);
+            var wet = board.slots.Where((pot, index) => new BoardConditions(board, index).IsWet)
+                .Select(pot => pot.gridPosition - source).ToArray();
+            CollectionAssert.AreEquivalent(new[] { new Vector2Int(-1, 1), new Vector2Int(0, 1),
+                new Vector2Int(1, 1) }, wet);
+        }
+
+        [Test]
+        public void ChapterFourTeachesLightOnceThenAppliesItBeforeRainAndSpray()
+        {
+            var chapter = Resources.Load<LevelCatalog>("GameCatalog").chapters[3];
+            var boards = chapter.levels.Skip(6).ToArray();
+            CollectionAssert.AreEqual(new[] { EnvironmentType.Night, EnvironmentType.Night,
+                EnvironmentType.Rain, EnvironmentType.Spray, EnvironmentType.Sun, EnvironmentType.Night },
+                boards.Select(l => l.environment));
+            CollectionAssert.AreEqual(new[] { 4, 6, 12, 17, 16, 21 }, boards.Select(l => l.plants.Length));
+            CollectionAssert.AreEquivalent(new[] { LightState.Lit, LightState.Dark },
+                boards[0].plants.SelectMany(p => p.needs).Select(n => n.light));
+            Assert.That(boards[1].plants.All(p => p.needs.Any(n => n.type == PlantNeedType.Light)));
+            Assert.That(boards[1].plants.SelectMany(p => p.needs).Count(n => n.type == PlantNeedType.Near), Is.EqualTo(2));
+            Assert.That(Plan[42][20], Is.Not.Empty);
+            Assert.That(Plan.Skip(43).Take(5).All(r => string.IsNullOrEmpty(r[20])));
+        }
+
+        [Test]
+        public void ChapterFourFinaleKeepsBothEdgeLampsAndAddsAnInteriorLampAtTheSameDifficulty()
+        {
+            var board = Resources.Load<LevelCatalog>("GameCatalog").chapters[3].levels[11];
+            Assert.AreEqual("c4-l12", board.levelId);
+            CollectionAssert.AreEquivalent(new[] { new Vector2Int(0, -1), new Vector2Int(4, -1),
+                new Vector2Int(3, 2) }, board.lampCells.Select(l => l.gridPosition).ToArray());
+            var lit = board.slots.Where((pot, index) => new BoardConditions(board, index).IsLit)
+                .Select(pot => pot.gridPosition).ToArray();
+            CollectionAssert.AreEquivalent(new[] { new Vector2Int(0, 0), new Vector2Int(1, 0),
+                new Vector2Int(3, 0), new Vector2Int(4, 0),
+                new Vector2Int(2, 1), new Vector2Int(3, 1), new Vector2Int(4, 1),
+                new Vector2Int(2, 2), new Vector2Int(4, 2),
+                new Vector2Int(2, 3), new Vector2Int(3, 3), new Vector2Int(4, 3) }, lit);
+            Assert.AreEqual(21, board.plants.Length);
+            Assert.AreEqual(63, board.plants.Sum(plant => plant.needs.Count));
+            Assert.AreEqual(29, board.moveLimit);
+            Assert.AreEqual(23, board.threeStarMoves);
+            Assert.AreEqual(26, board.twoStarMoves);
+            Assert.AreEqual(66, board.targetDifficulty);
+            var result = LevelDifficulty.Analyze(board, 2000);
+            Assert.IsFalse(result.Search.TimedOut);
+            Assert.AreEqual(63d, result.Score, .001d);
+        }
+
+        [Test]
+        public void GreenhouseUsesOnlySprayAndNightAtTheOriginalDifficulty()
+        {
+            var levels = Resources.Load<LevelCatalog>("GameCatalog").chapters[4].levels;
+            var scores = new[] { 2d, 24, 51, 59.288, 32, 48, 24, 48, 59, 32, 57, 60 };
+            var lamps = new[] { 0, 2, 3, 0, 3, 0, 0, 4, 3, 0, 4, 0 };
+            Assert.AreEqual(6, levels.Count(level => level.environment == EnvironmentType.Spray));
+            Assert.AreEqual(6, levels.Count(level => level.environment == EnvironmentType.Night));
+            foreach (var level in levels)
+            {
+                var id = level.levelId;
+                Assert.IsEmpty(level.rainCovered, id);
+                Assert.AreEqual(lamps[level.levelIndex - 1], level.lampCells.Length, id);
+                foreach (var lamp in level.lampCells)
+                {
+                    bool Reaches(Vector2Int pot, GridCellReference light)
+                    {
+                        var offset = pot - light.gridPosition;
+                        return Math.Max(Math.Abs(offset.x), Math.Abs(offset.y)) == 1;
+                    }
+
+                    Assert.IsTrue(level.slots.Any(pot => Reaches(pot.gridPosition, lamp) &&
+                        level.lampCells.Count(l => Reaches(pot.gridPosition, l)) == 1), id);
+                }
+                var cells = Enumerable.Range(0, level.slots.Length)
+                    .Select(i => new BoardConditions(level, i)).ToArray();
+                var affected = cells.Count(cell => level.IsNight ? cell.IsLit : cell.IsWet);
+                Assert.That(affected, Is.InRange(1, cells.Length - 1), id);
+                if (level.levelIndex > 1)
+                {
+                    var type = level.IsNight ? PlantNeedType.Light : PlantNeedType.Soil;
+                    Assert.IsTrue(level.plants.Any(p => p.needs.Any(n => n.type == type)), id);
+                }
+
+                var difficulty = LevelDifficulty.Analyze(level, 2000);
+                Assert.IsFalse(difficulty.Search.TimedOut, id);
+                Assert.AreEqual(scores[level.levelIndex - 1], difficulty.Score, .001d, id);
             }
         }
 
@@ -278,6 +393,7 @@ namespace TreeMates
             Assert.AreEqual(int.Parse(row[14]), level.boardWidth * level.boardHeight - level.slots.Length, id);
             Assert.AreEqual(int.Parse(row[14]) > 0, HasInteriorHole(level), id);
             Assert.AreEqual(int.Parse(row[15]), level.plants.Length, id);
+            Assert.AreEqual(int.Parse(row[37]), level.plants.Count(p => p.needs.Count == 0), id);
             Assert.AreEqual(int.Parse(row[16]), level.plants.Sum(p => p.needs.Count), id);
             Assert.AreEqual(int.Parse(row[17]), level.plants.Max(p => p.needs.Count), id);
             Assert.AreEqual(int.Parse(row[21]), level.targetDifficulty, id);
@@ -302,7 +418,7 @@ namespace TreeMates
 
             foreach (var plant in level.plants)
             {
-                Assert.That(plant.needs.Count, Is.InRange(chapter == 0 || row[20].Length != 0 ? 0 : 1, int.Parse(row[17])), id);
+                Assert.That(plant.needs.Count, Is.InRange(int.Parse(row[37]) > 0 ? 0 : 1, int.Parse(row[17])), id);
                 foreach (var need in plant.needs)
                 {
                     Assert.That(need.type != PlantNeedType.Near || chapter >= 1, Is.True, id);

@@ -24,15 +24,12 @@ namespace TreeMates
             return type == PlantNeedType.Soil || type == PlantNeedType.Light || type == PlantNeedType.Position;
         }
 
-        /// <summary>
-        /// GDD 2.3 glowing pots: the pot meets every pot wish (soil, light, position) of the plant.
-        /// Unrestricted plants fit every unlocked pot. Neighbour-only wishes keep their own
-        /// plant markers instead of lighting pots.
-        /// </summary>
-        public static bool FitsPot(LevelDefinition level, int plant, int slot)
+        /// <summary>Tests a glow candidate. A colour still in the tray does not constrain the preview.</summary>
+        public static bool FitsPot(LevelDefinition level, int plant, int slot, int[] occupancy = null)
         {
             if (level == null || slot < 0 || slot >= level.slots.Length || plant < 0 ||
-                plant >= level.plants.Length || level.slots[slot].isLocked)
+                plant >= level.plants.Length || level.slots[slot].isLocked ||
+                (occupancy != null && occupancy.Length != level.slots.Length))
             {
                 return false;
             }
@@ -44,22 +41,56 @@ namespace TreeMates
             }
 
             var conditions = new BoardConditions(level, slot);
-            var hasPotWish = false;
+            var hasGuide = false;
+            int[] preview = null;
             foreach (var need in needs)
             {
-                if (!IsPotWish(need.type))
+                if (IsPotWish(need.type))
                 {
-                    continue;
+                    if (!EvaluateNeed(need, conditions, level, null))
+                    {
+                        return false;
+                    }
+                    hasGuide = true;
                 }
-
-                hasPotWish = true;
-                if (!EvaluateNeed(need, conditions, level, null))
+                else if (level.chapterIndex >= 3 &&
+                    (need.type == PlantNeedType.Near || need.type == PlantNeedType.Avoid))
                 {
-                    return false;
+                    hasGuide = true;
+                    if (occupancy == null || !HasOtherPlantOfColour(level, occupancy, plant, need.color))
+                    {
+                        continue;
+                    }
+
+                    // A tray placement must not suggest removing the very neighbour being checked.
+                    var occupant = occupancy[slot];
+                    if (occupant >= 0 && level.plants[occupant].color == need.color &&
+                        System.Array.IndexOf(occupancy, plant) < 0)
+                    {
+                        return false;
+                    }
+
+                    preview ??= PreviewPlacement(occupancy, plant, slot);
+                    if (!EvaluateNeed(need, conditions, level, preview))
+                    {
+                        return false;
+                    }
                 }
             }
 
-            return hasPotWish;
+            return hasGuide;
+        }
+
+        private static bool HasOtherPlantOfColour(LevelDefinition level, int[] occupancy, int plant, PlantColor color)
+        {
+            foreach (var index in occupancy)
+            {
+                if (index >= 0 && index != plant && level.plants[index].color == color)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>
@@ -74,6 +105,11 @@ namespace TreeMates
                 return false;
             }
 
+            return Evaluate(level.plants[plant], slot, level, PreviewPlacement(occupancy, plant, slot));
+        }
+
+        private static int[] PreviewPlacement(int[] occupancy, int plant, int slot)
+        {
             var trial = (int[])occupancy.Clone();
             var from = System.Array.IndexOf(trial, plant);
             if (from >= 0 && from != slot)
@@ -82,7 +118,7 @@ namespace TreeMates
             }
 
             trial[slot] = plant;
-            return Evaluate(level.plants[plant], slot, level, trial);
+            return trial;
         }
 
         /// <summary>Checks one need using the current pot occupancy.</summary>

@@ -18,7 +18,7 @@ MonoBehaviour:
   kind: 0
   levelId: c5-l08
   displayName: 
-  environment: 0
+  environment: 3
   boardWidth: 4
   boardHeight: 4
   slots:
@@ -55,7 +55,11 @@ MonoBehaviour:
   - {fileID: 11400213}
   - {fileID: 11400214}
   - {fileID: 11400215}
-  lampCells: []
+  lampCells:
+  - gridPosition: {x: 0, y: -1}
+  - gridPosition: {x: 3, y: -1}
+  - gridPosition: {x: -1, y: 3}
+  - gridPosition: {x: 4, y: 3}
   sprayCells: []
   rainCovered: []
   moveLimit: 24
@@ -437,12 +441,12 @@ MonoBehaviour:
     position: 0
     color: 2
     light: 0
-  - type: 1
+  - type: 5
     byShape: 0
     soil: 0
     position: 0
     color: 0
-    light: 0
+    light: 1
   - type: 2
     byShape: 1
     soil: 0
@@ -523,7 +527,7 @@ MonoBehaviour:
     position: 0
     color: 0
     light: 0
-  - type: 1
+  - type: 5
     byShape: 0
     soil: 0
     position: 0
@@ -877,12 +881,12 @@ MonoBehaviour:
     position: 0
     color: 1
     light: 0
-  - type: 1
+  - type: 5
     byShape: 0
     soil: 0
-    position: 1
+    position: 0
     color: 0
-    light: 0
+    light: 1
   - type: 2
     byShape: 1
     soil: 0

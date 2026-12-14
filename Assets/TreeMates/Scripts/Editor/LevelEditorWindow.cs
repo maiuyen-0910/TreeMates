@@ -89,15 +89,44 @@ namespace TreeMates
             }
         }
 
+        private bool GreenhouseLamps => draft.chapterIndex == 5 && draft.IsNight && draft.targetDifficulty > 0;
+
+        private void DrawBorderLamp(int x, int y)
+        {
+            var position = new Vector2Int(x, y);
+            var on = Contains(draft.lampCells, position);
+            if (GUILayout.Button(on ? "L" : ".", GUILayout.Width(39), GUILayout.Height(29)))
+            {
+                var current = draft.lampCells ?? Array.Empty<GridCellReference>();
+                draft.lampCells = on
+                    ? current.Where(cell => cell.gridPosition != position).ToArray()
+                    : current.Append(ChapterLevelGenerator.Cell(position)).ToArray();
+                GUI.changed = true;
+            }
+        }
+
         private void DrawGrid()
         {
             EditorGUILayout.LabelField("Click to cycle . / P / L / S. Rain cover is shown as P☂.");
-            for (var y = 0; y < height; y++)
+            var border = GreenhouseLamps;
+            for (var y = border ? -1 : 0; y < height; y++)
             {
                 using (new EditorGUILayout.HorizontalScope())
                 {
-                    for (var x = 0; x < width; x++)
+                    for (var x = border ? -1 : 0; x < (border ? width + 1 : width); x++)
                     {
+                        if (x < 0 || x == width || y < 0)
+                        {
+                            if (y < 0 && (x < 0 || x == width))
+                            {
+                                GUILayout.Space(43);
+                            }
+                            else
+                            {
+                                DrawBorderLamp(x, y);
+                            }
+                            continue;
+                        }
                         var cell = grid[x, y];
                         var shelter = draft.environment == EnvironmentType.Rain && covers[x, y] && cell == 'P';
                         var label = shelter ? "P☂" : cell.ToString();
@@ -286,6 +315,26 @@ namespace TreeMates
                 DestroyImmediate(unused);
             }
 
+            if (GreenhouseLamps)
+            {
+                // Keep the border lamps and the first lamp used by the opening animation.
+                var original = draft.lampCells ?? Array.Empty<GridCellReference>();
+                foreach (var cell in original)
+                {
+                    var pos = cell.gridPosition;
+                    if ((pos.y == -1 && pos.x >= 0 && pos.x < width) ||
+                        (pos.y >= 0 && pos.y < height && (pos.x == -1 || pos.x == width)))
+                    {
+                        lamps.Add(cell);
+                    }
+                }
+
+                lamps = lamps.OrderBy(cell =>
+                {
+                    var index = Array.FindIndex(original, old => old.gridPosition == cell.gridPosition);
+                    return index >= 0 ? index : int.MaxValue;
+                }).ToList();
+            }
             draft.boardWidth = width;
             draft.boardHeight = height;
             draft.slots = slots.ToArray();

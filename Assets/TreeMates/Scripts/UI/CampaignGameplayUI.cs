@@ -24,8 +24,8 @@ namespace TreeMates
         private Image movesPill;
         private bool lowMoves;
         private TMP_Text seeds;
-        private TMP_Text trayGuide;
-        private int trayDirections = -1;
+        private Image leftTrayArrow;
+        private Image rightTrayArrow;
         private TMP_Text hintBadge;
         private TMP_Text movesBadge;
         private Button bonus;
@@ -77,9 +77,9 @@ namespace TreeMates
             ApplyHudArtwork(pause, "hud_pause");
             ApplyHudArtwork(help, "hud_help");
 
-            trayGuide = UiSkin.SingleLine(root, "TrayGuide", "", Vector2.zero, new Vector2(920f, 58f), 40);
-            CampaignLayout.Anchor(trayGuide.rectTransform, new Vector2(.5f, 0f), Vector2.up * 341f);
-            trayGuide.gameObject.SetActive(false);
+            leftTrayArrow = TrayArrow("TrayLeftArrow", -1);
+            rightTrayArrow = TrayArrow("TrayRightArrow", 1);
+            UpdateTrayGuide(false, false);
             reset = FooterAction("RestartButton", "resetBoard", "Restart", .20f, UiSkin.Cream, owner.Restart);
             hint = FooterAction("HintButton", "hint", "Hint", .5f, UiSkin.Cream, () => UseHelp(true));
             bonus = FooterAction("AddMovesButton", "addMoves", "Moves", .80f, UiSkin.Cream, () => UseHelp(false));
@@ -140,13 +140,23 @@ namespace TreeMates
 
         internal void UpdateTrayGuide(bool left, bool right)
         {
-            var directions = (left ? 1 : 0) | (right ? 2 : 0);
-            if (!trayGuide || directions == trayDirections) return;
-            trayDirections = directions;
-            trayGuide.gameObject.SetActive(left || right);
-            trayGuide.text = left && right ? "<     >" : left ? "<" : ">";
-            trayGuide.alignment = left && right ? TextAlignmentOptions.Center :
-                left ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
+            if (!leftTrayArrow || !rightTrayArrow)
+            {
+                return;
+            }
+            leftTrayArrow.gameObject.SetActive(left);
+            rightTrayArrow.gameObject.SetActive(right);
+        }
+
+        private Image TrayArrow(string name, int side)
+        {
+            var tuning = GameTuning.Current;
+            var plantSpan = tuning.trayPitch * (tuning.trayVisibleCount - 1);
+            var offset = (tuning.trayWidth + plantSpan) * .25f;
+            var at = new Vector2(side * offset, GameplayController.CampaignTrayY) * 100f;
+            var arrow = UiSkin.Icon(root, name, "Arrow", at, tuning.trayArrowSize);
+            arrow.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 90f * side);
+            return arrow;
         }
 
         private void OnDestroy()

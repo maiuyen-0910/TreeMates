@@ -188,10 +188,10 @@ namespace TreeMates
             yield return Shot("S05b_cay_vao_chau", "FxDust", PlaceReferencePlant(2), .1);
             // Cây vừa vui thả cánh hoa: rơi bằng vật lý thật và nằm trên đất trong chậu.
             yield return Shot("S05c_canh_hoa_roi_chau", "CheerPetal", null, 1.0);
-            yield return Shot("S05d_canh_hoa_nhieu_mau", "CheerPetal", PlaceManyColors("c4-l09"), 1.0);
+            yield return Shot("S05d_canh_hoa_nhieu_mau", "CheerPetal", PlaceManyColors("c4-l10"), 1.0);
             yield return Shot("S06_dang_chon_cay", "CampaignGameplayCanvas", SelectPositionPlant("c2-l07"));
-            yield return Shot("S07_gameplay_dem", "CampaignGameplayCanvas", PrepareBoard("c4-l10", 2, night: true));
-            yield return Shot("S06b_chon_cay_dem", "CampaignGameplayCanvas", SelectPositionPlant("c4-l10", night: true));
+            yield return Shot("S07_gameplay_dem", "CampaignGameplayCanvas", PrepareBoard("c4-l08", 2, night: true));
+            yield return Shot("S06b_chon_cay_dem", "CampaignGameplayCanvas", SelectPositionPlant("c4-l08", night: true));
             yield return Shot("S06c_bong_bong_to", "WishStrip", SelectLargeBubble(topRow: false));
             yield return Shot("S06d_bong_bong_hang_tren", "WishStrip", SelectLargeBubble(topRow: true));
 
@@ -297,7 +297,7 @@ namespace TreeMates
         private static IEnumerator RunLayouts()
         {
             var sizes = new[] { new Vector2Int(1080, 1920), new Vector2Int(1080, 2400), new Vector2Int(1536, 2048) };
-            var levels = new[] { "c1-l12", "c1-l01", "c2-l10", "c3-l10", "c4-l10", "c5-l12" };
+            var levels = new[] { "c1-l12", "c1-l01", "c2-l10", "c3-l10", "c4-l08", "c5-l12" };
             foreach (var size in sizes)
             {
                 PortraitViewport.OutputSize = size;
@@ -573,8 +573,8 @@ namespace TreeMates
             {
                 RecordWins(catalog.chapters[i], LevelCatalog.LevelsPerChapter);
             }
-            RecordWins(catalog.chapters[3], 9);
-            yield return LoadLevel("c4-l10");
+            RecordWins(catalog.chapters[3], 7);
+            yield return LoadLevel("c4-l08");
             var controller = Controller();
             var movesToSpend = controller.State.MoveLimit - 4;
             for (var i = 0; i < movesToSpend; i++)

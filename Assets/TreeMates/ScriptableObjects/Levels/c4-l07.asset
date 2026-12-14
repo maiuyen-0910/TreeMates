@@ -42,9 +42,9 @@ MonoBehaviour:
   - plantId: c4-l07-plant-0
     slotId: c4-l07-slot-1
   - plantId: c4-l07-plant-1
-    slotId: c4-l07-slot-0
-  - plantId: c4-l07-plant-2
     slotId: c4-l07-slot-2
+  - plantId: c4-l07-plant-2
+    slotId: c4-l07-slot-0
   - plantId: c4-l07-plant-3
     slotId: c4-l07-slot-3
 --- !u!114 &11400100
@@ -122,12 +122,12 @@ MonoBehaviour:
   plantId: c4-l07-plant-0
   displayName: 
   sprite: {fileID: 0}
-  color: 0
+  color: 2
   needs:
-  - type: 1
+  - type: 5
     byShape: 0
     soil: 0
-    position: 2
+    position: 0
     color: 0
     light: 0
   hasEmotion: 0
@@ -150,8 +150,14 @@ MonoBehaviour:
   plantId: c4-l07-plant-1
   displayName: 
   sprite: {fileID: 0}
-  color: 1
-  needs: []
+  color: 3
+  needs:
+  - type: 5
+    byShape: 0
+    soil: 0
+    position: 0
+    color: 0
+    light: 1
   hasEmotion: 0
   emotion: 0
   hasHealthState: 0
@@ -172,7 +178,7 @@ MonoBehaviour:
   plantId: c4-l07-plant-2
   displayName: 
   sprite: {fileID: 0}
-  color: 2
+  color: 0
   needs: []
   hasEmotion: 0
   emotion: 0
@@ -194,7 +200,7 @@ MonoBehaviour:
   plantId: c4-l07-plant-3
   displayName: 
   sprite: {fileID: 0}
-  color: 4
+  color: 1
   needs: []
   hasEmotion: 0
   emotion: 0

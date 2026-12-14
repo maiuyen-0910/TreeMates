@@ -142,10 +142,8 @@ namespace TreeMates
         /// <summary>Commits the tray placements and single swap used by the board lessons.</summary>
         public bool PlaceDuringTutorial(LevelRuntime level, int plant, int slot)
         {
-            var shapeLesson = level != null && (level.LevelId == "c2-l02" ||
-                level.LevelId == "c2-l04" || level.LevelId == "c2-l06");
             if (!IsIntroPlaying || Current != level || level == null ||
-                (level.LevelId != "c1-l01" && level.LevelId != "c1-l02" && level.LevelId != "c1-l04" && !shapeLesson) ||
+                (level.LevelId != "c1-l01" && level.LevelId != "c1-l02" && level.LevelId != "c1-l04") ||
                 Placements.Validate(level, plant, slot) != PlacementRejection.None)
             {
                 return false;
@@ -169,7 +167,7 @@ namespace TreeMates
             var fromTray = level.PositionOf(plant) < 0;
             var empty = level.OccupantOf(slot) < 0;
             var allowed = level.LevelId == "c1-l01" || level.LevelId == "c1-l02" ? planted == 0 :
-                (fromTray && empty && planted < 2) || (!shapeLesson && !fromTray && !empty && planted == 2);
+                (fromTray && empty && planted < 2) || (!fromTray && !empty && planted == 2);
             return allowed && TryMove(plant, slot, false, allowDuringIntro: true);
         }
 

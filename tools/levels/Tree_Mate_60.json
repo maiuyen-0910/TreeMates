@@ -98,19 +98,21 @@
     {"color": 3, "slot": 3, "needs": []}
   ]},
   {"id": "c2-l02", "source": "c2-l02", "kind": 0, "environment": 0, "grid": ["PP", "PP"], "fixtures": [], "moveLimit": 12, "threeStarMoves": 6, "twoStarMoves": 9, "targetDifficulty": 26, "score": 4.288, "plants":[
-    {"color": 2, "slot": 0, "needs": [{"type": 2, "color": 0, "byShape": true}]},
+    {"color": 2, "slot": 0, "needs": [{"type": 2, "color": 0}]},
     {"color": 0, "slot": 2, "needs": []},
     {"color": 2, "slot": 1, "needs": []},
     {"color": 2, "slot": 3, "needs": []}
   ]},
-  {"id": "c2-l03", "source": "c2-l03", "kind": 0, "environment": 2, "grid": ["PP", "PP"], "fixtures": [{"x": 0, "y": -1}], "moveLimit": 12, "threeStarMoves": 6, "twoStarMoves": 9, "targetDifficulty": 27, "score": 5.118, "plants":[
+  {"id": "c2-l03", "source": "c2-l03", "kind": 0, "environment": 2, "grid": ["PPP", "PPP"], "fixtures": [{"x": 1, "y": -1}], "moveLimit": 14, "threeStarMoves": 8, "twoStarMoves": 11, "targetDifficulty": 27, "score": 1.0, "plants":[
     {"color": 1, "slot": 0, "needs": [{"type": 1, "position": 2}]},
     {"color": 3, "slot": 1, "needs": []},
     {"color": 2, "slot": 2, "needs": []},
-    {"color": 4, "slot": 3, "needs": []}
+    {"color": 4, "slot": 3, "needs": []},
+    {"color": 0, "slot": 4, "needs": []},
+    {"color": 2, "slot": 5, "needs": []}
   ]},
   {"id": "c2-l04", "source": "c2-l04", "kind": 0, "environment": 0, "grid": ["PP", "PP"], "fixtures": [], "moveLimit": 12, "threeStarMoves": 6, "twoStarMoves": 9, "targetDifficulty": 28, "score": 4.288, "plants":[
-    {"color": 3, "slot": 2, "needs": [{"type": 2, "color": 1, "byShape": true}]},
+    {"color": 3, "slot": 2, "needs": [{"type": 2, "color": 1}]},
     {"color": 1, "slot": 3, "needs": []},
     {"color": 3, "slot": 0, "needs": []},
     {"color": 3, "slot": 1, "needs": []}
@@ -122,7 +124,7 @@
     {"color": 3, "slot": 2, "needs": []}
   ]},
   {"id": "c2-l06", "source": "c2-l06", "kind": 0, "environment": 0, "grid": ["PP", "PP"], "fixtures": [], "moveLimit": 12, "threeStarMoves": 6, "twoStarMoves": 9, "targetDifficulty": 31, "score": 4.288, "plants":[
-    {"color": 4, "slot": 3, "needs": [{"type": 2, "color": 2, "byShape": true}]},
+    {"color": 4, "slot": 3, "needs": [{"type": 2, "color": 2}]},
     {"color": 2, "slot": 1, "needs": []},
     {"color": 4, "slot": 2, "needs": []},
     {"color": 4, "slot": 0, "needs": []}
@@ -462,13 +464,21 @@
     {"color": 4, "slot": 6, "needs": [{"type": 3, "color": 4}, {"type": 2, "color": 3}]},
     {"color": 3, "slot": 3, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 4}, {"type": 0, "soil": 1}]}
   ]},
-  {"id": "c4-l07", "source": "c4-l09", "kind": 1, "environment": 3, "grid": ["PP", "PP"], "fixtures": [{"x": 1, "y": -1}], "moveLimit": 22, "threeStarMoves": 6, "twoStarMoves": 9, "targetDifficulty": 58, "score": 5.118, "plants":[
-    {"color": 0, "slot": 1, "needs": [{"type": 1, "position": 2}]},
-    {"color": 1, "slot": 0, "needs": []},
-    {"color": 2, "slot": 2, "needs": []},
-    {"color": 4, "slot": 3, "needs": []}
+  {"id": "c4-l07", "source": "c4-l09", "kind": 1, "environment": 3, "grid": ["PP", "PP"], "fixtures": [{"x": 1, "y": -1}], "moveLimit": 22, "threeStarMoves": 6, "twoStarMoves": 9, "targetDifficulty": 58, "score": 7.288, "plants":[
+    {"color": 2, "slot": 1, "needs": [{"type": 5, "light": 0}]},
+    {"color": 3, "slot": 2, "needs": [{"type": 5, "light": 1}]},
+    {"color": 0, "slot": 0, "needs": []},
+    {"color": 1, "slot": 3, "needs": []}
   ]},
-  {"id": "c4-l08", "source": "c4-l13", "kind": 1, "environment": 1, "grid": ["PPPP", "PPPP", "PPPP"], "fixtures": [{"x": 2, "y": 0}, {"x": 3, "y": 0}], "moveLimit": 30, "threeStarMoves": 14, "twoStarMoves": 17, "targetDifficulty": 52, "score": 24.0, "plants":[
+  {"id": "c4-l08", "source": "c4-l13", "kind": 1, "environment": 3, "grid": ["PPP", "PPP"], "fixtures": [{"x": 1, "y": -1}], "moveLimit": 24, "threeStarMoves": 8, "twoStarMoves": 11, "targetDifficulty": 52, "score": 13.288, "plants":[
+    {"color": 0, "slot": 0, "needs": [{"type": 5, "light": 0}, {"type": 2, "color": 1}]},
+    {"color": 2, "slot": 5, "needs": [{"type": 5, "light": 1}]},
+    {"color": 1, "slot": 1, "needs": [{"type": 5, "light": 0}]},
+    {"color": 3, "slot": 4, "needs": [{"type": 5, "light": 1}, {"type": 2, "color": 1}]},
+    {"color": 4, "slot": 2, "needs": [{"type": 5, "light": 0}]},
+    {"color": 2, "slot": 3, "needs": [{"type": 5, "light": 1}]}
+  ]},
+  {"id": "c4-l09", "source": "c4-l14", "kind": 0, "environment": 1, "grid": ["PPPP", "PPPP", "PPPP"], "fixtures": [{"x": 2, "y": 0}, {"x": 3, "y": 0}], "moveLimit": 20, "threeStarMoves": 14, "twoStarMoves": 17, "targetDifficulty": 58, "score": 24.0, "plants":[
     {"color": 4, "slot": 1, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 2}]},
     {"color": 4, "slot": 8, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 3}]},
     {"color": 0, "slot": 0, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
@@ -482,7 +492,7 @@
     {"color": 1, "slot": 3, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 2}]},
     {"color": 2, "slot": 6, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 1}]}
   ]},
-  {"id": "c4-l09", "source": "c4-l14", "kind": 0, "environment": 2, "grid": ["PPPPP", ".PP.P", "P.PPP", "PPPPP"], "fixtures": [{"x": 2, "y": -1}], "moveLimit": 25, "threeStarMoves": 19, "twoStarMoves": 22, "targetDifficulty": 58, "score": 48.118, "plants":[
+  {"id": "c4-l10", "source": "c4-l19", "kind": 0, "environment": 2, "grid": ["PPPPP", ".PP.P", "P.PPP", "PPPPP"], "fixtures": [{"x": 2, "y": -1}], "moveLimit": 25, "threeStarMoves": 19, "twoStarMoves": 22, "targetDifficulty": 60, "score": 48.118, "plants":[
     {"color": 1, "slot": 16, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 0, "soil": 1}, {"type": 3, "color": 0}]},
     {"color": 0, "slot": 14, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 0}, {"type": 0, "soil": 1}]},
     {"color": 0, "slot": 0, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 2}, {"type": 0, "soil": 1}]},
@@ -500,12 +510,6 @@
     {"color": 2, "slot": 10, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 0}, {"type": 0, "soil": 1}]},
     {"color": 0, "slot": 12, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 1}, {"type": 0, "soil": 1}]},
     {"color": 0, "slot": 6, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 1}, {"type": 0, "soil": 1}]}
-  ]},
-  {"id": "c4-l10", "source": "c4-l19", "kind": 0, "environment": 3, "grid": ["PP", "PP"], "fixtures": [{"x": 1, "y": -1}], "moveLimit": 12, "threeStarMoves": 6, "twoStarMoves": 9, "targetDifficulty": 60, "score": 7.288, "plants":[
-    {"color": 2, "slot": 1, "needs": [{"type": 5, "light": 0}]},
-    {"color": 3, "slot": 2, "needs": [{"type": 5, "light": 1}]},
-    {"color": 0, "slot": 0, "needs": []},
-    {"color": 1, "slot": 3, "needs": []}
   ]},
   {"id": "c4-l11", "source": "c4-l18", "kind": 0, "environment": 0, "grid": ["PPPP", "PPPP", "PPPP", "PPPP"], "fixtures": [], "moveLimit": 24, "threeStarMoves": 18, "twoStarMoves": 21, "targetDifficulty": 62, "score": 48.0, "plants":[
     {"color": 3, "slot": 2, "needs": [{"type": 1, "position": 2}, {"type": 3, "color": 3}, {"type": 2, "color": 4}]},
@@ -525,28 +529,28 @@
     {"color": 1, "slot": 1, "needs": [{"type": 1, "position": 2}, {"type": 3, "color": 1}, {"type": 2, "color": 4}]},
     {"color": 2, "slot": 8, "needs": [{"type": 1, "position": 0}, {"type": 3, "color": 1}, {"type": 2, "color": 2, "byShape": true}]}
   ]},
-  {"id": "c4-l12", "source": "c4-l16", "kind": 2, "environment": 3, "grid": ["PPPPP", "P.PPP", ".PP.P", ".PPPP", "PPPPP"], "fixtures": [{"x": 2, "y": -1}], "moveLimit": 29, "threeStarMoves": 23, "twoStarMoves": 26, "targetDifficulty": 66, "score": 63.0, "plants":[
-    {"color": 0, "slot": 5, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 5, "light": 1}]},
-    {"color": 4, "slot": 6, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 1}]},
+  {"id": "c4-l12", "source": "c4-l16", "kind": 2, "environment": 3, "grid": ["PPPPP", "P.PPP", ".PP.P", ".PPPP", "PPPPP"], "fixtures": [{"x": 0, "y": -1}, {"x": 4, "y": -1}, {"x": 3, "y": 2}], "moveLimit": 29, "threeStarMoves": 23, "twoStarMoves": 26, "targetDifficulty": 66, "score": 63.0, "plants":[
+    {"color": 0, "slot": 17, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 5, "light": 1}]},
+    {"color": 4, "slot": 5, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 1}]},
     {"color": 2, "slot": 1, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 1}, {"type": 5, "light": 0}]},
-    {"color": 0, "slot": 17, "needs": [{"type": 2, "color": 3}, {"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 4}]},
-    {"color": 4, "slot": 10, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 1}, {"type": 5, "light": 1}]},
-    {"color": 2, "slot": 7, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 1}]},
-    {"color": 0, "slot": 3, "needs": [{"type": 2, "color": 4}, {"type": 3, "color": 1}, {"type": 5, "light": 0}]},
-    {"color": 4, "slot": 4, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]},
+    {"color": 0, "slot": 3, "needs": [{"type": 2, "color": 3}, {"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 4}]},
+    {"color": 4, "slot": 10, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 1}, {"type": 5, "light": 0}]},
+    {"color": 2, "slot": 13, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 0}]},
+    {"color": 0, "slot": 4, "needs": [{"type": 2, "color": 4}, {"type": 3, "color": 1}, {"type": 5, "light": 0}]},
+    {"color": 4, "slot": 8, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 0}]},
     {"color": 3, "slot": 19, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]},
     {"color": 2, "slot": 16, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 1}, {"type": 5, "light": 1}]},
-    {"color": 2, "slot": 2, "needs": [{"type": 2, "color": 4}, {"type": 3, "color": 1}, {"type": 5, "light": 0}]},
-    {"color": 1, "slot": 15, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 1}, {"type": 5, "light": 1}]},
-    {"color": 3, "slot": 12, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]},
-    {"color": 1, "slot": 8, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 1}, {"type": 5, "light": 1}]},
-    {"color": 0, "slot": 11, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 2}, {"type": 5, "light": 1}]},
-    {"color": 2, "slot": 0, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]},
-    {"color": 2, "slot": 13, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 2}, {"type": 5, "light": 1}]},
+    {"color": 2, "slot": 0, "needs": [{"type": 2, "color": 4}, {"type": 3, "color": 1}, {"type": 5, "light": 0}]},
+    {"color": 1, "slot": 15, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 1}, {"type": 5, "light": 0}]},
+    {"color": 3, "slot": 2, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]},
+    {"color": 1, "slot": 7, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 1}, {"type": 5, "light": 0}]},
+    {"color": 0, "slot": 11, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 2}, {"type": 5, "light": 0}]},
+    {"color": 2, "slot": 12, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]},
+    {"color": 2, "slot": 6, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 2}, {"type": 5, "light": 0}]},
     {"color": 1, "slot": 18, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]},
     {"color": 0, "slot": 20, "needs": [{"type": 2, "color": 3}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]},
     {"color": 3, "slot": 9, "needs": [{"type": 2, "color": 4}, {"type": 3, "color": 1}, {"type": 5, "light": 1}]},
-    {"color": 0, "slot": 14, "needs": [{"type": 2, "color": 3}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]}
+    {"color": 0, "slot": 14, "needs": [{"type": 2, "color": 3}, {"type": 3, "color": 4}, {"type": 5, "light": 0}]}
   ]},
   {"id": "c5-l01", "source": "c5-l01", "kind": 0, "environment": 2, "grid": ["PPP", "PPP"], "fixtures": [{"x": 0, "y": -1}], "moveLimit": 14, "threeStarMoves": 8, "twoStarMoves": 11, "targetDifficulty": 49, "score": 2.0, "plants":[
     {"color": 1, "slot": 0, "needs": [{"type": 3, "color": 2}, {"type": 3, "color": 3}]},
@@ -556,44 +560,44 @@
     {"color": 4, "slot": 3, "needs": []},
     {"color": 4, "slot": 4, "needs": []}
   ]},
-  {"id": "c5-l02", "source": "c5-l05", "kind": 1, "environment": 1, "grid": ["PPPP", "PPPP", "PPPP"], "fixtures": [{"x": 0, "y": 0}, {"x": 1, "y": 0}, {"x": 2, "y": 0}], "moveLimit": 30, "threeStarMoves": 14, "twoStarMoves": 17, "targetDifficulty": 51, "score": 24.0, "plants":[
-    {"color": 0, "slot": 9, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
-    {"color": 0, "slot": 2, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 0}]},
-    {"color": 1, "slot": 0, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 0}]},
-    {"color": 1, "slot": 10, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 3}]},
-    {"color": 1, "slot": 4, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
-    {"color": 1, "slot": 8, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
-    {"color": 3, "slot": 7, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
-    {"color": 3, "slot": 1, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 0}]},
-    {"color": 2, "slot": 5, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 1}]},
-    {"color": 4, "slot": 6, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 1}]},
-    {"color": 4, "slot": 3, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
-    {"color": 1, "slot": 11, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 3}]}
+  {"id": "c5-l02", "source": "c5-l05", "kind": 1, "environment": 3, "grid": ["PPPP", "PPPP", "PPPP"], "fixtures": [{"x": 0, "y": -1}, {"x": 3, "y": -1}], "moveLimit": 30, "threeStarMoves": 14, "twoStarMoves": 17, "targetDifficulty": 51, "score": 24.0, "plants":[
+    {"color": 0, "slot": 9, "needs": [{"type": 5, "light": 1}, {"type": 1, "position": 0}]},
+    {"color": 0, "slot": 2, "needs": [{"type": 5, "light": 0}, {"type": 1, "position": 0}]},
+    {"color": 1, "slot": 0, "needs": [{"type": 5, "light": 0}, {"type": 1, "position": 0}]},
+    {"color": 1, "slot": 10, "needs": [{"type": 5, "light": 1}, {"type": 1, "position": 3}]},
+    {"color": 1, "slot": 4, "needs": [{"type": 5, "light": 1}, {"type": 1, "position": 0}]},
+    {"color": 1, "slot": 8, "needs": [{"type": 5, "light": 1}, {"type": 1, "position": 0}]},
+    {"color": 3, "slot": 7, "needs": [{"type": 5, "light": 1}, {"type": 1, "position": 0}]},
+    {"color": 3, "slot": 1, "needs": [{"type": 5, "light": 0}, {"type": 1, "position": 0}]},
+    {"color": 2, "slot": 5, "needs": [{"type": 5, "light": 1}, {"type": 1, "position": 1}]},
+    {"color": 4, "slot": 6, "needs": [{"type": 5, "light": 1}, {"type": 1, "position": 1}]},
+    {"color": 4, "slot": 3, "needs": [{"type": 5, "light": 0}, {"type": 1, "position": 0}]},
+    {"color": 1, "slot": 11, "needs": [{"type": 5, "light": 1}, {"type": 1, "position": 3}]}
   ]},
-  {"id": "c5-l03", "source": "c5-l07", "kind": 0, "environment": 3, "grid": [".PPPP", "PPPP.", "PP.PP", "PPPPP"], "fixtures": [{"x": 4, "y": -1}], "moveLimit": 27, "threeStarMoves": 19, "twoStarMoves": 22, "targetDifficulty": 58, "score": 51.0, "plants":[
-    {"color": 0, "slot": 0, "needs": [{"type": 3, "color": 1}, {"type": 5, "light": 1}, {"type": 3, "color": 4}]},
+  {"id": "c5-l03", "source": "c5-l07", "kind": 0, "environment": 3, "grid": [".PPPP", "PPPP.", "PP.PP", "PPPPP"], "fixtures": [{"x": 0, "y": 0}, {"x": 4, "y": 1}, {"x": -1, "y": 3}], "moveLimit": 27, "threeStarMoves": 19, "twoStarMoves": 22, "targetDifficulty": 58, "score": 51.0, "plants":[
+    {"color": 0, "slot": 0, "needs": [{"type": 3, "color": 1}, {"type": 5, "light": 0}, {"type": 3, "color": 4}]},
     {"color": 2, "slot": 1, "needs": [{"type": 3, "color": 3}, {"type": 2, "color": 0, "byShape": true}, {"type": 2, "color": 1, "byShape": true}]},
-    {"color": 3, "slot": 5, "needs": [{"type": 3, "color": 4}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 1}]},
-    {"color": 4, "slot": 12, "needs": [{"type": 3, "color": 1}, {"type": 5, "light": 1}, {"type": 3, "color": 0}]},
-    {"color": 2, "slot": 11, "needs": [{"type": 3, "color": 4}, {"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 1}]},
+    {"color": 3, "slot": 5, "needs": [{"type": 3, "color": 4}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 0}]},
+    {"color": 4, "slot": 12, "needs": [{"type": 3, "color": 1}, {"type": 5, "light": 0}, {"type": 3, "color": 0}]},
+    {"color": 2, "slot": 11, "needs": [{"type": 3, "color": 4}, {"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 0}]},
     {"color": 3, "slot": 9, "needs": [{"type": 3, "color": 0}, {"type": 5, "light": 1}, {"type": 3, "color": 1}]},
-    {"color": 0, "slot": 7, "needs": [{"type": 3, "color": 4}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 1}]},
-    {"color": 3, "slot": 10, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 1}]},
+    {"color": 0, "slot": 7, "needs": [{"type": 3, "color": 4}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 0}]},
+    {"color": 3, "slot": 10, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 0}]},
     {"color": 1, "slot": 2, "needs": [{"type": 3, "color": 3}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 0}]},
-    {"color": 4, "slot": 8, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 1}]},
+    {"color": 4, "slot": 8, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 0}]},
     {"color": 2, "slot": 13, "needs": [{"type": 3, "color": 1}, {"type": 5, "light": 1}, {"type": 3, "color": 0}]},
     {"color": 2, "slot": 15, "needs": [{"type": 3, "color": 4}, {"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 1}]},
     {"color": 0, "slot": 3, "needs": [{"type": 3, "color": 3}, {"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 0}]},
     {"color": 2, "slot": 14, "needs": [{"type": 3, "color": 4}, {"type": 5, "light": 1}, {"type": 3, "color": 0}]},
-    {"color": 0, "slot": 4, "needs": [{"type": 3, "color": 2}, {"type": 5, "light": 1}, {"type": 3, "color": 1}]},
+    {"color": 0, "slot": 4, "needs": [{"type": 3, "color": 2}, {"type": 5, "light": 0}, {"type": 3, "color": 1}]},
     {"color": 1, "slot": 16, "needs": [{"type": 3, "color": 4}, {"type": 5, "light": 1}, {"type": 3, "color": 0}]},
     {"color": 0, "slot": 6, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 1}]}
   ]},
-  {"id": "c5-l04", "source": "c5-l08", "kind": 0, "environment": 0, "grid": ["PPPP.", "PPP..", "P.PPP", "PPPPP"], "fixtures": [], "moveLimit": 24, "threeStarMoves": 18, "twoStarMoves": 21, "targetDifficulty": 62, "score": 59.288, "plants":[
+  {"id": "c5-l04", "source": "c5-l08", "kind": 0, "environment": 2, "grid": ["PPPP.", "PPP..", "P.PPP", "PPPPP"], "fixtures": [{"x": 0, "y": -1}, {"x": 3, "y": -1}], "moveLimit": 24, "threeStarMoves": 18, "twoStarMoves": 21, "targetDifficulty": 62, "score": 59.288, "plants":[
     {"color": 1, "slot": 5, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 1, "position": 1}, {"type": 3, "color": 0}]},
     {"color": 3, "slot": 7, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 4}, {"type": 1, "position": 0}]},
-    {"color": 3, "slot": 1, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 2}, {"type": 1, "position": 2}]},
-    {"color": 3, "slot": 0, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 1, "position": 2}]},
+    {"color": 3, "slot": 1, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 2}, {"type": 0, "soil": 0}]},
+    {"color": 3, "slot": 0, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 0, "soil": 0}]},
     {"color": 4, "slot": 13, "needs": [{"type": 3, "color": 1}, {"type": 1, "position": 3}, {"type": 3, "color": 2}]},
     {"color": 2, "slot": 15, "needs": [{"type": 3, "color": 1}, {"type": 1, "position": 3}, {"type": 3, "color": 2}]},
     {"color": 4, "slot": 9, "needs": [{"type": 3, "color": 2}, {"type": 1, "position": 1}, {"type": 3, "color": 1}]},
@@ -605,25 +609,25 @@
     {"color": 0, "slot": 11, "needs": [{"type": 3, "color": 2}, {"type": 1, "position": 0}, {"type": 3, "color": 4}]},
     {"color": 4, "slot": 3, "needs": [{"type": 3, "color": 2}, {"type": 1, "position": 0}, {"type": 3, "color": 0}]},
     {"color": 3, "slot": 8, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 1, "position": 1}]},
-    {"color": 4, "slot": 2, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 1, "position": 2}]}
+    {"color": 4, "slot": 2, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 0, "soil": 0}]}
   ]},
-  {"id": "c5-l05", "source": "c5-l09", "kind": 1, "environment": 1, "grid": ["PPPP", "PPPP", "PPPP", "PPPP"], "fixtures": [{"x": 0, "y": 0}, {"x": 0, "y": 1}, {"x": 0, "y": 2}, {"x": 0, "y": 3}], "moveLimit": 34, "threeStarMoves": 18, "twoStarMoves": 21, "targetDifficulty": 61, "score": 32.0, "plants":[
-    {"color": 3, "slot": 1, "needs": [{"type": 0, "soil": 0}, {"type": 3, "color": 1}]},
-    {"color": 3, "slot": 7, "needs": [{"type": 0, "soil": 0}, {"type": 3, "color": 4}]},
-    {"color": 1, "slot": 3, "needs": [{"type": 0, "soil": 0}, {"type": 3, "color": 1}]},
-    {"color": 0, "slot": 0, "needs": [{"type": 0, "soil": 1}, {"type": 3, "color": 2}]},
-    {"color": 2, "slot": 14, "needs": [{"type": 0, "soil": 0}, {"type": 3, "color": 2}]},
-    {"color": 1, "slot": 13, "needs": [{"type": 0, "soil": 0}, {"type": 3, "color": 3}]},
-    {"color": 0, "slot": 9, "needs": [{"type": 0, "soil": 0}, {"type": 3, "color": 2}]},
-    {"color": 2, "slot": 6, "needs": [{"type": 0, "soil": 0}, {"type": 3, "color": 1}]},
-    {"color": 2, "slot": 2, "needs": [{"type": 0, "soil": 0}, {"type": 3, "color": 4}]},
-    {"color": 3, "slot": 11, "needs": [{"type": 0, "soil": 0}, {"type": 3, "color": 2}]},
-    {"color": 1, "slot": 15, "needs": [{"type": 0, "soil": 0}, {"type": 3, "color": 1}]},
-    {"color": 4, "slot": 10, "needs": [{"type": 0, "soil": 0}, {"type": 3, "color": 1}]},
-    {"color": 1, "slot": 8, "needs": [{"type": 0, "soil": 1}, {"type": 3, "color": 1}]},
-    {"color": 0, "slot": 5, "needs": [{"type": 0, "soil": 0}, {"type": 3, "color": 1}]},
-    {"color": 4, "slot": 4, "needs": [{"type": 0, "soil": 1}, {"type": 3, "color": 3}]},
-    {"color": 0, "slot": 12, "needs": [{"type": 0, "soil": 1}, {"type": 3, "color": 4}]}
+  {"id": "c5-l05", "source": "c5-l09", "kind": 1, "environment": 3, "grid": ["PPPP", "PPPP", "PPPP", "PPPP"], "fixtures": [{"x": 1, "y": -1}, {"x": -1, "y": 2}, {"x": 4, "y": 2}], "moveLimit": 34, "threeStarMoves": 18, "twoStarMoves": 21, "targetDifficulty": 61, "score": 32.0, "plants":[
+    {"color": 3, "slot": 4, "needs": [{"type": 5, "light": 0}, {"type": 3, "color": 1}]},
+    {"color": 3, "slot": 13, "needs": [{"type": 5, "light": 1}, {"type": 3, "color": 4}]},
+    {"color": 1, "slot": 12, "needs": [{"type": 5, "light": 0}, {"type": 3, "color": 1}]},
+    {"color": 0, "slot": 0, "needs": [{"type": 5, "light": 0}, {"type": 3, "color": 2}]},
+    {"color": 2, "slot": 11, "needs": [{"type": 5, "light": 0}, {"type": 3, "color": 2}]},
+    {"color": 1, "slot": 7, "needs": [{"type": 5, "light": 0}, {"type": 3, "color": 3}]},
+    {"color": 0, "slot": 6, "needs": [{"type": 5, "light": 1}, {"type": 3, "color": 2}]},
+    {"color": 2, "slot": 9, "needs": [{"type": 5, "light": 1}, {"type": 3, "color": 1}]},
+    {"color": 2, "slot": 8, "needs": [{"type": 5, "light": 0}, {"type": 3, "color": 4}]},
+    {"color": 3, "slot": 14, "needs": [{"type": 5, "light": 1}, {"type": 3, "color": 2}]},
+    {"color": 1, "slot": 15, "needs": [{"type": 5, "light": 0}, {"type": 3, "color": 1}]},
+    {"color": 4, "slot": 10, "needs": [{"type": 5, "light": 1}, {"type": 3, "color": 1}]},
+    {"color": 1, "slot": 2, "needs": [{"type": 5, "light": 0}, {"type": 3, "color": 1}]},
+    {"color": 0, "slot": 5, "needs": [{"type": 5, "light": 1}, {"type": 3, "color": 1}]},
+    {"color": 4, "slot": 1, "needs": [{"type": 5, "light": 0}, {"type": 3, "color": 3}]},
+    {"color": 0, "slot": 3, "needs": [{"type": 5, "light": 1}, {"type": 3, "color": 4}]}
   ]},
   {"id": "c5-l06", "source": "c5-l10", "kind": 0, "environment": 2, "grid": ["PPPP", "PPPP", "PPPP", "PPPP"], "fixtures": [{"x": 3, "y": -1}], "moveLimit": 24, "threeStarMoves": 18, "twoStarMoves": 21, "targetDifficulty": 64, "score": 48.0, "plants":[
     {"color": 3, "slot": 7, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 1}, {"type": 0, "soil": 1}]},
@@ -643,26 +647,26 @@
     {"color": 1, "slot": 10, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 2}, {"type": 0, "soil": 1}]},
     {"color": 0, "slot": 13, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 0}, {"type": 0, "soil": 1}]}
   ]},
-  {"id": "c5-l07", "source": "c5-l13", "kind": 1, "environment": 1, "grid": ["PPPP", "PPPP", "PPPP"], "fixtures": [{"x": 0, "y": 0}, {"x": 0, "y": 1}, {"x": 0, "y": 2}], "moveLimit": 30, "threeStarMoves": 14, "twoStarMoves": 17, "targetDifficulty": 54, "score": 24.0, "plants":[
-    {"color": 4, "slot": 7, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
-    {"color": 0, "slot": 11, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
-    {"color": 2, "slot": 4, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 0}]},
-    {"color": 4, "slot": 8, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 0}]},
-    {"color": 3, "slot": 3, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
-    {"color": 3, "slot": 10, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
-    {"color": 4, "slot": 2, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
-    {"color": 4, "slot": 0, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 0}]},
-    {"color": 4, "slot": 9, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 3}]},
-    {"color": 4, "slot": 5, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 1}]},
-    {"color": 3, "slot": 6, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 1}]},
-    {"color": 3, "slot": 1, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 2}]}
+  {"id": "c5-l07", "source": "c5-l13", "kind": 1, "environment": 2, "grid": ["PPPPP", "..PPP", ".PPPP"], "fixtures": [{"x": 0, "y": 1}], "moveLimit": 30, "threeStarMoves": 14, "twoStarMoves": 17, "targetDifficulty": 54, "score": 24.0, "plants":[
+    {"color": 4, "slot": 7, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 0}]},
+    {"color": 0, "slot": 11, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 0}]},
+    {"color": 2, "slot": 1, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
+    {"color": 4, "slot": 8, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
+    {"color": 3, "slot": 3, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 0}]},
+    {"color": 3, "slot": 10, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 0}]},
+    {"color": 4, "slot": 2, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 0}]},
+    {"color": 4, "slot": 0, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
+    {"color": 4, "slot": 9, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 3}]},
+    {"color": 4, "slot": 5, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 1}]},
+    {"color": 3, "slot": 6, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 1}]},
+    {"color": 3, "slot": 4, "needs": [{"type": 0, "soil": 1}, {"type": 1, "position": 2}]}
   ]},
-  {"id": "c5-l08", "source": "c5-l14", "kind": 0, "environment": 0, "grid": ["PPPP", "PPPP", "PPPP", "PPPP"], "fixtures": [], "moveLimit": 24, "threeStarMoves": 18, "twoStarMoves": 21, "targetDifficulty": 59, "score": 48.0, "plants":[
+  {"id": "c5-l08", "source": "c5-l14", "kind": 0, "environment": 3, "grid": ["PPPP", "PPPP", "PPPP", "PPPP"], "fixtures": [{"x": 0, "y": -1}, {"x": 3, "y": -1}, {"x": -1, "y": 3}, {"x": 4, "y": 3}], "moveLimit": 24, "threeStarMoves": 18, "twoStarMoves": 21, "targetDifficulty": 59, "score": 48.0, "plants":[
     {"color": 2, "slot": 6, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 1, "position": 1}, {"type": 3, "color": 2}]},
     {"color": 0, "slot": 2, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 0}, {"type": 1, "position": 0}]},
-    {"color": 0, "slot": 7, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 1, "position": 0}, {"type": 2, "color": 1, "byShape": true}]},
+    {"color": 0, "slot": 7, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 5, "light": 1}, {"type": 2, "color": 1, "byShape": true}]},
     {"color": 2, "slot": 4, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 1, "position": 0}]},
-    {"color": 1, "slot": 0, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 1, "position": 0}]},
+    {"color": 1, "slot": 0, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 5, "light": 0}]},
     {"color": 2, "slot": 1, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 2}, {"type": 1, "position": 0}]},
     {"color": 2, "slot": 8, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 1}, {"type": 1, "position": 0}]},
     {"color": 0, "slot": 15, "needs": [{"type": 3, "color": 1}, {"type": 1, "position": 0}, {"type": 3, "color": 2}]},
@@ -671,40 +675,40 @@
     {"color": 0, "slot": 10, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 1}, {"type": 1, "position": 1}]},
     {"color": 2, "slot": 12, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 1}, {"type": 1, "position": 0}]},
     {"color": 0, "slot": 13, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 1}, {"type": 1, "position": 0}]},
-    {"color": 0, "slot": 9, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 1, "position": 1}, {"type": 2, "color": 2, "byShape": true}]},
+    {"color": 0, "slot": 9, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 1}, {"type": 2, "color": 2, "byShape": true}]},
     {"color": 0, "slot": 14, "needs": [{"type": 3, "color": 2}, {"type": 1, "position": 0}, {"type": 3, "color": 1}]},
     {"color": 0, "slot": 11, "needs": [{"type": 3, "color": 2}, {"type": 1, "position": 0}, {"type": 3, "color": 1}]}
   ]},
-  {"id": "c5-l09", "source": "c5-l16", "kind": 0, "environment": 3, "grid": ["PPPPP", "PP...", "PPPP.", "PPP.P", "PPPPP"], "fixtures": [{"x": 2, "y": -1}], "moveLimit": 30, "threeStarMoves": 22, "twoStarMoves": 25, "targetDifficulty": 66, "score": 59.0, "plants":[
-    {"color": 1, "slot": 18, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 1}]},
-    {"color": 2, "slot": 9, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 1}, {"type": 5, "light": 1}]},
+  {"id": "c5-l09", "source": "c5-l16", "kind": 0, "environment": 3, "grid": ["PPPPP", "PP...", "PPPP.", "PPP.P", "PPPPP"], "fixtures": [{"x": 0, "y": -1}, {"x": 4, "y": 1}, {"x": 3, "y": 3}], "moveLimit": 30, "threeStarMoves": 22, "twoStarMoves": 25, "targetDifficulty": 66, "score": 59.0, "plants":[
+    {"color": 1, "slot": 18, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 0}]},
+    {"color": 2, "slot": 9, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 1}, {"type": 5, "light": 0}]},
     {"color": 1, "slot": 15, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 1}, {"type": 5, "light": 1}]},
     {"color": 1, "slot": 1, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 0}]},
     {"color": 2, "slot": 8, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 5, "light": 1}]},
-    {"color": 0, "slot": 14, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 1}]},
-    {"color": 1, "slot": 19, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]},
-    {"color": 0, "slot": 4, "needs": [{"type": 3, "color": 2}, {"type": 5, "light": 1}, {"type": 1, "position": 0}]},
-    {"color": 2, "slot": 0, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 2}, {"type": 5, "light": 1}]},
-    {"color": 3, "slot": 13, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 1}]},
+    {"color": 0, "slot": 14, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 0}]},
+    {"color": 1, "slot": 19, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 0}]},
+    {"color": 0, "slot": 4, "needs": [{"type": 3, "color": 2}, {"type": 5, "light": 0}, {"type": 1, "position": 0}]},
+    {"color": 2, "slot": 0, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 2}, {"type": 5, "light": 0}]},
+    {"color": 3, "slot": 13, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 0}]},
     {"color": 0, "slot": 11, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 1}]},
     {"color": 2, "slot": 7, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 1}]},
-    {"color": 2, "slot": 17, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]},
+    {"color": 2, "slot": 17, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 0}]},
     {"color": 4, "slot": 3, "needs": [{"type": 2, "color": 0, "byShape": true}, {"type": 3, "color": 1}, {"type": 5, "light": 0}]},
-    {"color": 4, "slot": 2, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 0}]},
+    {"color": 4, "slot": 2, "needs": [{"type": 2, "color": 1, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 1}]},
     {"color": 4, "slot": 5, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 5, "light": 1}]},
-    {"color": 0, "slot": 10, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]},
+    {"color": 0, "slot": 10, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 0}]},
     {"color": 4, "slot": 12, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 4}, {"type": 5, "light": 1}]},
     {"color": 2, "slot": 6, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 3}, {"type": 5, "light": 1}]},
     {"color": 2, "slot": 16, "needs": [{"type": 2, "color": 2, "byShape": true}, {"type": 3, "color": 0}, {"type": 5, "light": 1}]}
   ]},
-  {"id": "c5-l10", "source": "c5-l17", "kind": 1, "environment": 0, "grid": ["PPPP", "PPPP", "PPPP", "PPPP"], "fixtures": [], "moveLimit": 34, "threeStarMoves": 18, "twoStarMoves": 21, "targetDifficulty": 64, "score": 32.0, "plants":[
+  {"id": "c5-l10", "source": "c5-l17", "kind": 1, "environment": 2, "grid": ["PPPP", "PPPP", "PPPP", "PPPP"], "fixtures": [{"x": 0, "y": -1}, {"x": 3, "y": -1}], "moveLimit": 34, "threeStarMoves": 18, "twoStarMoves": 21, "targetDifficulty": 64, "score": 32.0, "plants":[
     {"color": 1, "slot": 11, "needs": [{"type": 1, "position": 0}, {"type": 2, "color": 1, "byShape": true}]},
     {"color": 0, "slot": 4, "needs": [{"type": 1, "position": 0}, {"type": 2, "color": 1, "byShape": true}]},
     {"color": 1, "slot": 14, "needs": [{"type": 1, "position": 3}, {"type": 2, "color": 1, "byShape": true}]},
     {"color": 1, "slot": 6, "needs": [{"type": 1, "position": 1}, {"type": 2, "color": 1, "byShape": true}]},
-    {"color": 2, "slot": 0, "needs": [{"type": 1, "position": 2}, {"type": 1, "position": 0}]},
-    {"color": 0, "slot": 3, "needs": [{"type": 1, "position": 2}, {"type": 2, "color": 1, "byShape": true}]},
-    {"color": 0, "slot": 1, "needs": [{"type": 1, "position": 0}, {"type": 1, "position": 2}]},
+    {"color": 2, "slot": 0, "needs": [{"type": 0, "soil": 0}, {"type": 1, "position": 0}]},
+    {"color": 0, "slot": 3, "needs": [{"type": 0, "soil": 0}, {"type": 2, "color": 1, "byShape": true}]},
+    {"color": 0, "slot": 1, "needs": [{"type": 1, "position": 0}, {"type": 0, "soil": 0}]},
     {"color": 1, "slot": 10, "needs": [{"type": 1, "position": 1}, {"type": 2, "color": 1, "byShape": true}]},
     {"color": 1, "slot": 12, "needs": [{"type": 1, "position": 0}, {"type": 2, "color": 1, "byShape": true}]},
     {"color": 1, "slot": 15, "needs": [{"type": 1, "position": 0}, {"type": 2, "color": 1, "byShape": true}]},
@@ -715,26 +719,26 @@
     {"color": 1, "slot": 13, "needs": [{"type": 1, "position": 3}, {"type": 2, "color": 1, "byShape": true}]},
     {"color": 1, "slot": 7, "needs": [{"type": 1, "position": 0}, {"type": 2, "color": 1, "byShape": true}]}
   ]},
-  {"id": "c5-l11", "source": "c5-l19", "kind": 0, "environment": 3, "grid": ["PP..P", "PPP.P", "PPP.P", "PPPPP", ".P.PP"], "fixtures": [{"x": 0, "y": -1}], "moveLimit": 29, "threeStarMoves": 21, "twoStarMoves": 24, "targetDifficulty": 72, "score": 57.0, "plants":[
+  {"id": "c5-l11", "source": "c5-l19", "kind": 0, "environment": 3, "grid": ["PP..P", "PPP.P", "PPP.P", "PPPPP", ".P.PP"], "fixtures": [{"x": 0, "y": -1}, {"x": 3, "y": 1}, {"x": 0, "y": 4}, {"x": 2, "y": 4}], "moveLimit": 29, "threeStarMoves": 21, "twoStarMoves": 24, "targetDifficulty": 72, "score": 57.0, "plants":[
     {"color": 1, "slot": 1, "needs": [{"type": 3, "color": 4}, {"type": 2, "color": 3}, {"type": 2, "color": 0, "byShape": true}]},
-    {"color": 3, "slot": 16, "needs": [{"type": 3, "color": 1}, {"type": 5, "light": 1}, {"type": 1, "position": 3}]},
-    {"color": 3, "slot": 2, "needs": [{"type": 3, "color": 0}, {"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 1}]},
+    {"color": 3, "slot": 16, "needs": [{"type": 3, "color": 1}, {"type": 5, "light": 0}, {"type": 1, "position": 3}]},
+    {"color": 3, "slot": 2, "needs": [{"type": 3, "color": 0}, {"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 0}]},
     {"color": 0, "slot": 4, "needs": [{"type": 3, "color": 0}, {"type": 2, "color": 2, "byShape": true}, {"type": 5, "light": 1}]},
     {"color": 4, "slot": 8, "needs": [{"type": 3, "color": 3}, {"type": 2, "color": 2, "byShape": true}, {"type": 5, "light": 1}]},
     {"color": 4, "slot": 15, "needs": [{"type": 3, "color": 2}, {"type": 2, "color": 3}, {"type": 5, "light": 1}]},
-    {"color": 2, "slot": 9, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 2, "byShape": true}, {"type": 5, "light": 1}]},
+    {"color": 2, "slot": 9, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 2, "byShape": true}, {"type": 5, "light": 0}]},
     {"color": 1, "slot": 7, "needs": [{"type": 3, "color": 0}, {"type": 2, "color": 2, "byShape": true}, {"type": 5, "light": 1}]},
     {"color": 3, "slot": 0, "needs": [{"type": 3, "color": 3}, {"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 0}]},
-    {"color": 3, "slot": 10, "needs": [{"type": 3, "color": 3}, {"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 1}]},
-    {"color": 1, "slot": 6, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 3}, {"type": 5, "light": 1}]},
-    {"color": 4, "slot": 14, "needs": [{"type": 3, "color": 0}, {"type": 2, "color": 3}, {"type": 5, "light": 1}]},
-    {"color": 2, "slot": 11, "needs": [{"type": 3, "color": 4}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 1}]},
+    {"color": 3, "slot": 10, "needs": [{"type": 3, "color": 3}, {"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 0}]},
+    {"color": 1, "slot": 6, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 3}, {"type": 5, "light": 0}]},
+    {"color": 4, "slot": 14, "needs": [{"type": 3, "color": 0}, {"type": 2, "color": 3}, {"type": 5, "light": 0}]},
+    {"color": 2, "slot": 11, "needs": [{"type": 3, "color": 4}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 0}]},
     {"color": 3, "slot": 18, "needs": [{"type": 3, "color": 2}, {"type": 2, "color": 4}, {"type": 5, "light": 1}]},
-    {"color": 2, "slot": 13, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 1}]},
-    {"color": 3, "slot": 17, "needs": [{"type": 3, "color": 2}, {"type": 2, "color": 4}, {"type": 5, "light": 1}]},
-    {"color": 0, "slot": 12, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 4}, {"type": 5, "light": 1}]},
+    {"color": 2, "slot": 13, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 0, "byShape": true}, {"type": 5, "light": 0}]},
+    {"color": 3, "slot": 17, "needs": [{"type": 3, "color": 2}, {"type": 2, "color": 4}, {"type": 5, "light": 0}]},
+    {"color": 0, "slot": 12, "needs": [{"type": 3, "color": 1}, {"type": 2, "color": 4}, {"type": 5, "light": 0}]},
     {"color": 4, "slot": 3, "needs": [{"type": 3, "color": 4}, {"type": 2, "color": 1, "byShape": true}, {"type": 5, "light": 1}]},
-    {"color": 2, "slot": 5, "needs": [{"type": 3, "color": 3}, {"type": 2, "color": 2, "byShape": true}, {"type": 5, "light": 1}]}
+    {"color": 2, "slot": 5, "needs": [{"type": 3, "color": 3}, {"type": 2, "color": 2, "byShape": true}, {"type": 5, "light": 0}]}
   ]},
   {"id": "c5-l12", "source": "c5-l20", "kind": 2, "environment": 2, "grid": ["PPPPP", "PPPPP", ".P.P.", ".P.PP", "PPPPP"], "fixtures": [{"x": 0, "y": -1}], "moveLimit": 23, "threeStarMoves": 22, "twoStarMoves": 23, "targetDifficulty": 75, "score": 60.0, "plants":[
     {"color": 1, "slot": 7, "needs": [{"type": 3, "color": 2}, {"type": 3, "color": 0}, {"type": 0, "soil": 1}]},

@@ -39,8 +39,9 @@ namespace TreeMates
 
         /// <summary>Returns the padded campaign floor in world coordinates.</summary>
         public Rect BoardArea => boardArea;
+        internal float WishStripScale { get; private set; } = 1f;
         internal float WishStripY => UsesCampaignUI
-            ? trayBounds.max.y + BoardMargin + PlantNeedBubble.PanelHeight * .5f
+            ? trayBounds.max.y + BoardMargin + PlantNeedBubble.PanelHeight * WishStripScale * .5f
             : TrayY + 1.55f + PlantNeedBubble.PanelHeight * .5f;
         private float trayOffset;
         private float trayTravel;
@@ -169,6 +170,11 @@ namespace TreeMates
             }
 
             RestoreViews();
+            if (State != null && State.Definition.chapterIndex >= 3 &&
+                (SelectedPlant || inspectedPlant || Placement.ActivePlant))
+            {
+                RefreshPositionWishes();
+            }
         }
 
         private void OnMoodChanged(PlantMoodChangedEvent value)
@@ -419,12 +425,24 @@ namespace TreeMates
                 ? System.Array.Find(catalog.levels ?? System.Array.Empty<LevelDefinition>(),
                     item => item != null && item.levelId == snapshot.levelId)
                 : level;
-            // A saved lesson may predate the smaller board. Start that same level with a fresh tray.
-            if (definition && definition.chapterIndex > 0 && snapshot.plantIds != null &&
-                snapshot.plantIds.Length > definition.plants.Length &&
-                CampaignOnboarding.Topic(definition.levelId).Length > 0)
+            // Restart only known resized boards. Incomplete saves still use the recovery dialog.
+            if (definition && definition.chapterIndex > 0 && snapshot.plantIds != null)
             {
-                return LoadLevel(definition.levelId);
+                var id = definition.levelId;
+                var oldSprinkler = id == "c2-l03" && snapshot.plantIds.Length == 4 &&
+                    snapshot.slotIds?.Length == 4 && definition.plants.Length == 6;
+                var previouslyLarger = snapshot.plantIds.Length > definition.plants.Length &&
+                    (CampaignOnboarding.Topic(id).Length > 0 || id == "c2-l02" || id == "c2-l04" || id == "c2-l06" ||
+                        id == "c3-l02");
+                // The night practice and the next two boards changed size when the light lessons merged.
+                var reordered = snapshot.slotIds?.Length == snapshot.plantIds.Length &&
+                    ((id == "c4-l08" && snapshot.plantIds.Length == 12 && definition.plants.Length == 6) ||
+                     (id == "c4-l09" && snapshot.plantIds.Length == 17 && definition.plants.Length == 12) ||
+                     (id == "c4-l10" && snapshot.plantIds.Length == 4 && definition.plants.Length == 17));
+                if (oldSprinkler || previouslyLarger || reordered)
+                {
+                    return LoadLevel(id);
+                }
             }
 
             var resumed = Game.Resume(definition);
@@ -694,11 +712,25 @@ namespace TreeMates
         {
             if (UsesCampaignUI)
             {
-                return campaignGridOrigin + new Vector2(cell.x, -cell.y * campaignRowPitch) * CellSize;
+                return campaignGridOrigin + GridOffset(cell, campaignRowPitch) * CellSize;
             }
 
             return new Vector3((cell.x - (level.boardWidth - 1) * .5f) * CellSize,
                 1.35f + ((level.boardHeight - 1) * .5f - cell.y) * CellSize, 0f);
+        }
+
+        private const float LampBottom = .425f;
+        private const float SprinklerBottom = .344f;
+
+        private Vector2 GridOffset(Vector2Int cell, float pitch)
+        {
+            var y = -cell.y * pitch;
+            if (cell.y < 0)
+            {
+                // The first flower row must not obscure the lamp or the sprinkler above it.
+                y = Mathf.Max(y, BoardVisualTop + (level.IsNight ? LampBottom : SprinklerBottom));
+            }
+            return new Vector2(cell.x, y);
         }
 
         private static int PotRowOrder(int row) => row * 2;
@@ -724,6 +756,20 @@ namespace TreeMates
             fixture.localScale = Vector3.one * CellSize * 1.35f;
         }
 
+        // RefreshCamera resets the cover scale before each fit. Anchor the floor even with asymmetric insets.
+        private void AlignFloor(SpriteRenderer background, float floorStart, float top)
+        {
+            var viewBottom = worldCamera.transform.position.y - worldCamera.orthographicSize;
+            var viewTop = worldCamera.transform.position.y + worldCamera.orthographicSize;
+            var heightBelow = (top - viewBottom) / (1f - floorStart);
+            var heightAbove = (viewTop - top) / Mathf.Max(.01f, floorStart);
+            var requiredHeight = Mathf.Max(heightBelow, heightAbove);
+            var art = background.transform;
+            art.localScale *= Mathf.Max(1f, requiredHeight / background.bounds.size.y);
+            var floorY = Mathf.Lerp(background.bounds.max.y, background.bounds.min.y, floorStart);
+            art.position += Vector3.up * (top - floorY);
+        }
+
         private void FitBoard()
         {
             if (!UsesCampaignUI || !level || !worldCamera || level.slots.Length == 0)
@@ -731,8 +777,8 @@ namespace TreeMates
                 return;
             }
 
-            var scenery = GameObject.Find("TreeMatesGardenBackground").GetComponent<SpriteRenderer>().bounds;
-            var top = Mathf.Lerp(scenery.max.y, scenery.min.y, Chapter ? Chapter.boardAreaTop : .32f);
+            var background = GameObject.Find("TreeMatesGardenBackground").GetComponent<SpriteRenderer>();
+            var floorStart = Chapter ? Chapter.boardAreaTop : .32f;
             var min = Vector2.zero;
             var max = Vector2.zero;
             var firstRow = int.MaxValue;
@@ -740,11 +786,26 @@ namespace TreeMates
             Measure(1f);
             var span = max - min + new Vector2(.26f, .38f);
             var tuning = GameTuning.Current;
-            // Recover unused scenery space on dense boards before shrinking touch cells.
-            var bottom = WishStripY + PlantNeedBubble.PanelHeight * .5f + BoardMargin;
-            var desiredTop = bottom + span.y * tuning.preferredTouchCell + BoardMargin;
-            top = Mathf.Min(Mathf.Max(top, desiredTop), CampaignGameplayUI.HeaderBottomWorld);
-            boardArea = Rect.MinMaxRect(-5.4f + BoardMargin, bottom, 5.4f - BoardMargin, top - BoardMargin);
+            // Reserve a stable strip for the entire level, so selecting a plant never shifts the pots.
+            var ceiling = Mathf.Min(tuning.maxFloorTop, CampaignGameplayUI.HeaderBottomWorld - BoardMargin);
+            var bottom = trayBounds.max.y + BoardMargin;
+            var preferredHeight = span.y * tuning.preferredTouchCell;
+            var hasStrip = System.Array.Exists(level.plants, plant =>
+                plant.needs.Exists(need => need.type != PlantNeedType.Position));
+            WishStripScale = 1f;
+            if (hasStrip)
+            {
+                var available = ceiling - bottom - 2f * BoardMargin;
+                WishStripScale = Mathf.Clamp(available / (preferredHeight + PlantNeedBubble.PanelHeight),
+                    tuning.minWishStripScale, 1f);
+                bottom += PlantNeedBubble.PanelHeight * WishStripScale + BoardMargin;
+            }
+            var naturalTop = (.5f - floorStart) * CampaignLayout.ReferenceSize.y / 100f;
+            var preferredTop = bottom + preferredHeight + BoardMargin;
+            var top = Mathf.Min(Mathf.Max(naturalTop, preferredTop), ceiling);
+            AlignFloor(background, floorStart, top);
+            var halfWidth = CampaignLayout.ReferenceSize.x / 200f - BoardMargin;
+            boardArea = Rect.MinMaxRect(-halfWidth, bottom, halfWidth, top - BoardMargin);
             var height = Mathf.Max(.01f, boardArea.height);
             var widthCell = Mathf.Min(tuning.maxCellSize, boardArea.width / span.x);
             campaignRowPitch = 1f;
@@ -772,12 +833,12 @@ namespace TreeMates
 
                 foreach (var lamp in level.lampCells ?? System.Array.Empty<GridCellReference>())
                 {
-                    Include(lamp.gridPosition, .351f, .425f, .425f, rowPitch);
+                    Include(lamp.gridPosition, .351f, .425f, LampBottom, rowPitch);
                 }
 
                 foreach (var spray in level.sprayCells ?? System.Array.Empty<GridCellReference>())
                 {
-                    Include(spray.gridPosition, .324f, .292f, .344f, rowPitch);
+                    Include(spray.gridPosition, .324f, .292f, SprinklerBottom, rowPitch);
                 }
             }
 
@@ -785,7 +846,7 @@ namespace TreeMates
             {
                 firstRow = Mathf.Min(firstRow, cell.y);
                 lastRow = Mathf.Max(lastRow, cell.y);
-                var center = new Vector2(cell.x, -cell.y * rowPitch);
+                var center = GridOffset(cell, rowPitch);
                 min = Vector2.Min(min, center - new Vector2(halfWidth, below));
                 max = Vector2.Max(max, center + new Vector2(halfWidth, above));
             }
@@ -1119,9 +1180,10 @@ namespace TreeMates
             }
 
             var plant = Placement.ActivePlant ? Placement.ActivePlant : inspectedPlant ? inspectedPlant : SelectedPlant;
-            // GDD 2.3: glow every pot that meets the plant's pot wishes (soil, light, position).
             var active = plant && State != null;
             var unrestricted = active && plant.Definition.needs.Count == 0;
+            var occupancy = active && !unrestricted && State.Definition.chapterIndex >= 3
+                ? State.OccupancySnapshot() : null;
             if (plants != null)
             {
                 foreach (var other in plants)
@@ -1148,7 +1210,7 @@ namespace TreeMates
                     continue;
                 }
 
-                var matches = active && NeedEvaluator.FitsPot(State.Definition, plant.Index, slot.Index);
+                var matches = active && NeedEvaluator.FitsPot(State.Definition, plant.Index, slot.Index, occupancy);
                 slot.GetComponent<SlotView>().SetWishGlow(matches, unrestricted);
             }
         }
