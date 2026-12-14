@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a94988a2a5e585645b297cb4b7207efd, type: 3}
+  m_Name: Level_06
+  m_EditorClassIdentifier: 
+  levelIndex: 6
+  kind: 0
+  levelId: level-06
+  displayName: "M\xE0n 6"
+  environment: 1
+  boardWidth: 3
+  boardHeight: 3
+  slots:
+  - {fileID: 11400000, guid: 80e6776bd55652e19e80416dc25ad3cc, type: 2}
+  - {fileID: 11400000, guid: d60da1bd6a5f5fd781d5490f740c5a60, type: 2}
+  - {fileID: 11400000, guid: ffb860ae4368591b99a9a8f980940f1d, type: 2}
+  - {fileID: 11400000, guid: 43cf2b8b75795f0694b6d2fdb6d766ae, type: 2}
+  - {fileID: 11400000, guid: 011b6ab119f251d0a86b98fc1120dabd, type: 2}
+  - {fileID: 11400000, guid: 4fa4ba166caf50199d9895abeb787260, type: 2}
+  - {fileID: 11400000, guid: fe0d0debc2fd50fcae1632f685e6e81f, type: 2}
+  plants:
+  - {fileID: 11400000, guid: 8338182b93ea5f2bba8cc3172ca0ca95, type: 2}
+  - {fileID: 11400000, guid: 3b9c5bc241d0525a8c0d09ee10b2c573, type: 2}
+  - {fileID: 11400000, guid: 9a216f886aa75343b9e7400f8b49290c, type: 2}
+  - {fileID: 11400000, guid: faba9eea02975c2bb64820b5c5d6e5c3, type: 2}
+  - {fileID: 11400000, guid: d9176baf90b2546ea472e124e6bb8ec9, type: 2}
+  - {fileID: 11400000, guid: 36b79841526d53068caae319563aa965, type: 2}
+  - {fileID: 11400000, guid: e4e70df8c65352c0bbe35678ac31d6c3, type: 2}
+  lampCells: []
+  sprayCells: []
+  rainCovered:
+  - gridPosition: {x: 0, y: 0}
+  - gridPosition: {x: 1, y: 0}
+  moveLimit: 15
+  threeStarMoves: 9
+  twoStarMoves: 12
+  referenceSolution:
+  - plantId: level-06-plant-0
+    slotId: level-06-slot-0
+  - plantId: level-06-plant-1
+    slotId: level-06-slot-1
+  - plantId: level-06-plant-2
+    slotId: level-06-slot-2
+  - plantId: level-06-plant-3
+    slotId: level-06-slot-3
+  - plantId: level-06-plant-4
+    slotId: level-06-slot-4
+  - plantId: level-06-plant-5
+    slotId: level-06-slot-5
+  - plantId: level-06-plant-6
+    slotId: level-06-slot-6

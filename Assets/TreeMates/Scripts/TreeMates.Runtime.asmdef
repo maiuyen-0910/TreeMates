@@ -1,0 +1,12 @@
+{
+  "name": "TreeMates.Runtime",
+  "rootNamespace": "TreeMates",
+  "references": [
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "Unity.ugui",
+    "TreeMates.Data",
+    "TreeMates.Logic",
+    "FMODUnity"
+  ]
+}

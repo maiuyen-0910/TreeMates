@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35cb627f322d48a09c9b8f81ad22e634, type: 3}
+  m_Name: TelemetrySettings
+  m_EditorClassIdentifier: 
+  enabled: 0
+  endpointUrl: ""
+  token: YOUR_OWN_TOKEN
+  flushSeconds: 20
+  batchSize: 40
+  maxQueue: 2000

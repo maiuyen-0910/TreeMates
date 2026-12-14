@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8aa015aae8d2da4dab6d63ee46e3988, type: 3}
+  m_Name: Level_08_Plant_3
+  m_EditorClassIdentifier: 
+  plantId: level-08-plant-3
+  displayName: "C\xE2y 4"
+  sprite: {fileID: 21300000, guid: 531cf518f76a3244cbdbe6e31b417bdd, type: 3}
+  color: 3
+  needs:
+  - type: 5
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  - type: 3
+    soil: 0
+    position: 0
+    color: 3
+    light: 0
+  - type: 2
+    soil: 0
+    position: 0
+    color: 0
+    light: 0
+  hasEmotion: 0
+  emotion: 0
+  hasHealthState: 0
+  healthState: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}

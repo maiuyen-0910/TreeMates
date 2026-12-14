@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a94988a2a5e585645b297cb4b7207efd, type: 3}
+  m_Name: Level_07
+  m_EditorClassIdentifier: 
+  levelIndex: 7
+  kind: 0
+  levelId: level-07
+  displayName: "M\xE0n 7"
+  environment: 3
+  boardWidth: 3
+  boardHeight: 3
+  slots:
+  - {fileID: 11400000, guid: c9c650c159f85c62a7f7d4da6420d6fd, type: 2}
+  - {fileID: 11400000, guid: 2df35a48db3c56918a6238e164bb0c91, type: 2}
+  - {fileID: 11400000, guid: 4f51dee9ffd05e87a16cfc72ffc3a8df, type: 2}
+  - {fileID: 11400000, guid: 7206f8fdb1885261ba74a1a10a7ee299, type: 2}
+  - {fileID: 11400000, guid: 406b2cc4034d5c36b3409f75b480cfcd, type: 2}
+  - {fileID: 11400000, guid: f54bc4353d0f579ba1ccc0d3d4d4548d, type: 2}
+  - {fileID: 11400000, guid: 49d23151fcc75bf3918d63cfe660f0f2, type: 2}
+  - {fileID: 11400000, guid: 6505431dcc5b59e383d552c2a0bb4920, type: 2}
+  plants:
+  - {fileID: 11400000, guid: a0151dd9b97a5dc098b5c5ae2c4e4c67, type: 2}
+  - {fileID: 11400000, guid: db326864ae1256778abf5c8bd401ccac, type: 2}
+  - {fileID: 11400000, guid: cf776df86e3c530fbccb6da3b6cc14fd, type: 2}
+  - {fileID: 11400000, guid: ece2231a4d6354d2b71d28f0a310ddac, type: 2}
+  - {fileID: 11400000, guid: bb489f3b74a8585d8e23d904a584951d, type: 2}
+  - {fileID: 11400000, guid: 1a0641b856a3583e9fce2057c08b5153, type: 2}
+  - {fileID: 11400000, guid: c26c555b619d5ba58228c0348ef7962e, type: 2}
+  - {fileID: 11400000, guid: 463657c8f73f5901a7d4dc6ab722cbea, type: 2}
+  lampCells:
+  - gridPosition: {x: 0, y: 0}
+  sprayCells: []
+  rainCovered: []
+  moveLimit: 17
+  threeStarMoves: 10
+  twoStarMoves: 13
+  referenceSolution:
+  - plantId: level-07-plant-0
+    slotId: level-07-slot-0
+  - plantId: level-07-plant-1
+    slotId: level-07-slot-1
+  - plantId: level-07-plant-2
+    slotId: level-07-slot-2
+  - plantId: level-07-plant-3
+    slotId: level-07-slot-3
+  - plantId: level-07-plant-4
+    slotId: level-07-slot-4
+  - plantId: level-07-plant-5
+    slotId: level-07-slot-5
+  - plantId: level-07-plant-6
+    slotId: level-07-slot-6
+  - plantId: level-07-plant-7
+    slotId: level-07-slot-7

@@ -1,0 +1,16 @@
+{
+  "name": "TreeMates.PlayModeTests",
+  "rootNamespace": "TreeMates",
+  "references": [
+    "TreeMates.Runtime",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem",
+    "Unity.ugui",
+    "TreeMates.Data",
+    "TreeMates.Logic",
+    "FMODUnity"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

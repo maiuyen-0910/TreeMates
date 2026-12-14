@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a94988a2a5e585645b297cb4b7207efd, type: 3}
+  m_Name: Level_09
+  m_EditorClassIdentifier: 
+  levelIndex: 9
+  kind: 1
+  levelId: level-09
+  displayName: "M\xE0n 9"
+  environment: 3
+  boardWidth: 6
+  boardHeight: 2
+  slots:
+  - {fileID: 11400000, guid: d4b586a112a05cb6ab1732a3106d667b, type: 2}
+  - {fileID: 11400000, guid: 51b0b9aeb2885fc2883e7e8b5dad2176, type: 2}
+  - {fileID: 11400000, guid: 987767ae91b65c83935e16f15f95f4ff, type: 2}
+  - {fileID: 11400000, guid: 51d16aa01324556696cb3e5445f46e7b, type: 2}
+  - {fileID: 11400000, guid: 1b64f42fb321564ea6730f8b914310c3, type: 2}
+  - {fileID: 11400000, guid: 0c1a864fb68e591b874ce00b9ec10e26, type: 2}
+  - {fileID: 11400000, guid: 905dfd6905d15975859ba5ba733b539c, type: 2}
+  - {fileID: 11400000, guid: 0544292570cb5445a83cd9d228eeaee0, type: 2}
+  - {fileID: 11400000, guid: 0ef1f8c20fce52d7bf1005cde03a7236, type: 2}
+  plants:
+  - {fileID: 11400000, guid: 443827502bad514c846b148414d9c98c, type: 2}
+  - {fileID: 11400000, guid: 3cfa523850315b76976033f55985e195, type: 2}
+  - {fileID: 11400000, guid: ae23541299485638bbf39fa1686d1173, type: 2}
+  - {fileID: 11400000, guid: 01a0a5fc0d0d5b0bbfc890a46fc6efdf, type: 2}
+  - {fileID: 11400000, guid: 56ac4a3cd3c45d1089c1497e70b5b586, type: 2}
+  - {fileID: 11400000, guid: d774670c71505ba48cb9f6b3cecf1b0d, type: 2}
+  - {fileID: 11400000, guid: 536697ad458357c8ac1b1dcddef51b4e, type: 2}
+  - {fileID: 11400000, guid: fc6cda1053aa55279b57bb2592d2b5cb, type: 2}
+  - {fileID: 11400000, guid: af8d147a4e3553748c53913c405991d1, type: 2}
+  lampCells:
+  - gridPosition: {x: 1, y: 0}
+  sprayCells: []
+  rainCovered: []
+  moveLimit: 20
+  threeStarMoves: 11
+  twoStarMoves: 14
+  referenceSolution:
+  - plantId: level-09-plant-0
+    slotId: level-09-slot-0
+  - plantId: level-09-plant-1
+    slotId: level-09-slot-1
+  - plantId: level-09-plant-2
+    slotId: level-09-slot-2
+  - plantId: level-09-plant-3
+    slotId: level-09-slot-3
+  - plantId: level-09-plant-4
+    slotId: level-09-slot-4
+  - plantId: level-09-plant-5
+    slotId: level-09-slot-5
+  - plantId: level-09-plant-6
+    slotId: level-09-slot-6
+  - plantId: level-09-plant-7
+    slotId: level-09-slot-7
+  - plantId: level-09-plant-8
+    slotId: level-09-slot-8
